@@ -106,27 +106,60 @@ const hourNote=()=>ready?'날짜별 예약 가능 시간은 예약 화면에서 
 const visitTable=()=>pairs([['주소·층',escapeHTML([clinic.address,clinic.floor].filter(Boolean).join(' '))||'개원 장소 확정 후 안내'],['대중교통',escapeHTML(clinic.transit)||'가까운 역·출구와 도보 시간 확인 중'],['주차',escapeHTML(clinic.parking)||'주차 가능 여부·대수·요금 확인 중']]);
 const primaryCredentials=[
 '보건복지부 인증 한방재활의학과 전문의',
-'강남자생한방병원 진료원장(TA센터)',
-'장성공립노인전문요양병원 한방과장',
+'강남자생한방병원 TA센터 진료원장',
 '경희대학교 한의과대학원 본초학교실 박사과정',
 '경희대학교 한의과대학원 석사',
 '미국 근골격계초음파 (RMSK) 인증',
 'NASM-CES',
-'NSCA 상급 스포츠영양학 코치'
+'NSCA 상급 스포츠영양학 코치',
+'장성공립노인전문요양병원 한방과장'
 ];
 const credentials='<ol class="primary-credentials">'+primaryCredentials.map((item,i)=>`<li><span class="credential-index">${String(i+1).padStart(2,'0')}</span>${item}</li>`).join('')+'</ol>';
 const cvList=items=>'<ul class="cv-list">'+items.map(item=>'<li>'+item+'</li>').join('')+'</ul>';
 const cvGroup=(title,description,body,open=false)=>`<details class="cv-group" ${open?'open':''}><summary><span><strong>${title}</strong><small>${description}</small></span>${icon('plus',20)}</summary><div class="cv-group-body">${body}</div></details>`;
 function mediaField(){if(!clinic.clinicPhoto)return '';return `<section class="pad field"><div><div class="kicker fieldword">Our space</div><h2>편안하게 머무는 공간</h2><p>쭉한의원의 진료 공간을 만나보세요.</p></div><figure><img loading="lazy" src="${escapeHTML(clinic.clinicPhoto)}" alt="쭉한의원 진료 공간"></figure></section>`;}
+// 홈 확장 섹션(기상한의원 홈 구성을 참고): 치료 원칙, 증상 바로가기, 대표 한약, 영상, 칼럼, 자주 묻는 질문.
+const jjukWay=[
+['풀다','통증이 가장 심한 곳부터','굳은 근육과 관절을 침·약침·물리치료로 먼저 풀어 오늘의 통증부터 줄입니다.'],
+['펴다','눈으로 확인하고 원인을 바로잡기','움직임 평가와 초음파로 원인을 확인하고, 추나로 틀어진 정렬과 움직임을 바로 폅니다.'],
+['쭉','다시 아프지 않게 이어가기','집에서 할 동작과 생활 습관, 필요하면 체질에 맞는 한약까지 함께 안내합니다.']];
+const quickTopics=[['pain','back'],['pain','neck'],['pain','shoulder'],['pain','pelvis'],['pain','wrist'],['pain','ankle'],['accident','whiplash'],['accident','head'],['herbal','menopause']];
+const signatureHerbs=[
+['herbal/gongjin','기력 회복','공진단','쉬어도 피곤이 풀리지 않을 때, 지금 드시는 약과 건강 상태를 먼저 확인하고 처방을 상의합니다.'],
+['herbal/gyeongok','식욕 · 컨디션','경옥고','식사량이 줄고 기운이 떨어졌다면 그 원인부터 살핀 뒤, 혈당과 복용 약을 확인하고 권합니다.'],
+['herbal/prescription','체질 맞춤','체질 맞춤 처방','수면·소화·생활 리듬을 듣고, 목표에 맞을 때만 처방합니다. 상담만 받으셔도 괜찮습니다.']];
+const homeFaq=[
+['처음 가면 어떤 순서로 진료하나요?','어디가 언제부터 불편한지 듣고, 움직임과 힘·감각을 확인합니다. 필요하면 초음파로 살핀 뒤 치료 방법을 함께 정합니다.'],
+['침이나 추나가 무서운데 괜찮을까요?','먼저 말씀해 주세요. 예상되는 자극과 불편을 설명드리고, 원하지 않는 치료는 빼고 진행할 수 있습니다.'],
+['추나도 건강보험이 되나요?','침·추나는 급여 요건과 환자 상황에 따라 본인부담금이 달라집니다. 약침 등 비급여 항목은 시행 전에 비용을 안내합니다.'],
+['교통사고 접수번호가 없어도 예약할 수 있나요?','네. 접수번호가 없어도 상담 예약은 가능합니다. 자동차보험 적용은 보험사의 지급보증과 진료 항목에 따라 달라집니다.'],
+['신발을 벗고 들어가야 하나요?','아니요. 신발을 신은 채로 들어오시면 됩니다.'],
+['지금 먹는 약이 있어도 한약을 먹을 수 있나요?','복용 중인 약 이름이나 포장 사진을 가져오시면 함께 확인합니다. 확인 후 처방 여부를 정합니다.'],
+['주차할 수 있나요?',()=>escapeHTML(clinic.parking)||'개원 장소가 확정되면 주차 가능 여부와 대수, 요금을 안내드립니다.']];
+const plannedColumns=[['화','통증·재활','허리 디스크, 수술 전에 먼저 확인할 것들'],['목','내과·체질','공진단, 누구에게 맞고 누구에게 맞지 않을까'],['화','통증·재활','오십견은 정말 1년 기다리면 나을까'],['목','내과·체질','갱년기 열감과 잠, 한약이 도울 수 있는 것']];
+function columnList(){
+ const posted=(clinic.columns||[]).filter(c=>secureUrl(c[2]));
+ if(posted.length)return '<ul class="column-list">'+posted.slice(0,4).map(([date,title,url])=>`<li><a href="${escapeHTML(secureUrl(url))}"><time>${escapeHTML(date)}</time><strong>${escapeHTML(title)}</strong><span>글 · 감수 이성민 원장</span></a></li>`).join('')+'</ul>';
+ return '<ul class="column-list">'+plannedColumns.map(([day,axis,title])=>`<li><div><time>${day}요일 · ${axis}</time><strong>${title}</strong><span>연재 예정</span></div></li>`).join('')+'</ul><p class="note">네이버 블로그에 매주 화요일(통증·재활), 목요일(내과·체질) 글이 올라갑니다. 위 목록은 연재 예정 주제입니다.</p>';
+}
+const mapCard=()=>`<div class="map-card"><svg viewBox="0 0 320 150" aria-hidden="true"><path d="M0 104H320M118 0V150M0 30 320 140" stroke="currentColor" stroke-opacity=".12" stroke-width="12" fill="none"/><path d="M0 62H320" stroke="var(--accent)" stroke-width="4" stroke-dasharray="10 7"/><circle cx="150" cy="70" r="24" fill="var(--accent)" fill-opacity=".35"/><path d="M150 48c-11 0-19 8-19 19 0 13 19 29 19 29s19-16 19-29c0-11-8-19-19-19Z" fill="var(--navy)"/><circle cx="150" cy="66" r="6.5" fill="var(--accent)"/></svg>${secureUrl(clinic.mapUrl)?`<a class="btn2" href="${escapeHTML(secureUrl(clinic.mapUrl))}">${icon('pin',16)}지도 앱에서 열기</a>`:'<span class="map-pending">지도는 개원 장소가 정해지면 연결됩니다</span>'}</div>`;
+// 연수·진료 현장 영상. 넓은 화면은 16:9, 휴대폰 세로 화면(640px 이하)은 9:16 영상을 화면 폭 가득 보여 줍니다.
+const tallFilmQuery=matchMedia('(max-width: 640px)');
+const storyFilmSource=()=>tallFilmQuery.matches?{src:media.storyTall,poster:media.storyTallPoster,tall:true}:{src:media.story,poster:media.storyPoster,tall:false};
+const storyFilmLabel='이성민 원장의 연수와 진료 현장 영상. 미국 미시간주립대학교 정골의과대학 연수, 자생 메디컬 아카데미 해외 의료 연수단 교육, 무주 세계 태권도 그랑프리 한의 진료실 의무위원';
+function storyFilm(label){const f=storyFilmSource();return `<section class="story-film${f.tall?' is-tall':''}" aria-label="${label}"><video id="story-film" src="${f.src}" poster="${f.poster}" autoplay muted playsinline webkit-playsinline loop preload="metadata" disablepictureinpicture tabindex="-1" aria-label="${storyFilmLabel}"><a href="${f.src}">영상 보기</a></video><div class="story-film-tools"><button type="button" class="story-film-btn" data-doctor-motion-toggle aria-controls="story-film">일시정지</button><button type="button" class="story-film-btn" data-film-full aria-controls="story-film">전체 화면</button></div></section>`;}
 function home(){return `<section class="cinema ${clinic.video?'has-video':''}" aria-label="쭉한의원 소개">
 <div class="cinema-visual"><div class="brand-scene" aria-hidden="true"><div class="brand-orbit orbit-one"></div><div class="brand-orbit orbit-two"></div><div class="brand-sign"><span class="brand-emblem">${brandGlyph()}</span><span class="brand-scene-wordmark">${brandWordmark()}</span><span class="brand-scene-caption">CARE THAT STAYS WITH YOU</span></div></div>${clinic.video?`<video class="cinema-video" muted loop playsinline preload="metadata" poster="${media.main}" aria-label="쭉한의원 소개 영상"><source src="${escapeHTML(clinic.video)}"></video>`:''}</div>
-<div class="cinema-content"><div class="film-eyebrow" lang="en">JJUK · CARE FOR YOUR EVERYDAY</div><h1>다시, 편안하게.<br>아픔 없이<br><em class="slogan-jjuk"><span class="visually-hidden">쭉.</span>${brandGlyph()}<span class="slogan-dot" aria-hidden="true"></span></em></h1><p class="cinema-intro">아픈 곳도, 걱정되는 마음도 편하게 이야기하세요.<br>당신의 일상을 함께 생각하는 쭉한의원입니다.</p><div class="cinema-actions">${button('나에게 맞는 진료','pain')}<button class="film-open" type="button" data-film-open>${icon(clinic.video?'play':'plus',14)}${clinic.video?'영상 크게 보기':'쭉한의원 만나보기'}</button></div></div>
+<div class="cinema-content"><div class="film-eyebrow" lang="en">JJUK · CARE FOR YOUR EVERYDAY</div><h1>다시, 편안하게.<br>아픔 없이<br><em class="slogan-jjuk"><span class="visually-hidden">쭉.</span>${brandGlyph()}<span class="slogan-dot" aria-hidden="true"></span></em></h1><p class="cinema-intro">아픈 곳도, 걱정되는 마음도 편하게 이야기하세요.<br>당신의 일상을 함께 생각하는 쭉한의원입니다.</p><ul class="cinema-chips" aria-label="진료 요약"><li>평일 ${escapeHTML(clinic.weekdayDisplay)}</li><li>토요일 ${escapeHTML(clinic.saturdayDisplay)}</li><li>${ready?'진료 중':'2027년 개원 예정'}</li></ul><div class="cinema-actions">${button('나에게 맞는 진료','pain')}<button class="film-open" type="button" data-film-open>${icon(clinic.video?'play':'plus',14)}${clinic.video?'영상 크게 보기':'쭉한의원 만나보기'}</button></div></div>
 <div class="film-bottom"><span lang="en">WITH YOU, ALWAYS</span><span class="film-rule" aria-hidden="true"></span><button class="film-pause" type="button" data-motion-toggle aria-label="움직임 일시정지">Ⅱ</button></div>
 </section><section class="brand-promise" aria-label="쭉한의원의 약속"><p class="promise-en" lang="en">OUR PROMISE TO YOU</p><h2>진심 어린 건강 관리, <span class="promise-emblem" role="img" aria-label="쭉">${brandGlyph()}</span></h2><p class="promise-sub">‘쭉’ 건강을 책임지겠습니다.</p></section>
-<section class="pad"><div class="homeheading"><div><div class="kicker" lang="en">Care guide</div><h2>어떤 점이 불편하신가요?</h2></div><a class="plainlink" href="#first">처음 오시는 분 ${icon('chev',14)}</a></div><div class="homecards">${Object.entries(departments).map(([key,d])=>`<a class="dept-card" href="#${key}"><span class="dept-tag">${d.name}</span>${art(d.icon)}<strong>${d.home}</strong><span class="small">${d.desc}</span><span class="circle-arrow">${icon('arrow',16)}</span></a>`).join('')}</div></section>
-<section class="clinic-values"><div class="values-inner"><div class="values-heading"><div class="kicker" lang="en">THE JJUK WAY</div><h2>몸도 마음도 편안한 진료.<br>쭉한의원이 지킬 약속입니다.</h2><p>좋은 진료는 편안하게 이야기할 수 있는 순간부터 시작됩니다.</p></div><div class="values-grid"><article><span class="value-number">01</span><h3>진심 어린 건강 관리</h3><p>작은 불편을 세심하게 듣고,<br>건강한 일상을 함께 만들어가도록.</p></article><article><span class="value-number">02</span><h3>전문적인 실력</h3><p>몸의 상태를 세심하게 살피고,<br>치료가 필요한 이유를 이해할 수 있도록.</p></article><article><span class="value-number">03</span><h3>끊임없는 발전</h3><p>진료를 돌아보고 배움을 이어가며,<br>더 나은 진료 경험을 만들어가도록.</p></article></div></div></section>
-<section class="pad doctor-teaser"><div><div class="kicker" lang="en">PEOPLE AT JJUK</div><h2>쭉한의원에서 만날 의료진</h2><p>이성민 원장 · 한방재활의학과 전문의</p></div><a href="#doctor" class="doctor-teaser-link"><div class="doctor-teaser-portrait"><img src="${media.main}" alt="이성민 원장" loading="lazy"></div><span>의료진 이야기 ${icon('arrow',18)}</span></a></section>${mediaField()}
-<section class="pad visit-grid"><article><div class="kicker" lang="en">Opening hours</div><h2>진료시간</h2>${hoursTable()}<p class="note">${hourNote()}</p></article><article><div class="kicker" lang="en">Visit us</div><h2>오시는 길</h2>${visitTable()}<a class="plainlink" href="#visit">방문 안내 보기 ${icon('arrow',16)}</a></article></section>`;}
+<section class="jjuk-way" aria-labelledby="way-title"><div class="way-head"><div class="kicker" lang="en">HOW WE TREAT</div><h2 id="way-title">풀고, 펴고, 쭉 갑니다</h2><p>아픈 곳을 먼저 달래고, 원인을 바로잡고, 다시 아프지 않게 일상까지 이어갑니다.</p></div><ol class="way-steps">${jjukWay.map(([w,t,b])=>`<li><strong class="way-word">${w}</strong><b>${t}</b><p>${b}</p></li>`).join('')}</ol></section>
+<section class="pad"><div class="homeheading"><div><div class="kicker" lang="en">Care guide</div><h2>어떤 점이 불편하신가요?</h2></div><a class="plainlink" href="#first">처음 오시는 분 ${icon('chev',14)}</a></div><div class="homecards">${Object.entries(departments).map(([key,d])=>`<a class="dept-card" href="#${key}"><span class="dept-tag">${d.name}</span>${art(d.icon)}<strong>${d.home}</strong><span class="small">${d.desc}</span><span class="circle-arrow">${icon('arrow',16)}</span></a>`).join('')}</div><div class="quick-head"><h3>증상으로 바로 찾기</h3><span class="note">아픈 곳을 누르면 자세한 설명으로 이동합니다</span></div><div class="quick-tiles">${quickTopics.map(([key,id])=>{const r=topics[key].find(x=>x[0]===id);return `<a class="quick-tile" href="#${key}/${id}"><small lang="en">${({pain:'Pain',accident:'Accident',herbal:'Herbal'})[key]} · ${id.replace('-',' ')}</small><strong>${r[2]}</strong><span>${r[3]}</span></a>`}).join('')}</div></section><section class="pad sig-herbs"><div class="homeheading"><div><div class="kicker" lang="en">Herbal medicine</div><h2>쭉한의원의 한약</h2></div><a class="plainlink" href="#herbal">한약 · 체질 진료 전체 보기 ${icon('chev',14)}</a></div><p class="sig-lead">통증 치료만으로 회복이 더딜 때, 몸 바탕부터 함께 살핍니다. 모든 처방은 진찰과 복용 약 확인 뒤에 정합니다.</p><div class="sig-cards">${signatureHerbs.map(([href,tag,title,body])=>`<a class="sig-card" href="#${href}"><span class="sig-tag">${tag}</span><strong>${title}</strong><p>${body}</p><span class="circle-arrow">${icon('arrow',16)}</span></a>`).join('')}</div></section>
+<section class="clinic-values"><div class="values-inner"><div class="values-heading"><div class="kicker" lang="en">THE JJUK WAY</div><h2>몸도 마음도 편안한 진료.<br>쭉한의원이 지킬 약속입니다.</h2><p>좋은 진료는 편안하게 이야기할 수 있는 순간부터 시작됩니다.</p></div><div class="values-grid"><article><span class="value-number">01</span><h3>진심 어린 건강 관리</h3><p>작은 불편을 세심하게 듣고,<br>건강한 일상을 함께 만들어가도록.</p></article><article><span class="value-number">02</span><h3>전문적인 실력</h3><p>몸의 상태를 세심하게 살피고,<br>치료가 필요한 이유를 이해할 수 있도록.</p></article><article><span class="value-number">03</span><h3>끊임없는 발전</h3><p>진료를 돌아보고 배움을 이어가며,<br>더 나은 진료 경험을 만들어가도록.</p></article></div></div></section><section class="pad doc-card" aria-labelledby="doc-title"><div class="doc-photo"><img src="${media.main}" alt="이성민 원장" loading="lazy"></div><div class="doc-body"><div class="kicker" lang="en">PEOPLE AT JJUK</div><h2 id="doc-title">원장이 처음부터 끝까지<br>직접 진료합니다</h2><p class="doc-name"><strong>이성민 원장</strong><span>한방재활의학과 전문의</span></p><p class="doc-field">척추 · 관절 통증 · 교통사고 · 근골격 초음파</p><blockquote>어디가 아픈지, 어떤 순간이 불편한지 묻고 치료 방향을 알기 쉽게 설명드리겠습니다.</blockquote><ul class="doc-cred">${primaryCredentials.slice(0,6).map(c=>`<li>${c}</li>`).join('')}</ul><a class="plainlink" href="#doctor">학력 · 경력 · 학회 전체 보기 ${icon('arrow',16)}</a></div></section>
+${storyFilm('이성민 원장의 연수와 진료 현장 영상')}${mediaField()}
+<section class="pad visit-grid home-visit"><article><div class="kicker" lang="en">Opening hours</div><h2>진료시간</h2><p class="visit-notice">${icon('clock',16)}<span>일요일 휴진 · 공휴일 진료는 개원 시 안내합니다</span></p>${hoursTable()}<p class="note">${hourNote()}</p></article><article><div class="kicker" lang="en">Visit us</div><h2>오시는 길</h2>${mapCard()}${visitTable()}<a class="plainlink" href="#visit">방문 안내 보기 ${icon('arrow',16)}</a></article></section>
+<section class="pad home-columns"><div class="homeheading"><div><div class="kicker" lang="en">Health column</div><h2>최근 건강 칼럼</h2></div>${secureUrl(clinic.blog)?`<a class="plainlink" href="${escapeHTML(secureUrl(clinic.blog))}">칼럼 전체 보기 ${icon('north',14)}</a>`:''}</div>${columnList()}</section>
+<section class="pad home-faq"><div class="homeheading"><div><div class="kicker" lang="en">FAQ</div><h2>자주 묻는 질문</h2></div><a class="plainlink" href="#first">처음 오시는 분 ${icon('chev',14)}</a></div>${faq(homeFaq.map(([q,a])=>[q,typeof a==='function'?a():a]))}</section>${band('')}`;}
 const accidentReception=[['희망일 선택','보험 접수번호가 없어도 상담을 신청할 수 있습니다.'],['접수 정보 확인','사고일과 보험사 대인 접수번호가 있다면 알려주세요.'],['보장 범위 확인','담당자가 지급보증 여부와 필요한 서류를 확인합니다.'],['예약 확정','담당자 연락으로 시간을 확인한 뒤 방문합니다.']];
 function hub(key){const d=departments[key];return topBanner(d.en,d.name,d.intro)+crumb('',d.name)+(key==='accident'?section('01','자동차보험 접수 순서',steps(accidentReception)):'')+
 `<section class="pad${key==='accident'?' numbered':''}" aria-label="${d.name} 증상 목록"><div class="hubg">${topics[key].map(row=>`<a class="hubc" href="#${key}/${row[0]}"><span class="small-label" lang="en">${row[0].replace('-',' ')}</span><h2>${row[1]}</h2><p>${row[3]}</p><span class="more">자세히 보기 ${icon('arrow',16)}</span></a>`).join('')}</div></section>`+band(key);}
@@ -146,15 +179,13 @@ function doctor(){
  '동국대학교 한의과대학 졸업'
  ]);
  const experience=cvList([
- '장성공립노인전문요양병원 한방과장',
- '강남자생한방병원 진료원장 · TA센터 진료원장',
- '강남자생한방병원 외래 대진 · 병동 주치의',
- '강남자생한방병원 국제진료센터 외국인 진료 · 몽골 해외출장진료',
+ '강남자생한방병원 TA센터 진료원장',
+ '무주 세계 태권도 그랑프리 한의 진료실 의무위원',
  '자생 메디컬 아카데미 원장 · Project Manager',
  '해외 의료 연수단 교육 · ACCME 인증 관리 · 병원 투어 · 의료진 교육 자료 제작',
- '전라남도 공중보건한의사 대표',
  '네이버 지식iN 상담한의사',
- '무주 세계 태권도 그랑프리 한의 진료실 의무위원'
+ '장성공립노인전문요양병원 한방과장',
+ '전라남도 공중보건한의사 대표'
  ]);
  const certifications=cvList([
  '미국 근골격계초음파 (RMSK) 인증',
@@ -164,11 +195,11 @@ function doctor(){
  '대한스포츠한의학회 공인 팀닥터 프로그램 수료',
  '척추신경추나의학회 정규과정 수료',
  '한방비만치료 전문가 과정 수료',
- '미국 미시간주립대학교 정골의과대학(MSUCOM) 고급 정골의학 연수 완료',
- '베트남 의사 예비면허 취득'
+ '미국 미시간주립대학교 정골의과대학(MSUCOM) 고급 정골의학 연수 완료'
  ]);
  const societies=cvList([
- '대한스포츠한의학회 예비기획위원 활동',
+ '대한스포츠한의학회 정회원 · 기획위원',
+ '대한통합레이저의학회 정회원',
  '한방재활의학과학회 평생회원',
  '한방비만학회 정회원',
  '대한동의방약학회 정회원',
@@ -181,11 +212,10 @@ function doctor(){
  ];
  return topBanner('People at JJUK','의료진 이야기','환자의 이야기를 듣고, 더 나은 일상을 함께 생각합니다.')+crumb('','의료진')+
  section('01','이성민 원장',`<div class="story doctor-story"><img src="${media.main}" alt="이성민 원장 메인 프로필"><div><div class="kicker">LEE SEONG MIN · K.M.D.</div><h2>편안하게 이야기하고,<br>충분히 이해할 수 있도록.</h2><p>어디가 아픈지, 어떤 순간이 불편한지, 다시 하고 싶은 일은 무엇인지 묻겠습니다. 진료 과정과 치료 방향을 알기 쉽게 설명하며 함께 살피겠습니다.</p><h3 class="credentials-heading">주요 약력</h3>${credentials}</div></div>`)+
- section('02','진료와 배움의 현장',`<div class="doctor-film-intro"><div><div class="kicker" lang="en">LEARNING & CARING</div><h2>배움을 이어가고,<br>현장에서 함께합니다.</h2></div><p>미시간주립대학교 연수부터<br>무주 태권도 진료 현장까지.</p></div><figure class="doctor-film"><video id="doctor-story-film" src="${media.story}" poster="${media.storyPoster}" autoplay muted playsinline webkit-playsinline loop preload="metadata" disablepictureinpicture tabindex="-1" aria-label="쭉한의원 이성민 원장의 연수와 진료 현장 영상" aria-describedby="doctor-film-caption"><a href="${media.story}">진료 현장 영상 보기</a></video><figcaption id="doctor-film-caption"><span>연수와 진료 현장의 기록</span><button type="button" class="film-motion-toggle" data-doctor-motion-toggle aria-controls="doctor-story-film">움직임 멈춤</button></figcaption></figure>`)+
+ section('02','진료와 배움의 현장',`<p class="film-places">미국 미시간주립대학교 정골의과대학 · 자생 메디컬 아카데미 · 무주 세계 태권도 그랑프리</p>`)+storyFilm('진료와 배움의 현장 영상')+
  section('03','학력·경력·자격',`<div class="cv-groups">${cvGroup('학력','경희대학교 · 동국대학교',education,true)}${cvGroup('진료·교육·대외활동','임상 진료와 의료 교육, 지역사회 활동',experience,true)}${cvGroup('자격 및 연수','근골격계 초음파 · 교정운동 · 스포츠의학 · 추나',certifications,true)}${cvGroup('학회 활동','학회 회원 및 위원 활동',societies)}</div>`)+
  section('04','수상 및 연구 이력',`<div class="award-grid"><article class="award-feature"><span class="award-year">AWARD</span><h3>보건복지부장관 표창</h3><p>일차의료건강증진사업</p></article><article class="award-secondary"><span class="award-year">AWARD</span><h3>KIOM 글로벌 원정대 대상</h3><p>한국한의학연구원 글로벌 원정대<br>팀장 역임 및 대상 수상</p></article></div><div class="research-heading"><h3>주요 연구 및 학술활동</h3><p>SCI(E) 논문 3편 · KCI 논문 5편 게재<br>ISPOR ASIA Tokyo 학회 포스터 제1저자 발표</p></div><div class="paper-list">${papers.map((paper,i)=>`<article class="paper-card"><span class="paper-number">0${i+1}</span><div><p class="paper-journal">${paper[2]}</p><h4>${paper[0]}</h4><p class="paper-title" lang="en">${paper[1]}</p><a href="${paper[3]}" target="_blank" rel="noopener noreferrer" class="plainlink">논문 정보 보기 ${icon('north',13)}<span class="sr-only">(새 창)</span></a></div></article>`).join('')}</div>`)+
- section('05','배움을 진료로 이어갑니다',`<div class="field doctor-training"><div><div class="kicker" lang="en">CONTINUING EDUCATION</div><h2>움직임을 이해하는 배움</h2><p>미국 미시간주립대학교 정골의과대학(MSUCOM)의 고급 정골의학 연수를 이수했습니다. 척추와 골반의 움직임을 평가하는 수기치료 과정을 통해 진료에 필요한 관점을 넓혔습니다.</p></div><figure><img src="${media.training}" loading="lazy" alt="미시간주립대학교 정골의학 연수 수료증을 들고 촬영한 이성민 원장"><figcaption>미시간주립대학교 정골의과대학(MSUCOM) 연수 수료</figcaption></figure></div>`)+
- section('06','현장에서 나누는 진료 경험',`<div class="field doctor-training"><div><div class="kicker" lang="en">CLINICAL EDUCATION</div><h2>설명하고, 함께 살피는 진료</h2><p>자생 메디컬 아카데미에서 해외 의료진 연수단 교육을 담당했습니다. 진료 경험을 나누고 치료 과정을 설명하며, 임상에서의 배움을 이어왔습니다.</p></div><figure><img src="${media.education}" loading="lazy" alt="해외 의료진 연수단을 대상으로 진료 과정을 설명하는 이성민 원장"><figcaption>해외 의료진 대상 임상 교육 현장</figcaption></figure></div>`)+band(null);
+ section('05','현장에서 나누는 진료 경험',`<div class="field doctor-training"><div><div class="kicker" lang="en">CLINICAL EDUCATION</div><h2>설명하고, 함께 살피는 진료</h2><p>자생 메디컬 아카데미에서 해외 의료진 연수단 교육을 담당했습니다. 진료 경험을 나누고 치료 과정을 설명하며, 임상에서의 배움을 이어왔습니다.</p></div><figure><img src="${media.education}" loading="lazy" alt="해외 의료진 연수단을 대상으로 진료 과정을 설명하는 이성민 원장"><figcaption>해외 의료진 대상 임상 교육 현장</figcaption></figure></div>`)+band(null);
 }
 function infoPage(id){let title=names[id],content='';
  if(id==='first')content=section('01','첫 방문 전에 궁금한 점',faq([['한 번 방문하면 얼마나 걸리나요?',escapeHTML(clinic.visitDuration)+' 초진에는 문진과 움직임 평가가 포함됩니다.'],['몇 번 방문해야 하나요?','첫 방문에서 생활 목표를 정하고, 증상과 재평가 결과에 따라 방문 간격을 상의합니다.'],['침이나 추나가 아플까 걱정돼요.','먼저 진찰을 받고 방법을 결정할 수 있습니다. 바늘이나 특정 동작이 두렵다면 진료 전에 말씀해 주세요.'],['보험과 비용은 어떻게 확인하나요?','진료 항목에 따라 급여 여부와 본인부담금이 달라집니다. <a class="plainlink" href="#fees">비급여 비용 안내 '+icon('chev',13)+'</a>'],['차를 가져가도 되나요?',escapeHTML(clinic.parking)||'주차 여부·대수·비용은 개원 장소 확정 후 오시는 길에 안내합니다.'],['무엇을 준비할까요?','복용 중인 약 목록과 기존 검사 결과가 있다면 가져오세요. 교통사고 상담은 대인 접수번호가 있으면 함께 준비해 주세요.']]));
@@ -241,9 +271,19 @@ function bindForm(){
  refresh();
 }
 function layout(){
- byId('site-header').innerHTML=`<div class="utility"><span><i class="dot"></i>${ready?'진료·예약 안내':'개원 준비 중'}</span><a href="#hours">${icon('clock',13)}진료시간 안내</a><button class="util-phone" data-contact="phone">${clinic.phone?escapeHTML(clinic.phone):'대표전화 개설 예정'}</button></div><div class="top">${wordmark()}<nav class="nav" aria-label="주 메뉴">${menus}</nav><a class="btn top-book" href="#booking/general">${icon('book',16)} 진료 예약</a><button class="hamb" type="button" id="hamb" aria-label="메뉴 열기" aria-expanded="false" aria-controls="drawer">${icon('menu',22)}</button></div><nav id="drawer" class="drawer" aria-label="모바일 주 메뉴" hidden>${navItems.map(([id,n])=>`<a href="#${id}" data-nav="${id}">${n}${icon('chev',14)}</a>`).join('')}</nav>`;
- byId('site-footer').innerHTML=`<div class="footer-top"><span class="footer-brand" role="img" aria-label="쭉한의원">${brandWordmark()}</span><nav class="footlinks" aria-label="이용 안내"><a href="#fees">비급여 진료비용</a><a href="#privacy">개인정보처리방침</a><a href="#first">초진 안내</a></nav></div><p>상호 쭉한의원 · 대표자 이성민 · 사업자등록번호 ${escapeHTML(clinic.business)||'개원 시 공지'} · 개설신고번호 ${escapeHTML(clinic.permit)||'개원 시 공지'}</p><p>주소 ${escapeHTML(clinic.address)||'개원 장소 확정 후 안내'} · 대표전화 ${escapeHTML(clinic.phone)||'개설 후 안내'}</p>`;
+ byId('site-header').innerHTML=`<div class="utility"><span><i class="dot"></i>${ready?'진료·예약 안내':'개원 준비 중'}</span><span class="util-links"><a href="#hours">${icon('clock',13)}진료시간 안내</a>${secureUrl(clinic.blog)?`<a class="util-blog" href="${escapeHTML(secureUrl(clinic.blog))}">네이버 블로그</a>`:''}</span><button class="util-phone" data-contact="phone">${clinic.phone?escapeHTML(clinic.phone):'대표전화 개설 예정'}</button></div><div class="top">${wordmark()}<nav class="nav" aria-label="주 메뉴">${menus}</nav><a class="btn top-book" href="#booking/general">${icon('book',16)} 진료 예약</a><button class="hamb" type="button" id="hamb" aria-label="메뉴 열기" aria-expanded="false" aria-controls="drawer">${icon('menu',22)}</button></div><nav id="drawer" class="drawer" aria-label="모바일 주 메뉴" hidden>${navItems.map(([id,n])=>`<a href="#${id}" data-nav="${id}">${n}${icon('chev',14)}</a>`).join('')}</nav>`;
+ byId('site-footer').innerHTML=`<div class="footer-top"><span class="footer-brand" role="img" aria-label="쭉한의원">${brandWordmark()}</span><nav class="footlinks" aria-label="이용 안내"><a href="#fees">비급여 진료비용</a><a href="#privacy">개인정보처리방침</a><a href="#first">초진 안내</a></nav></div><p class="footer-slogan">다시, 편안하게. 아픔 없이 쭉.</p><div class="footer-map"><nav aria-label="진료"><h3>진료</h3>${Object.entries(departments).map(([id,d])=>`<a href="#${id}">${d.name}</a>`).join('')}</nav><nav aria-label="안내"><h3>안내</h3><a href="#doctor">의료진</a><a href="#hours">진료시간</a><a href="#visit">오시는 길</a><a href="#first">초진 안내</a><a href="#booking/general">진료 예약</a></nav><nav aria-label="더 보기"><h3>더 보기</h3>${secureUrl(clinic.blog)?`<a href="${escapeHTML(secureUrl(clinic.blog))}">네이버 블로그</a>`:''}<a href="#fees">비급여 진료비용</a><a href="#privacy">개인정보처리방침</a></nav></div><p>상호 쭉한의원 · 대표자 이성민 · 사업자등록번호 ${escapeHTML(clinic.business)||'개원 시 공지'} · 개설신고번호 ${escapeHTML(clinic.permit)||'개원 시 공지'}</p><p>주소 ${escapeHTML(clinic.address)||'개원 장소 확정 후 안내'} · 대표전화 ${escapeHTML(clinic.phone)||'개설 후 안내'}</p><p class="footer-warn">치료 효과와 기간은 사람마다 다를 수 있습니다.</p>`;
  byId('mobilebar').innerHTML=contact('phone')+contact('chat')+`<a class="reserve top-book" href="#booking/general">${icon('book')}예약</a><a href="#visit">${icon('pin')}오시는 길</a>`;
+}
+
+// 개원 전 안내 카드: 홈에서만, 24시간 다시 보지 않기 지원.
+function openingNotice(){
+ if(ready)return;let el=byId('open-notice');
+ if(!el){el=document.createElement('aside');el.id='open-notice';el.className='open-notice';el.setAttribute('aria-label','개원 안내');el.hidden=true;el.innerHTML=`<div class="open-notice-head"><span class="kicker" lang="en">NOTICE</span><strong>쭉한의원은 2027년 개원을 준비하고 있습니다</strong></div><p>개원 장소와 일정은 이 홈페이지${secureUrl(clinic.blog)?'와 네이버 블로그':''}에서 가장 먼저 알려드립니다.</p><div class="open-notice-actions"><button type="button" data-notice="day">24시간 동안 보지 않기</button><button type="button" data-notice="close">닫기 ×</button></div>`;document.body.append(el);
+  el.addEventListener('click',e=>{const b=e.target.closest('[data-notice]');if(!b)return;if(b.dataset.notice==='day'){try{localStorage.setItem('jjuk-notice',String(Date.now()+864e5))}catch{}}el.hidden=true;});}
+ let until=0;try{until=Number(localStorage.getItem('jjuk-notice'))||0}catch{}
+ const onHome=!location.hash||location.hash==='#home';
+ el.hidden=!(onHome&&Date.now()>until&&!el.dataset.closed);
 }
 function linkBooking(key){document.querySelectorAll('.top-book').forEach(a=>a.href='#'+bookingLink(key));}
 function setMenu(open){const btn=byId('hamb');byId('drawer').hidden=!open;btn.setAttribute('aria-expanded',String(open));btn.setAttribute('aria-label',open?'메뉴 닫기':'메뉴 열기');btn.innerHTML=icon(open?'close':'menu',22);}
@@ -270,7 +310,7 @@ let doctorFilmUserPaused=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function applyDoctorFilmMotion(){
  const video=doctorFilm;if(!video?.isConnected)return;
  const button=document.querySelector('[data-doctor-motion-toggle]');
- if(button){button.textContent=doctorFilmUserPaused?'움직임 재생':'움직임 멈춤';button.setAttribute('aria-label',doctorFilmUserPaused?'진료 현장 영상 재생':'진료 현장 영상 일시정지');}
+ if(button){button.textContent=doctorFilmUserPaused?'재생':'일시정지';button.setAttribute('aria-label',doctorFilmUserPaused?'연수와 진료 현장 영상 재생':'연수와 진료 현장 영상 일시정지');}
  if(doctorFilmUserPaused||!doctorFilmInView||document.hidden){video.pause();return;}
  if(video.paused)video.play().catch(error=>{
   if(error.name==='AbortError'||video!==doctorFilm||!video.isConnected)return;
@@ -281,7 +321,7 @@ function applyDoctorFilmMotion(){
 function initDoctorFilm(){
  if(doctorFilmObserver)doctorFilmObserver.disconnect();
  if(doctorFilm)doctorFilm.pause();
- doctorFilm=byId('doctor-story-film');doctorFilmInView=false;
+ doctorFilm=byId('story-film');doctorFilmInView=false;
  if(!doctorFilm)return;
  doctorFilm.muted=true;doctorFilm.defaultMuted=true;doctorFilm.playsInline=true;
  if(doctorFilmUserPaused)doctorFilm.autoplay=false;
@@ -347,15 +387,17 @@ byId('film-dialog').addEventListener('close',()=>{const v=byId('film-dialog').qu
 byId('film-dialog').addEventListener('click',e=>{if(e.target===byId('film-dialog')){const rect=e.target.getBoundingClientRect();if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)e.target.close();}});
 document.addEventListener('visibilitychange',applyMotion);
 document.addEventListener('visibilitychange',applyDoctorFilmMotion);
+tallFilmQuery.addEventListener('change',()=>{const v=byId('story-film');if(!v)return;const f=storyFilmSource();v.poster=f.poster;v.src=f.src;v.closest('.story-film').classList.toggle('is-tall',f.tall);applyDoctorFilmMotion();});
 matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',e=>{userPaused=e.matches;doctorFilmUserPaused=e.matches;document.querySelectorAll('.reveal-pending').forEach(el=>el.classList.add('is-visible'));applyMotion();applyDoctorFilmMotion();});
 document.addEventListener('click',e=>{
  if(e.target.closest('[data-motion-toggle]')){userPaused=!userPaused;applyMotion();}
  if(e.target.closest('[data-film-open]'))openFilm();
  if(e.target.closest('[data-film-close]'))byId('film-dialog').close();
+ if(e.target.closest('[data-film-full]')){const v=byId('story-film');if(v){try{const r=v.requestFullscreen?v.requestFullscreen():v.webkitEnterFullscreen?.();if(r?.catch)r.catch(()=>{});}catch{}}}
 });
 
-layout();renderRoute(false);
-window.addEventListener('hashchange',()=>renderRoute());
+layout();renderRoute(false);openingNotice();
+window.addEventListener('hashchange',()=>{renderRoute();openingNotice();});
 document.addEventListener('click',e=>{
  if(e.target.closest('.skip')){e.preventDefault();byId('app').focus();return;}
  const hamburger=e.target.closest('#hamb');if(hamburger){setMenu(byId('drawer').hidden);return;}
