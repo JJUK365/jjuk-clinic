@@ -2,7 +2,9 @@
 // theme: lime / orange / sky. video: assets/clinic.mp4 또는 HTTPS 동영상 주소.
 export const clinic={
   brand:'쭉한의원', theme:'lime', phone:'', kakao:'', address:'', transit:'', parking:'', floor:'',
-  business:'', permit:'', mapUrl:'', exteriorPhoto:'', clinicPhoto:'', video:'',
+  business:'', permit:'', mapUrl:'',
+  // 블로그 주소와 칼럼 목록. columns 예: [['2027.04.20','글 제목','https://blog.naver.com/...']] — 비어 있으면 연재 예정 주제를 보여줍니다.
+  blog:'https://blog.naver.com/smleekmd', columns:[], exteriorPhoto:'', clinicPhoto:'', video:'',
   booking:{enabled:false,endpoint:'',replyHours:null,privacyText:'',closedDates:[]},
   // Opening hours and appointment starts below are a planning example in Korea time.
   weekday:[10,11,12,14,15,16,17,18,19], saturday:[9,10,11,12],
