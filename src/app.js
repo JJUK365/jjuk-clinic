@@ -159,10 +159,10 @@ function heroPicture(){
 const topicRow=(key,r)=>`<li><a class="topic-row" href="#${key}/${r[0]}"><span class="tr-part">${r[1]}</span><span class="tr-title">${r[2]}</span>${icon('chev',16)}</a></li>`;
 const deptPhoto={pain:media.pain,accident:media.road,herbal:media.herb,wellness:media.posture};
 const aboutRows=[
-['rope','왜 ‘푸는 것’부터 시작하나요?','굳은 채로 오래 버틴 몸은 쉽게 펴지지 않습니다. <br>가장 불편한 곳부터 침과 약침, 물리치료로 풀어 갑니다.'],
-['linen','구겨진 자리를 펴듯, 바르게','초음파와 움직임 검사로 원인을 확인합니다. <br>그다음 추나로 틀어진 정렬과 움직임을 바로 폅니다.'],
+['rope','왜 ‘푸는 것’부터 시작하나요?','굳은 채로 오래 버틴 몸은 쉽게 펴지지 않습니다. <br>가장 불편한 곳부터 개인에 맞는 치료법으로 풀어 갑니다.'],
+['chuna','구겨진 자리를 펴듯, 바르게','최신 기기를 이용한 검사로 원인을 확인합니다. <br>그다음 추나로 틀어진 정렬과 움직임을 바로 폅니다.'],
 ['path','치료가 끝난 뒤에도, 쭉','집에서 할 동작과 생활 습관을 함께 안내합니다. <br>필요하면 체질에 맞는 한약도 상의합니다.'],
-['tea','편히 머물다 가는 한의원','궁금한 점은 진료 전에 충분히 물어보셔도 됩니다.']];
+['tea','쭉, 당신의 주치의','궁금한 점은 진료 전 충분히 물어보셔도 좋습니다.']];
 const aboutRow=([img,title,body])=>`<div class="about-row"><figure><img src="${media[img]}" alt="" loading="lazy"></figure><div class="row-text"><h3>${title}</h3><p>${body}</p></div></div>`;
 const treatSteps=[
 ['scan','장갑 낀 손으로 어깨에 초음파를 대고 살피는 모습','원인부터 꼼꼼하게','언제부터, 어떤 동작에서 불편한지 먼저 ‘듣습니다’. <br>직접 움직이며 원인을 찾습니다.'],
@@ -183,7 +183,7 @@ function home(){return `<section class="home-hero" aria-labelledby="hero-title">
 <ol class="treat-rows">${treatSteps.map(([img,alt,title,body],i)=>`<li class="treat-row"><figure><img src="${media[img]}" alt="${alt}" loading="lazy"></figure><div class="row-text"><h3><span lang="en">STEP 0${i+1}</span>${title}</h3><p>${body}</p></div></li>`).join('')}</ol></div></section>
 <section class="invite" aria-labelledby="invite-title"><img src="${media.lobby}" alt="" loading="lazy"><div class="invite-in"><p class="invite-en" lang="en">LOOSEN. ALIGN. KEEP GOING.</p><h2 id="invite-title">몸이 편해지는 첫걸음</h2><a class="btn-ghost top-book" href="#booking/general">진료 예약 바로가기</a></div></section>
 <section class="doc" aria-labelledby="doc-title"><div class="wrap">${secHead('DOCTOR','의료진 소개','doc-title')}
-<div class="doc-grid"><figure class="doc-figure"><img src="${media.main}" width="915" height="1372" alt="흰 가운을 입은 이성민 대표원장" loading="lazy"></figure><div class="doc-copy"><p class="doc-name"><span>대표원장</span><strong>이성민</strong></p><p class="doc-sub">보건복지부 인증 한방재활의학과 전문의</p><hr class="hair"><ul class="doc-cred">${primaryCredentials.slice(1).map(c=>`<li>${c}</li>`).join('')}</ul><hr class="hair"><ul class="doc-cred"><li>대한스포츠한의학회 정회원 · 기획위원</li><li>한방재활의학과학회 평생회원</li><li>대한통합레이저의학회 정회원</li></ul><a class="link link-arrow" href="#doctor">약력 전체 보기${icon('arrow',16)}</a></div></div></div></section>
+<div class="doc-grid"><figure class="doc-figure"><img src="${media.mainSide}" width="1098" height="1372" alt="흰 가운을 입은 이성민 대표원장" loading="lazy"></figure><div class="doc-copy"><p class="doc-name"><span>대표원장</span><strong>이성민</strong></p><p class="doc-sub">보건복지부 인증 한방재활의학과 전문의</p><hr class="hair"><ul class="doc-cred">${primaryCredentials.slice(1).map(c=>`<li>${c}</li>`).join('')}</ul><hr class="hair"><ul class="doc-cred"><li>대한스포츠한의학회 정회원 · 기획위원</li><li>한방재활의학과학회 평생회원</li><li>대한통합레이저의학회 정회원</li></ul><a class="link link-arrow" href="#doctor">약력 전체 보기${icon('arrow',16)}</a></div></div></div></section>
 <section class="space" aria-label="공간과 분위기"><div class="space-view"><div class="space-track">${track(false)}${track(true)}</div></div><div class="wrap space-foot"><p>개원 전 공간을 구상한 이미지입니다. 실제 모습은 개원 후 사진으로 바꿉니다.</p><button type="button" data-space-toggle aria-pressed="false">흐름 멈추기</button></div></section>
 ${columnList()}
 <section class="loc" aria-labelledby="loc-title"><div class="wrap"><h2 id="loc-title">오시는 길</h2><p class="loc-lead">개원 장소가 정해지면 이곳에서 가장 먼저 안내드립니다.</p>
@@ -239,7 +239,7 @@ function doctor(){
  ['암 환자 보완치료에 관한 체계적 문헌고찰 개요','An Overview of Systematic Reviews: Complementary Therapies for Cancer Patients','Integrative Cancer Therapies','https://pubmed.ncbi.nlm.nih.gov/31876212/']
  ];
  return crumb('doctor','의료진 소개')+topBanner('의료진 소개','한방재활의학과 전문의가 처음 진찰부터 회복까지 직접 진료합니다.')+
- section('이성민 원장',`<div class="story doctor-story"><img src="${media.main}" alt="이성민 대표원장"><div><h2>편안하게 이야기하고,<br>충분히 이해할 수 있도록.</h2><p>어디가 아픈지, 어떤 순간이 불편한지, 다시 하고 싶은 일은 무엇인지 묻겠습니다. 진료 과정과 치료 방향을 알기 쉽게 설명하며 함께 살피겠습니다.</p><h3 class="credentials-heading">주요 약력</h3>${credentials}</div></div>`)+
+ section('이성민 원장',`<div class="story doctor-story"><img src="${media.mainSide}" alt="이성민 대표원장"><div><h2>편안하게 이야기하고,<br>충분히 이해할 수 있도록.</h2><p>어디가 아픈지, 어떤 순간이 불편한지, 다시 하고 싶은 일은 무엇인지 묻겠습니다. 진료 과정과 치료 방향을 알기 쉽게 설명하며 함께 살피겠습니다.</p><h3 class="credentials-heading">주요 약력</h3>${credentials}</div></div>`)+
  section('학력·경력·자격',`<div class="cv-groups">${cvGroup('학력','경희대학교 · 동국대학교',education,true)}${cvGroup('진료·교육·대외활동','임상 진료와 의료 교육, 지역사회 활동',experience,true)}${cvGroup('자격 및 연수','근골격계 초음파 · 교정운동 · 스포츠의학 · 추나',certifications,true)}${cvGroup('학회 활동','학회 회원 및 위원 활동',societies)}</div>`)+
  section('수상 및 연구 이력',`<div class="award-grid"><article class="award-feature"><span class="award-year">수상</span><h3>보건복지부장관 표창</h3><p>일차의료건강증진사업</p></article><article class="award-secondary"><span class="award-year">수상</span><h3>KIOM 글로벌 원정대 대상</h3><p>한국한의학연구원 글로벌 원정대<br>팀장 역임 및 대상 수상</p></article></div><div class="research-heading"><h3>주요 연구 및 학술활동</h3><p>SCI(E) 논문 3편 · KCI 논문 5편 게재<br>ISPOR ASIA Tokyo 학회 포스터 제1저자 발표</p></div><div class="paper-list">${papers.map(paper=>`<article class="paper-card"><div><p class="paper-journal">${paper[2]}</p><h4>${paper[0]}</h4><p class="paper-title" lang="en">${paper[1]}</p><a href="${paper[3]}" target="_blank" rel="noopener noreferrer" class="plainlink">논문 정보 보기 ${icon('north',13)}<span class="sr-only">(새 창)</span></a></div></article>`).join('')}</div>`)+band(null);
 }
