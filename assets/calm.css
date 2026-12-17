@@ -58,6 +58,13 @@ h1,h2,h3,h4{color:var(--deep)}
 .hero-scroll{display:grid;justify-items:center;gap:10px;font-family:var(--latin);font-size:11px;letter-spacing:.2em}
 .hero-scroll i{width:1px;height:34px;background:linear-gradient(#fff,#fff) 0 0/100% 100% no-repeat;animation:drop 2.2s var(--ease-in-out) infinite}
 .hero-pause{z-index:2}
+/* 첫 화면 배경: 사진 위로 반복 영상이 재생되기 시작하면 천천히 겹쳐 바뀐다 */
+.home-hero .hero-media>img,.home-hero .hero-media>video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.home-hero .hero-media>video{opacity:0;transition:opacity 1.8s var(--ease-out)}
+.home-hero .hero-media>video.is-playing{opacity:1}
+.home-hero .hero-pause{right:20px;bottom:30px;width:36px;height:36px;border:1px solid rgba(255,255,255,.55);background:transparent;color:#fff;transition:background-color .2s var(--ease-out)}
+@media(hover:hover){.home-hero .hero-pause:hover{background:rgba(255,255,255,.16)}}
+@media(min-width:1024px){.home-hero .hero-pause{right:max(var(--gutter),calc((100% - 1200px) / 2));bottom:36px}}
 @keyframes heroIn{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:none}}
 @keyframes letterIn{from{opacity:0;filter:blur(4px)}to{opacity:1;filter:none}}
 @keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
@@ -230,6 +237,7 @@ h1,h2,h3,h4{color:var(--deep)}
 }
 @media(prefers-reduced-motion:reduce){
  .home-hero .hero-media,.hero-mark .brand-stem,.letters .word>span,.hero-scroll i{animation:none}
+ .home-hero .hero-media>video{transition:none}
  .space-track{animation:none}.space-view{overflow-x:auto}.space-foot button{display:none}
  .field-card img{transition:none}
 }

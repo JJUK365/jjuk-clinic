@@ -6,3 +6,4 @@ preview.html
 *.log
 .env
 .env.*
+__pycache__/
