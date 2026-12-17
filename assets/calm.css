@@ -56,16 +56,10 @@ h1,h2,h3,h4{color:var(--deep)}
 .home-hero h1{margin:26px 0 0;font-family:var(--serif);font-size:clamp(25px,2.7vw,40px);line-height:1.5;font-weight:600;letter-spacing:-.01em;color:#fff}
 .letters .word{display:inline-block;white-space:nowrap}
 .letters .word>span{display:inline-block;animation:letterIn .9s ease both}
-.hero-sign,.grove .grove-sign{display:flex;align-items:center;justify-content:center;gap:14px}
-.hero-sign{margin:30px 0 0;font-size:clamp(13px,1.1vw,16px);letter-spacing:-.01em;animation:heroIn 1.2s 2.5s ease both}
-.signature{display:block;flex:none;width:auto;height:clamp(40px,3.6vw,54px);overflow:visible}
-.hero-sign .signature{animation:signIn 1.5s 2.9s var(--ease-in-out) both}
-@keyframes signIn{from{clip-path:inset(-10% 100% -10% -2%)}to{clip-path:inset(-10% -4% -10% -2%)}}
 .hero-foot{position:absolute;z-index:1;left:0;right:0;bottom:34px;display:flex;flex-direction:column;align-items:center;gap:22px;color:#fff;font-size:14px}
 .hero-foot p{margin:0;letter-spacing:.02em}
 .hero-scroll{display:grid;justify-items:center;gap:10px;font-family:var(--latin);font-size:11px;letter-spacing:.2em}
 .hero-scroll i{width:1px;height:34px;background:linear-gradient(#fff,#fff) 0 0/100% 100% no-repeat;animation:drop 2.2s var(--ease-in-out) infinite}
-@media(max-height:720px){.hero-scroll{display:none}.hero-sign{margin-top:20px}}
 .hero-pause{z-index:2}
 /* 첫 화면 배경: 사진 위로 반복 영상이 재생되기 시작하면 천천히 겹쳐 바뀐다 */
 .home-hero .hero-media>img,.home-hero .hero-media>video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
@@ -138,6 +132,8 @@ h1,h2,h3,h4{color:var(--deep)}
 .grove-lead span{display:block}
 .grove-lead b{font-weight:700}
 .grove .grove-sign{margin-top:clamp(20px,2vw,28px);font-size:clamp(14px,1.15vw,16px);line-height:1.6}
+.grove .grove-sign{display:flex;align-items:center;justify-content:center;gap:16px}
+.signature{display:block;flex:none;width:auto;height:clamp(46px,4.2vw,62px);overflow:visible}
 .grove .grove-say{margin-top:clamp(14px,1.5vw,22px);font-size:clamp(21px,2.3vw,32px);line-height:1.5;font-weight:700;letter-spacing:-.03em;text-shadow:0 1px 14px rgba(8,40,28,.5)}
 .grove-say span{display:block}
 .dept-desc{margin-top:14px;color:#fff;font-size:15px;line-height:1.55;letter-spacing:-.02em;word-break:keep-all}
@@ -297,7 +293,7 @@ h1,h2,h3,h4{color:var(--deep)}
  }
 }
 @media(prefers-reduced-motion:reduce){
- .home-hero .hero-media,.home-hero.is-dawn .hero-dawn,.hero-mark .brand-stem,.hero-sign,.hero-sign .signature,.letters .word>span,.hero-scroll i{animation:none}
+ .home-hero .hero-media,.home-hero.is-dawn .hero-dawn,.hero-mark .brand-stem,.letters .word>span,.hero-scroll i{animation:none}
  .home-hero .hero-media>video{transition:none}
  .space-track{animation:none}.space-view{overflow-x:auto}.space-foot button{display:none}
  .field-card img{transition:none}
