@@ -124,6 +124,9 @@ h1,h2,h3,h4{color:var(--deep)}
 .grove{position:relative;height:clamp(280px,46vw,640px);overflow:hidden;background:#8fa89c}
 .grove img{position:absolute;left:0;top:-14%;width:100%;height:128%;object-fit:cover}
 .grove::after{content:'';position:absolute;inset:0;background:rgba(40,92,76,.42)}
+.grove-mark{display:flex;justify-content:center;padding:clamp(48px,5.5vw,80px) 0 0;color:var(--brand)}
+.grove-mark .brand-stem{height:clamp(84px,8vw,116px)}
+.grove-mark+.treat{padding-top:clamp(36px,4vw,56px)}
 .grove p{position:absolute;z-index:1;inset:0;display:grid;place-items:center;margin:0;padding:0 24px;text-align:center;font-family:var(--latin);font-size:clamp(14px,2.3vw,32px);letter-spacing:.26em;color:#fff}
 
 /* ---------- 예약 띠 ---------- */
@@ -150,6 +153,39 @@ h1,h2,h3,h4{color:var(--deep)}
 .doc .doc-cred li{font-size:clamp(16px,1.4vw,19px);line-height:1.6;letter-spacing:-.025em;color:var(--ink-2)}
 .doc .link{margin-top:32px;color:var(--mid);font-size:16px}
 @media(min-width:900px){.doc .doc-grid{grid-template-columns:minmax(0,490px) minmax(0,1fr);gap:clamp(48px,7.5vw,110px);align-items:start}}
+
+/* 분야별 약력: 왼쪽에 분야, 오른쪽에 내용. 줄 간격은 좁게 */
+.doc .hair{margin:22px 0}
+.doc .doc-sub{margin-top:12px}
+.doc .doc-cred{gap:3px}
+.doc .doc-cred li{font-size:clamp(15px,1.2vw,17px);line-height:1.5}
+.doc-cred small{display:block;font-size:13px;line-height:1.4;letter-spacing:0;color:var(--muted)}
+.doc-fields{margin:18px 0 0}
+.doc-fields>div{display:grid;grid-template-columns:88px minmax(0,1fr);gap:4px 16px;padding:14px 0;border-top:1px solid var(--line)}
+.doc-fields>div:last-child{border-bottom:1px solid var(--line)}
+.doc-fields dt{font-size:16px;line-height:1.5;font-weight:700;color:var(--mid)}
+.doc-fields dd{margin:0}
+.doc .link{margin-top:20px}
+@media(max-width:480px){.doc-fields>div{grid-template-columns:1fr}}
+
+/* 의료진 페이지: 세부 약력 간격 */
+.credentials-heading{margin:14px 0 6px}
+.primary-credentials li{padding:2px 0;line-height:1.45}
+.cv-group summary{padding:10px 4px}
+.cv-group-body{padding:0 4px 8px}
+.cv-list li{padding-top:1px;padding-bottom:1px;line-height:1.45}
+.cv-list li:before{top:10px}
+.award-feature,.award-secondary{padding:14px 18px}
+.award-grid h3{margin:4px 0 2px}
+.research-heading{margin:20px 0 10px}
+
+/* 논문 첫 장(제목·초록) */
+.paper-list{gap:20px}
+.paper-card{display:flex;flex-direction:column;gap:12px;padding:0;border:0;background:none}
+.paper-sheet{display:block;overflow:hidden;border:1px solid var(--line-2);background:#fff}
+.paper-sheet img{display:block;width:100%;height:auto;transition:opacity .2s var(--ease-out)}
+@media(hover:hover){.paper-sheet:hover img{opacity:.82}}
+@media(max-width:900px){.paper-list{gap:28px}}
 
 /* ---------- 흐르는 사진 ---------- */
 .space{padding:0 0 var(--sec);overflow:hidden}
