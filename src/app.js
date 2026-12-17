@@ -134,9 +134,9 @@ const primaryCredentials=[
 ];
 // 홈의 의료진 소개에 쓰는 약력. 기본 약력 아래에 진료 분야별로 나눠 적습니다.
 const homeCredentials={
- main:['강남자생한방병원 진료원장 (TA센터)','경희대학교 한의과대학원 박사과정 (본초학)','동국대학교 한의과대학 졸업','네이버 지식iN 상담한의사','공중보건의사 직무교육 강사','일차의료 부문 보건복지부장관 표창'],
+ main:['강남자생한방병원 진료원장 (TA센터)','경희대학교 한의과대학원 박사과정 (본초학)','경희대학교 한의과대학원 석사 (본초학)','동국대학교 한의과대학 졸업','네이버 지식iN 상담한의사','공중보건의사 직무교육 강사','일차의료 부문 보건복지부장관 표창'],
  fields:[
-  ['통증·재활',['RMSK 미국 근골격계 초음파 인증<small lang="en">Registered in Musculoskeletal® sonography, APCA</small>','2026 Muju World Taekwondo Grand Prix 한의과 의무위원','대한스포츠한의학회 팀닥터 프로그램 수료 및 기획위원','NASM-CES 교정운동 전문가 자격증<small lang="en">Corrective Exercise Specialist, National Academy of Sports Medicine</small>','Michigan State University 정골의과대학 고급 정골의학 연수 수료']],
+  ['통증·재활',['RMSK 미국 근골격계 초음파 인증<small lang="en">Registered in Musculoskeletal® sonography, APCA</small>','Muju Taekwondowon 2026 World Taekwondo Grand Prix Series 한의과 의무위원','대한스포츠한의학회 팀닥터 프로그램 수료 및 기획위원','NASM-CES 교정운동 전문가 자격증<small lang="en">Corrective Exercise Specialist, National Academy of Sports Medicine</small>','Michigan State University 정골의과대학 고급 정골의학 연수 수료']],
   ['웰니스',['NSCA 상급 스포츠영양학 코치 자격증<small lang="en">Advanced Sport Nutrition Coach, NSCA Korea</small>','한방비만치료 전문가 과정 수료']]
  ]
 };
@@ -227,7 +227,7 @@ function doctor(){
  ]);
  const experience=cvList([
  '강남자생한방병원 TA센터 진료원장',
- '2026 Muju World Taekwondo Grand Prix 한의 진료실 의무위원',
+ 'Muju Taekwondowon 2026 World Taekwondo Grand Prix Series 한의 진료실 의무위원',
  '자생 메디컬 아카데미 원장 · Project Manager',
  '해외 의료 연수단 교육 · ACCME 인증 관리 · 병원 투어 · 의료진 교육 자료 제작',
  '네이버 지식iN 상담한의사',
