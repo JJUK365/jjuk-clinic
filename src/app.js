@@ -150,7 +150,7 @@ const secHead=(en,title,id,lead=null)=>`<div class="sec-head"><p class="eyebrow"
 // 첫 화면 배경. 대나무 사진을 먼저 보여 주고, 안개가 흐르는 반복 영상이 재생되면 그 위로 서서히 바꿉니다.
 // 휴대폰(640px 이하)은 세로로 자른 가벼운 파일을 씁니다. clinic.video(실제 한의원 영상)를 지정하면 그 영상을 씁니다.
 // 데이터 절약 모드에서는 사진만 둡니다. 동작 줄이기 설정이면 영상을 틀지 않고, 일시정지 버튼으로 언제든 멈출 수 있습니다.
-// 사이트에 처음 들어왔을 때 한 번, 어둑한 숲이 10초에 걸쳐 밝아집니다(assets/calm.css의 .hero-dawn).
+// 사이트에 처음 들어왔을 때 한 번, 어둑한 숲이 5초에 걸쳐 밝아집니다(assets/calm.css의 .hero-dawn).
 function heroPicture(){
  const dawn='<span class="hero-dawn" aria-hidden="true"></span>';
  const photo=`<img src="${media.bamboo}" width="1920" height="1082" alt="" fetchpriority="high">`;

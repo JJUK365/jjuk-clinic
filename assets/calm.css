@@ -65,9 +65,9 @@ h1,h2,h3,h4{color:var(--deep)}
 .home-hero .hero-media>img,.home-hero .hero-media>video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
 .home-hero .hero-media>video{opacity:0;transition:opacity 1.8s var(--ease-out)}
 .home-hero .hero-media>video.is-playing{opacity:1}
-/* 새벽에서 아침으로: 숲을 덮은 어둠이 10초에 걸쳐 걷힌다(처음 들어왔을 때 한 번). 영상은 줄곧 밝은 상태라 반복돼도 다시 어두워지지 않는다 */
+/* 새벽에서 아침으로: 숲을 덮은 어둠이 5초에 걸쳐 걷힌다(처음 들어왔을 때 한 번). 영상은 줄곧 밝은 상태라 반복돼도 다시 어두워지지 않는다 */
 .hero-dawn{position:absolute;inset:0;opacity:0;pointer-events:none;background:radial-gradient(75% 80% at 50% 12%,rgba(5,20,15,.5),rgba(5,20,15,.74))}
-.home-hero.is-dawn .hero-dawn{animation:dawn 10s cubic-bezier(.38,.05,.65,1) both}
+.home-hero.is-dawn .hero-dawn{animation:dawn 5s cubic-bezier(.38,.05,.65,1) both}
 .home-hero.is-dawn.is-held .hero-dawn{animation-play-state:paused}
 @keyframes dawn{from{opacity:1}to{opacity:0}}
 .home-hero .hero-pause{right:20px;bottom:30px;width:36px;height:36px;border:1px solid rgba(255,255,255,.7);background:rgba(8,40,25,.34);color:#fff;transition:background-color .2s var(--ease-out)}
