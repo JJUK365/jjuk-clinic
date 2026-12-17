@@ -175,6 +175,10 @@ h1,h2,h3,h4{color:var(--deep)}
 .cv-list li:before{top:10px}
 .award-feature,.award-secondary{padding:14px 18px}
 .award-grid h3{margin:4px 0 2px}
+.award-one{display:flex;align-items:center;gap:20px;padding:16px 20px;background:var(--g-alt)}
+.award-one h3{margin:2px 0;font-size:20px;line-height:1.35}
+.award-one p{margin:0;font-size:14px;line-height:1.5;color:var(--muted)}
+.award-mark{flex:none;width:64px;height:64px;color:var(--mid)}
 .research-heading{margin:20px 0 10px}
 
 /* 논문 첫 장(제목·초록) */
