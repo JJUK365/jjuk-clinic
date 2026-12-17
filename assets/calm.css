@@ -42,9 +42,10 @@ h1,h2,h3,h4{color:var(--deep)}
 @media(max-width:639px){.head-main .brand-type{font-size:24px;gap:8px}.head-main .brand-type .brand-stem{width:4.5px;height:33px}}
 
 /* ---------- 첫 화면 ---------- */
-.home-hero{position:relative;display:grid;grid-template:none;place-items:center;height:92svh;min-height:540px;max-height:1100px;overflow:hidden;background:#86a592;animation:none}
-.home-hero::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(44% 30% at 50% 53%,rgba(20,66,46,.42),transparent),linear-gradient(rgba(18,60,42,.6),rgba(26,74,52,.12) 18%,rgba(26,74,52,.08) 62%,rgba(18,60,42,.4))}
-@media(max-width:639px){.home-hero::after{background:linear-gradient(rgba(18,60,42,.5),rgba(26,74,52,.1) 20%,rgba(20,66,46,.3) 46%,rgba(20,66,46,.3) 64%,rgba(18,60,42,.42))}}
+.home-hero{position:relative;display:grid;grid-template:none;place-items:center;height:92svh;min-height:540px;max-height:1100px;overflow:hidden;background:#3d5f47;animation:none}
+/* 사진의 맑기를 지키려고 전체를 덮는 막은 두지 않고, 메뉴와 글자 뒤만 어둡게 합니다. */
+.home-hero::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(30% 23% at 50% 57%,rgba(8,40,25,.6),rgba(8,40,25,.34) 55%,transparent),radial-gradient(16% 15% at 50% 88%,rgba(8,40,25,.55),transparent),linear-gradient(rgba(8,40,25,.6),transparent 15%)}
+@media(max-width:639px){.home-hero::after{background:linear-gradient(rgba(8,40,25,.5),transparent 13%,transparent 38%,rgba(8,40,25,.44) 52%,rgba(8,40,25,.44) 64%,rgba(8,40,25,.2) 74%,rgba(8,40,25,.45))}}
 .hero-center,.hero-foot,#site-header.is-over :is(.gnb-top,.brand-type>span:last-child,.btn-solid){text-shadow:0 0 18px rgba(10,44,30,.5),0 1px 3px rgba(10,44,30,.28)}
 .home-hero .hero-media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;animation:heroIn 2.8s var(--ease-out) both}
 .hero-center{position:relative;z-index:1;padding:0 24px;text-align:center;color:#fff}
@@ -64,7 +65,7 @@ h1,h2,h3,h4{color:var(--deep)}
 .home-hero .hero-media>img,.home-hero .hero-media>video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
 .home-hero .hero-media>video{opacity:0;transition:opacity 1.8s var(--ease-out)}
 .home-hero .hero-media>video.is-playing{opacity:1}
-.home-hero .hero-pause{right:20px;bottom:30px;width:36px;height:36px;border:1px solid rgba(255,255,255,.55);background:transparent;color:#fff;transition:background-color .2s var(--ease-out)}
+.home-hero .hero-pause{right:20px;bottom:30px;width:36px;height:36px;border:1px solid rgba(255,255,255,.7);background:rgba(8,40,25,.34);color:#fff;transition:background-color .2s var(--ease-out)}
 @media(hover:hover){.home-hero .hero-pause:hover{background:rgba(255,255,255,.16)}}
 @media(min-width:1024px){.home-hero .hero-pause{right:max(var(--gutter),calc((100% - 1200px) / 2));bottom:36px}}
 @keyframes heroIn{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:none}}
@@ -117,7 +118,7 @@ h1,h2,h3,h4{color:var(--deep)}
 /* ---------- 대나무 띠 ---------- */
 .grove{position:relative;height:clamp(280px,46vw,640px);overflow:hidden;background:#8fa89c}
 .grove img{position:absolute;left:0;top:-14%;width:100%;height:128%;object-fit:cover}
-.grove::after{content:'';position:absolute;inset:0;background:rgba(40,92,76,.42)}
+.grove::after{content:'';position:absolute;inset:0;background:radial-gradient(46% 40% at 50% 50%,rgba(8,40,25,.55),rgba(8,40,25,.14))}
 .grove p{position:absolute;z-index:1;inset:0;display:grid;place-items:center;margin:0;padding:0 24px;text-align:center;font-family:var(--latin);font-size:clamp(14px,2.3vw,32px);letter-spacing:.26em;color:#fff}
 
 /* ---------- 예약 띠 ---------- */

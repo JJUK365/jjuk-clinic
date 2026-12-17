@@ -6,7 +6,7 @@ export const media = {
   // 원장의 실제 추나 진료 사진(얼굴은 빼고 손과 환자 등 위주로 자름, 가운의 다른 병원 로고는 지움)
   chuna: new URL('../assets/images/chuna-treatment.jpg', import.meta.url).href,
   bamboo: new URL('../assets/images/mood/bamboo.jpg', import.meta.url).href,
-  // 첫 화면: 대나무 사진에 안개가 흐르고 대나무 끝이 살짝 흔들리는 16초 반복 영상(넓은 화면 16:9, 휴대폰 세로)
+  // 첫 화면: 대나무 끝과 잎이 바람에 흔들리고 햇살이 어른거리는 16초 반복 영상(넓은 화면 16:9, 휴대폰 세로)
   heroFilm: new URL('../assets/videos/jjuk-hero-bamboo.mp4', import.meta.url).href,
   heroFilmTall: new URL('../assets/videos/jjuk-hero-bamboo-tall.mp4', import.meta.url).href,
   pain: new URL('../assets/images/mood/pain.jpg', import.meta.url).href,
