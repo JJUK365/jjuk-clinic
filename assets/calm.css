@@ -131,7 +131,7 @@ h1,h2,h3,h4{color:var(--deep)}
 .grove-lead{font-size:clamp(16px,1.45vw,20px);line-height:1.7}
 .grove-lead span{display:block}
 .grove-lead b{font-weight:700}
-.juk-hanja{display:inline-block;width:auto;height:1.5em;margin:-.3em .1em;vertical-align:-.1em;overflow:visible}
+.juk-hanja{display:inline-block;width:auto;height:1.2em;margin:-.2em .1em;vertical-align:0;overflow:visible}
 .grove .grove-sign{margin-top:clamp(20px,2vw,28px);font-size:clamp(14px,1.15vw,16px);line-height:1.6}
 .grove .grove-sign{display:flex;align-items:center;justify-content:center;gap:16px}
 .signature{display:block;flex:none;width:auto;height:clamp(29px,2.52vw,37px);overflow:visible}
