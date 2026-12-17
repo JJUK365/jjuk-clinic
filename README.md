@@ -41,6 +41,8 @@ GitHub Free에서는 공개 저장소에 Pages를 사용할 수 있습니다. �
 
 슬로건은 “진심 어린 건강 관리, 쭉.”입니다. 흰 배경·검은 로고 파일은 `assets/brand/jjuk-wordmark-black-on-white.png`에 마련했습니다.
 
+홈페이지 화면(머리글·첫 화면·바닥글)은 가는 줄기 심볼과 명조 글자 로고를 씁니다(`src/app.js`의 `brandStem`, `brandWordmark`). 아래 둥근 로고는 간판·인쇄용 원본으로 보관합니다.
+
 앞서 제작한 둥근 텍스트 로고를 `assets/brand/jjuk-wordmark.png`로 정리했습니다. 투명 이미지의 형태를 CSS 마스크로 사용해 상단·첫 화면·소개 팝업·푸터의 로고를 같은 형태와 정확한 지정색으로 표시합니다. `/docs/brand.html`에서 최종 컬러 적용안을 볼 수 있습니다.
 
 ## 사진
