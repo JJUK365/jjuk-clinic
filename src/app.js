@@ -182,7 +182,7 @@ const deptPhoto={pain:media.pain,accident:media.road,herbal:media.herb,wellness:
 const aboutRows=[
 ['rope','왜 ‘푸는 것’부터 시작하나요?','굳은 채로 오래 버틴 몸은 쉽게 펴지지 않습니다. <br>가장 불편한 곳부터 개인에 맞는 치료법으로 풀어 갑니다.'],
 ['chuna','구겨진 자리를 펴듯, 바르게','최신 기기를 이용한 검사로 원인을 확인합니다. <br>그다음 추나로 틀어진 정렬과 움직임을 바로 폅니다.'],
-['path','치료가 끝난 뒤에도, 쭉','집에서 할 동작과 생활 습관을 함께 안내합니다. <br>필요하면 체질에 맞는 한약도 상의합니다.'],
+['path','치료가 끝난 뒤에도, 쭉','증상 너머의 원인, <br>평소 개선하면 좋을 동작과 생활 습관을 안내합니다.'],
 ['tea','쭉, 당신의 주치의','궁금한 점은 진료 전 충분히 물어보셔도 좋습니다.']];
 const aboutRow=([img,title,body])=>`<div class="about-row"><figure><img src="${media[img]}" alt="" loading="lazy"></figure><div class="row-text"><h3>${title}</h3><p>${body}</p></div></div>`;
 const treatSteps=[
