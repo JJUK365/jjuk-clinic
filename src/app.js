@@ -93,8 +93,9 @@ const gnbGroups=[
  ...Object.entries(departments).map(([id,d])=>({id,label:d.name,keys:id,subs:topics[id].map(r=>[id+'/'+r[0],r[1]])})),
  {id:'booking/general',label:'예약·문의',keys:'booking first privacy',subs:[['booking/general','진료 예약'],['first','초진 안내']]}
 ];
-const brandGlyph=()=>`<svg class="brand-glyph" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" style="background:none;mask:none;-webkit-mask:none;filter:none"><path d="M82 16H176C194 16 207 18 202 34C198 48 185 66 168 83L205 117L242 74H218C203 74 201 67 207 56L225 28C231 18 238 16 250 16H338C354 16 364 21 361 35C358 49 345 67 326 83L367 128C383 146 374 163 356 165C345 166 335 162 326 155L285 125L247 158C241 163 233 165 223 165H189C178 165 169 161 162 155L128 125L95 155C85 164 76 166 61 165C41 164 28 157 33 138C36 126 51 111 64 99L85 74H52C36 74 32 68 39 54L57 27C63 19 70 16 82 16Z"/><path d="M42 180H358C379 180 390 192 390 210C390 228 377 238 358 238H237V255H319C343 255 355 269 355 292V335C355 361 338 379 314 379C295 379 281 368 281 351V322C281 316 277 312 270 312H75C52 312 43 301 43 284C43 266 55 255 75 255H164V238H42C21 238 10 227 10 210C10 192 23 180 42 180Z"/></svg>`;
-const brandWordmark=()=>'<span class="wordmark-shape" aria-hidden="true"></span>';
+// 홈페이지용 로고: 마디가 위로 갈수록 길어지는 가는 줄기(풀고, 펴고, 쭉)와 명조 글자.
+const brandStem=()=>'<svg class="brand-stem" viewBox="0 0 20 100" aria-hidden="true" focusable="false"><path d="M10 98V80"/><path d="M10 72V46"/><path d="M10 38V2"/></svg>';
+const brandWordmark=()=>`<span class="brand-type" aria-hidden="true">${brandStem()}<span>쭉한의원</span></span>`;
 const wordmark=()=>`<a class="logo logo-final" href="#home" aria-label="쭉한의원 홈">${brandWordmark()}<span class="brand-caption" lang="en">JJUK CLINIC</span></a>`;
 const button=(label,url,secondary=false,sign='arrow')=>`<a class="${secondary?'btn2':'btn'}" href="#${url}">${label}${icon(sign,16)}</a>`;
 function contact(type,label='',cls='',size=20){const text=label||(type==='phone'?'전화':'카카오톡');const symbol=type==='phone'?'phone':'chat';const href=type==='phone'&&clinic.phone?'tel:'+clinic.phone.replace(/[^+\d]/g,''):type==='chat'&&secureUrl(clinic.kakao);const c=cls?` class="${cls}"`:'';return href?`<a${c} href="${escapeHTML(href)}">${icon(symbol,size)}<span>${text}</span></a>`:`<button${c} type="button" data-contact="${type}">${icon(symbol,size)}<span>${text}</span></button>`;}
@@ -133,7 +134,6 @@ const homeFaq=[
 ['처음 가면 어떤 순서로 진료하나요?','어디가 언제부터 불편한지 듣고, 움직임과 힘·감각을 확인합니다. 필요하면 초음파로 살핀 뒤 치료 방법을 함께 정합니다.'],
 ['추나도 건강보험이 되나요?','침·추나는 급여 요건과 환자 상황에 따라 본인부담금이 달라집니다. 약침 등 비급여 항목은 시행 전에 비용을 안내합니다.'],
 ['교통사고 접수번호가 없어도 예약할 수 있나요?','네. 접수번호가 없어도 상담 예약은 가능합니다. 자동차보험 적용은 보험사의 지급보증과 진료 항목에 따라 달라집니다.'],
-['신발을 벗고 들어가야 하나요?','아니요. 신발을 신은 채로 들어오시면 됩니다.'],
 ['지금 먹는 약이 있어도 한약을 먹을 수 있나요?','복용 중인 약 이름이나 포장 사진을 가져오시면 함께 확인합니다. 확인 후 처방 여부를 정합니다.']];
 // 블로그 글 목록. clinic.columns에 글을 넣으면 홈에 나타나고, 비어 있으면 구획 자체를 숨깁니다.
 function columnList(){
@@ -158,17 +158,17 @@ const aboutRows=[
 ['rope','왜 ‘푸는 것’부터 시작하나요?','굳은 채로 오래 버틴 몸은 쉽게 펴지지 않습니다. <br>가장 불편한 곳부터 침과 약침, 물리치료로 풀어 갑니다.'],
 ['linen','구겨진 자리를 펴듯, 바르게','초음파와 움직임 검사로 원인을 확인합니다. <br>그다음 추나로 틀어진 정렬과 움직임을 바로 폅니다.'],
 ['path','치료가 끝난 뒤에도, 쭉','집에서 할 동작과 생활 습관을 함께 안내합니다. <br>필요하면 체질에 맞는 한약도 상의합니다.'],
-['tea','편히 머물다 가는 한의원','신발을 신은 채 그대로 들어오세요. <br>궁금한 점은 진료 전에 충분히 물어보셔도 됩니다.']];
+['tea','편히 머물다 가는 한의원','궁금한 점은 진료 전에 충분히 물어보셔도 됩니다.']];
 const aboutRow=([img,title,body])=>`<div class="about-row"><figure><img src="${media[img]}" alt="" loading="lazy"></figure><div class="row-text"><h3>${title}</h3><p>${body}</p></div></div>`;
 const treatSteps=[
-['scan','장갑 낀 손으로 어깨에 초음파를 대고 살피는 모습','원인부터 꼼꼼하게','언제부터, 어떤 동작에서 불편한지 먼저 듣습니다. 근골격 초음파로 힘줄과 인대를 살피고, 직접 움직여 보며 원인을 찾습니다.'],
+['scan','장갑 낀 손으로 어깨에 초음파를 대고 살피는 모습','원인부터 꼼꼼하게','언제부터, 어떤 동작에서 불편한지 먼저 ‘듣습니다’. <br>직접 움직이며 원인을 찾습니다.'],
 ['hands','엎드린 사람의 등을 두 손으로 누르는 모습','손으로 풀고, 바르게','확인한 내용을 설명드린 뒤 치료를 정합니다. 침이나 추나가 걱정되시면 말씀해 주세요. 원하지 않는 치료는 빼고 진행할 수 있습니다.'],
 ['stretch','창가에서 팔을 올려 옆으로 몸을 펴는 사람의 뒷모습','일상까지 이어지도록','치료실에서 좋아진 움직임이 집에서도 이어져야 합니다. 혼자 할 수 있는 동작과 피해야 할 자세를 알려드립니다.']];
 const spacePhotos=[['lobby','대기 공간'],['room','치료실'],['vase','접수대'],['tea2','창가에 놓인 차'],['herb2','한약재']];
 const track=hidden=>`<ul${hidden?' aria-hidden="true"':''}>${spacePhotos.map(([k,alt])=>`<li><img src="${media[k]}" alt="${hidden?'':alt}" loading="lazy"></li>`).join('')}</ul>`;
 const locRow=(title,body)=>`<div class="loc-row"><h3>${title}</h3>${body}</div>`;
 function home(){return `<section class="home-hero" aria-labelledby="hero-title">${heroPicture()}
-<div class="hero-center"><span class="hero-mark">${brandGlyph()}</span><p class="hero-en" lang="en">${letters(slogan.en,28,200)}</p><h1 id="hero-title">${letters(slogan.ko,70,900)}</h1></div>
+<div class="hero-center"><span class="hero-mark">${brandStem()}</span><p class="hero-en" lang="en">${letters(slogan.en,28,200)}</p><h1 id="hero-title">${letters(slogan.ko,70,900)}</h1></div>
 <div class="hero-foot">${ready?'':'<p>2027년 개원 예정</p>'}<span class="hero-scroll" lang="en" aria-hidden="true">SCROLL<i></i></span></div></section>
 <section class="depts" id="clinic" aria-labelledby="dept-title"><div class="wrap">${secHead('JJUK CLINIC','쭉한의원 진료과목','dept-title',['오래된 통증부터 사고 뒤 불편함까지','지금 가장 힘든 곳을 먼저 살핍니다.'])}
 <ul class="field-grid">${departmentKeys.map((k,i)=>`<li><a class="field-card" href="#${k}"><img src="${deptPhoto[k]}" alt="" loading="lazy"><span class="field-in"><span class="dept-no" aria-hidden="true">0${i+1}</span><strong>${departments[k].name}</strong><span class="dept-en" lang="en">${departments[k].en}</span></span></a></li>`).join('')}</ul></div></section>
