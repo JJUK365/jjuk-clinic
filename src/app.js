@@ -147,11 +147,11 @@ const slogan={en:'BACK TO EASE, ALL THE WAY.',ko:'다시, 편안하게. 아픔 �
 // 글자가 하나씩 나타나는 문장. 화면 낭독기에는 한 문장으로 읽힙니다.
 const letters=(text,step=45,start=0)=>{let i=0;return `<span class="visually-hidden">${text}</span><span class="letters" aria-hidden="true">${text.split(' ').map(word=>`<span class="word">${[...word].map(ch=>`<span style="animation-delay:${start+step*i++}ms">${ch}</span>`).join('')}</span>`).join(' ')}</span>`;};
 const secHead=(en,title,id,lead=null)=>`<div class="sec-head"><p class="eyebrow" lang="en">${en}</p><h2 id="${id}">${title}</h2>${lead?`<p class="sec-lead">${lead[0]}<br><strong>${lead[1]}</strong></p>`:''}</div>`;
-// 첫 화면 배경. 대나무 사진을 먼저 보여 주고, 안개가 흐르는 반복 영상이 재생되면 그 위로 서서히 바꿉니다.
+// 첫 화면 배경. 대나무 사진을 먼저 보여 주고, 바람과 햇살이 움직이는 반복 영상이 재생되면 그 위로 서서히 바꿉니다.
 // 휴대폰(640px 이하)은 세로로 자른 가벼운 파일을 씁니다. clinic.video(실제 한의원 영상)를 지정하면 그 영상을 씁니다.
 // 데이터 절약 모드에서는 사진만 둡니다. 동작 줄이기 설정이면 영상을 틀지 않고, 일시정지 버튼으로 언제든 멈출 수 있습니다.
 function heroPicture(){
- const photo=`<img src="${media.bamboo}" width="1920" height="1082" alt="" fetchpriority="high">`;
+ const photo=`<img src="${media.bamboo}" width="1920" height="1080" alt="" fetchpriority="high">`;
  if(!clinic.video&&navigator.connection&&navigator.connection.saveData)return `<div class="hero-media">${photo}</div>`;
  const film=clinic.video||(matchMedia('(max-width: 640px)').matches?media.heroFilmTall:media.heroFilm);
  return `<div class="hero-media">${photo}<video src="${escapeHTML(film)}" muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture tabindex="-1" aria-hidden="true"></video></div><button class="hero-pause" type="button" data-motion-toggle aria-label="배경 영상 일시정지">${icon('pause',14)}</button>`;
