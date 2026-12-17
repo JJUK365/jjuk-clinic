@@ -42,10 +42,10 @@ h1,h2,h3,h4{color:var(--deep)}
 @media(max-width:639px){.head-main .brand-type{font-size:24px;gap:8px}.head-main .brand-type .brand-stem{width:4.5px;height:33px}}
 
 /* ---------- 첫 화면 ---------- */
-.home-hero{position:relative;display:grid;grid-template:none;place-items:center;height:92svh;min-height:540px;max-height:1100px;overflow:hidden;background:#8fa69b;animation:none}
-/* 사진의 맑기를 지키려고 전체를 덮는 막은 두지 않고, 메뉴와 글자 뒤만 어둡게 합니다. */
-.home-hero::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(36% 30% at 50% 56%,rgba(14,42,32,.42),rgba(14,42,32,.22) 50%,transparent),linear-gradient(rgba(14,42,32,.5),transparent 18%,transparent 72%,rgba(14,42,32,.34))}
-@media(max-width:639px){.home-hero::after{background:linear-gradient(rgba(14,42,32,.46),transparent 15%,transparent 34%,rgba(14,42,32,.34) 50%,rgba(14,42,32,.34) 64%,rgba(14,42,32,.22) 76%,rgba(14,42,32,.46))}}
+.home-hero{position:relative;display:grid;grid-template:none;place-items:center;height:92svh;min-height:540px;max-height:1100px;overflow:hidden;background:#1d3229;animation:none}
+/* 메뉴와 글자 뒤를 받쳐 주는 그늘 */
+.home-hero::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(44% 30% at 50% 53%,rgba(20,66,46,.42),transparent),linear-gradient(rgba(18,60,42,.6),rgba(26,74,52,.12) 18%,rgba(26,74,52,.08) 62%,rgba(18,60,42,.4))}
+@media(max-width:639px){.home-hero::after{background:linear-gradient(rgba(18,60,42,.5),rgba(26,74,52,.1) 20%,rgba(20,66,46,.3) 46%,rgba(20,66,46,.3) 64%,rgba(18,60,42,.42))}}
 .hero-center,.hero-foot,#site-header.is-over :is(.gnb-top,.brand-type>span:last-child,.btn-solid){text-shadow:0 0 18px rgba(10,44,30,.5),0 1px 3px rgba(10,44,30,.28)}
 .home-hero .hero-media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;animation:heroIn 2.8s var(--ease-out) both}
 .hero-center{position:relative;z-index:1;padding:0 24px;text-align:center;color:#fff}
@@ -65,10 +65,15 @@ h1,h2,h3,h4{color:var(--deep)}
 .home-hero .hero-media>img,.home-hero .hero-media>video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
 .home-hero .hero-media>video{opacity:0;transition:opacity 1.8s var(--ease-out)}
 .home-hero .hero-media>video.is-playing{opacity:1}
+/* 새벽에서 아침으로: 숲을 덮은 어둠이 10초에 걸쳐 걷힌다(처음 들어왔을 때 한 번). 영상은 줄곧 밝은 상태라 반복돼도 다시 어두워지지 않는다 */
+.hero-dawn{position:absolute;inset:0;opacity:0;pointer-events:none;background:radial-gradient(75% 80% at 50% 12%,rgba(5,20,15,.5),rgba(5,20,15,.74))}
+.home-hero.is-dawn .hero-dawn{animation:dawn 10s cubic-bezier(.38,.05,.65,1) both}
+.home-hero.is-dawn.is-held .hero-dawn{animation-play-state:paused}
+@keyframes dawn{from{opacity:1}to{opacity:0}}
 .home-hero .hero-pause{right:20px;bottom:30px;width:36px;height:36px;border:1px solid rgba(255,255,255,.7);background:rgba(8,40,25,.34);color:#fff;transition:background-color .2s var(--ease-out)}
 @media(hover:hover){.home-hero .hero-pause:hover{background:rgba(255,255,255,.16)}}
 @media(min-width:1024px){.home-hero .hero-pause{right:max(var(--gutter),calc((100% - 1200px) / 2));bottom:36px}}
-@keyframes heroIn{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:none}}
+@keyframes heroIn{from{opacity:0}to{opacity:1}}
 @keyframes letterIn{from{opacity:0;filter:blur(4px)}to{opacity:1;filter:none}}
 @keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
@@ -118,7 +123,7 @@ h1,h2,h3,h4{color:var(--deep)}
 /* ---------- 대나무 띠 ---------- */
 .grove{position:relative;height:clamp(280px,46vw,640px);overflow:hidden;background:#8fa89c}
 .grove img{position:absolute;left:0;top:-14%;width:100%;height:128%;object-fit:cover}
-.grove::after{content:'';position:absolute;inset:0;background:radial-gradient(50% 44% at 50% 50%,rgba(14,42,32,.5),rgba(14,42,32,.2))}
+.grove::after{content:'';position:absolute;inset:0;background:rgba(40,92,76,.42)}
 .grove p{position:absolute;z-index:1;inset:0;display:grid;place-items:center;margin:0;padding:0 24px;text-align:center;font-family:var(--latin);font-size:clamp(14px,2.3vw,32px);letter-spacing:.26em;color:#fff}
 
 /* ---------- 예약 띠 ---------- */
@@ -239,7 +244,7 @@ h1,h2,h3,h4{color:var(--deep)}
  }
 }
 @media(prefers-reduced-motion:reduce){
- .home-hero .hero-media,.hero-mark .brand-stem,.letters .word>span,.hero-scroll i{animation:none}
+ .home-hero .hero-media,.home-hero.is-dawn .hero-dawn,.hero-mark .brand-stem,.letters .word>span,.hero-scroll i{animation:none}
  .home-hero .hero-media>video{transition:none}
  .space-track{animation:none}.space-view{overflow-x:auto}.space-foot button{display:none}
  .field-card img{transition:none}

@@ -150,11 +150,13 @@ const secHead=(en,title,id,lead=null)=>`<div class="sec-head"><p class="eyebrow"
 // 첫 화면 배경. 대나무 사진을 먼저 보여 주고, 안개가 흐르는 반복 영상이 재생되면 그 위로 서서히 바꿉니다.
 // 휴대폰(640px 이하)은 세로로 자른 가벼운 파일을 씁니다. clinic.video(실제 한의원 영상)를 지정하면 그 영상을 씁니다.
 // 데이터 절약 모드에서는 사진만 둡니다. 동작 줄이기 설정이면 영상을 틀지 않고, 일시정지 버튼으로 언제든 멈출 수 있습니다.
+// 사이트에 처음 들어왔을 때 한 번, 어둑한 숲이 10초에 걸쳐 밝아집니다(assets/calm.css의 .hero-dawn).
 function heroPicture(){
+ const dawn='<span class="hero-dawn" aria-hidden="true"></span>';
  const photo=`<img src="${media.bamboo}" width="1920" height="1082" alt="" fetchpriority="high">`;
- if(!clinic.video&&navigator.connection&&navigator.connection.saveData)return `<div class="hero-media">${photo}</div>`;
+ if(!clinic.video&&navigator.connection&&navigator.connection.saveData)return `<div class="hero-media">${photo}${dawn}</div>`;
  const film=clinic.video||(matchMedia('(max-width: 640px)').matches?media.heroFilmTall:media.heroFilm);
- return `<div class="hero-media">${photo}<video src="${escapeHTML(film)}" muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture tabindex="-1" aria-hidden="true"></video></div><button class="hero-pause" type="button" data-motion-toggle aria-label="배경 영상 일시정지">${icon('pause',14)}</button>`;
+ return `<div class="hero-media">${photo}<video src="${escapeHTML(film)}" muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture tabindex="-1" aria-hidden="true"></video>${dawn}</div><button class="hero-pause" type="button" data-motion-toggle aria-label="배경 영상 일시정지">${icon('pause',14)}</button>`;
 }
 const topicRow=(key,r)=>`<li><a class="topic-row" href="#${key}/${r[0]}"><span class="tr-part">${r[1]}</span><span class="tr-title">${r[2]}</span>${icon('chev',16)}</a></li>`;
 const deptPhoto={pain:media.pain,accident:media.road,herbal:media.herb,wellness:media.posture};
@@ -335,7 +337,7 @@ function renderRoute(focus=true){
 
 // 첫 화면 배경 영상: 화면에 보일 때만 재생하고, 동작 줄이기 설정이면 정지 화면으로 둡니다.
 let userPaused=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let motionObserver=null, heroInView=true;
+let motionObserver=null, heroInView=true, dawnShown=false;
 function applyMotion(){
  const hero=document.querySelector('.home-hero'); if(!hero)return;
  const paused=userPaused||!heroInView||document.hidden;
@@ -356,6 +358,7 @@ function initHomeMotion(){
  if(motionObserver)motionObserver.disconnect();
  heroInView=true;const hero=document.querySelector('.home-hero');
  if(!hero)return;
+ if(!dawnShown){dawnShown=true;hero.classList.add('is-dawn');}
  const video=hero.querySelector('video');
  if(video){video.muted=true;video.defaultMuted=true;video.addEventListener('error',()=>{video.hidden=true;},true);video.addEventListener('playing',()=>video.classList.add('is-playing'),{once:true});}
  if('IntersectionObserver' in window){
@@ -366,7 +369,7 @@ function initHomeMotion(){
 document.addEventListener('visibilitychange',applyMotion);
 matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',e=>{userPaused=e.matches;applyMotion();});
 document.addEventListener('click',e=>{
- if(e.target.closest('[data-motion-toggle]')){userPaused=!userPaused;applyMotion();}
+ if(e.target.closest('[data-motion-toggle]')){userPaused=!userPaused;document.querySelector('.home-hero')?.classList.toggle('is-held',userPaused);applyMotion();}
  const flow=e.target.closest('[data-space-toggle]');if(flow){const stop=document.querySelector('.space-track').classList.toggle('is-stopped');flow.setAttribute('aria-pressed',String(stop));flow.textContent=stop?'다시 흐르기':'흐름 멈추기';}
 });
 
