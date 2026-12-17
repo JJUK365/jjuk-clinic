@@ -121,11 +121,16 @@ h1,h2,h3,h4{color:var(--deep)}
 }
 
 /* ---------- 대나무 띠 ---------- */
-.grove{position:relative;height:clamp(280px,46vw,640px);overflow:hidden;background:#8fa89c}
+.grove{position:relative;height:clamp(440px,46vw,660px);overflow:hidden;background:#8fa89c}
 .grove img{position:absolute;left:0;top:-14%;width:100%;height:128%;object-fit:cover}
 .grove::after{content:'';position:absolute;inset:0;background:rgba(40,92,76,.42)}
-.grove p{position:absolute;z-index:1;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(20px,2.6vw,38px);margin:0;padding:0 24px;text-align:center;font-family:var(--latin);font-size:clamp(14px,2.3vw,32px);letter-spacing:.26em;color:#fff}
+.grove-in{position:absolute;z-index:1;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(20px,2.6vw,38px);margin:0;padding:0 24px;text-align:center;font-family:var(--latin);font-size:clamp(14px,2.3vw,32px);letter-spacing:.26em;color:#fff}
 .grove .brand-stem{height:clamp(64px,8vw,116px)}
+.grove p{margin:0}
+.grove .grove-say{font-family:var(--font);font-size:clamp(15px,1.45vw,20px);line-height:1.75;letter-spacing:-.02em;text-shadow:0 1px 14px rgba(8,40,28,.5)}
+.grove-say strong{display:block;margin-bottom:6px;font-size:clamp(19px,2vw,28px);line-height:1.5;font-weight:700;letter-spacing:-.03em}
+.grove-say span{display:inline-block}
+.dept-desc{margin-top:14px;color:#fff;font-size:15px;line-height:1.55;letter-spacing:-.02em;word-break:keep-all}
 
 /* ---------- 예약 띠 ---------- */
 .invite{position:relative;display:grid;place-items:center;min-height:clamp(380px,42vw,620px);overflow:hidden;background:#3d3a33}
