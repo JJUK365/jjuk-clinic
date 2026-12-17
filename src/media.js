@@ -1,6 +1,10 @@
 // 원장 사진은 의료진 소개에만 쓰고, 나머지는 사물·공간·손 사진(assets/images/mood)을 씁니다.
 export const media = {
   main: new URL('../assets/images/main.jpg', import.meta.url).href,
+  // 같은 프로필 사진의 벽을 왼쪽으로 넓혀 원장이 화면 오른쪽에 서도록 한 판(홈·의료진 페이지)
+  mainSide: new URL('../assets/images/main-side.jpg', import.meta.url).href,
+  // 원장의 실제 추나 진료 사진(얼굴은 빼고 손과 환자 등 위주로 자름, 가운의 다른 병원 로고는 지움)
+  chuna: new URL('../assets/images/chuna-treatment.jpg', import.meta.url).href,
   bamboo: new URL('../assets/images/mood/bamboo.jpg', import.meta.url).href,
   // 첫 화면: 대나무 사진에 안개가 흐르고 대나무 끝이 살짝 흔들리는 16초 반복 영상(넓은 화면 16:9, 휴대폰 세로)
   heroFilm: new URL('../assets/videos/jjuk-hero-bamboo.mp4', import.meta.url).href,

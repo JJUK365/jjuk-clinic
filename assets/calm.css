@@ -133,7 +133,7 @@ h1,h2,h3,h4{color:var(--deep)}
 .hair{height:1px;margin:34px 0;border:0;background:var(--hair)}
 .doc .doc-grid{margin-top:72px;gap:40px}
 .doc .doc-figure{aspect-ratio:.8;border-radius:0;max-width:none}
-.doc .doc-figure img{object-position:50% 12%}
+.doc .doc-figure img{object-position:66% 12%}
 .doc-name{display:flex;align-items:baseline;gap:28px;margin:0}
 .doc-name span{font-size:21px;color:var(--muted)}
 .doc-name strong{font-size:clamp(34px,3vw,42px);line-height:1.2;font-weight:700;letter-spacing:-.03em;color:var(--mid)}
@@ -206,7 +206,7 @@ h1,h2,h3,h4{color:var(--deep)}
 .close .info-list>div{border-color:var(--line-2)}
 .quick-btn{border-color:var(--line-2);color:var(--brand);background:#fff}
 .s1 h3{font-weight:600}
-.doctor-story>img{border-radius:0}
+.doctor-story>img{border-radius:0;object-position:70% 20%}
 
 /* ---------- 바닥글 ---------- */
 .site-foot{padding:88px 0 72px;background:var(--brand);color:rgba(255,255,255,.72)}
