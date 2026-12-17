@@ -93,8 +93,8 @@ const gnbGroups=[
  ...Object.entries(departments).map(([id,d])=>({id,label:d.name,keys:id,subs:topics[id].map(r=>[id+'/'+r[0],r[1]])})),
  {id:'booking/general',label:'예약·문의',keys:'booking first privacy',subs:[['booking/general','진료 예약'],['first','초진 안내']]}
 ];
-// 홈페이지용 로고: 마디가 위로 갈수록 길어지는 가는 줄기(풀고, 펴고, 쭉)와 명조 글자.
-const brandStem=()=>'<svg class="brand-stem" viewBox="0 0 20 100" aria-hidden="true" focusable="false"><path d="M10 98V80"/><path d="M10 72V46"/><path d="M10 38V2"/></svg>';
+// 확정 로고(2026.12): 마른 붓으로 세 번 그은 대나무 줄기 + 명조 글자. 그림은 assets/brand/jjuk-stem-brush.svg를 색 마스크로 씁니다.
+const brandStem=()=>'<span class="brand-stem" aria-hidden="true"></span>';
 const brandWordmark=()=>`<span class="brand-type" aria-hidden="true">${brandStem()}<span>쭉한의원</span></span>`;
 const wordmark=()=>`<a class="logo logo-final" href="#home" aria-label="쭉한의원 홈">${brandWordmark()}<span class="brand-caption" lang="en">JJUK CLINIC</span></a>`;
 const button=(label,url,secondary=false,sign='arrow')=>`<a class="${secondary?'btn2':'btn'}" href="#${url}">${label}${icon(sign,16)}</a>`;

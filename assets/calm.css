@@ -34,23 +34,21 @@ h1,h2,h3,h4{color:var(--deep)}
 #site-header.is-over:not(:has(.gnb:hover)):not(:has(.gnb:focus-within)) .head-actions .btn-solid{border-color:transparent;background:rgba(255,255,255,.2);color:#fff}
 .all-menu-in{width:calc(100% - 48px)}
 
-/* 로고: 가는 줄기 + 명조 */
-.brand-stem{display:block;fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round}
+/* 로고: 붓으로 그은 줄기 + 명조 */
+.brand-stem{display:block;flex:none;aspect-ratio:24/292;background:currentColor;-webkit-mask:url('./brand/jjuk-stem-brush.svg') 50% 50%/contain no-repeat;mask:url('./brand/jjuk-stem-brush.svg') 50% 50%/contain no-repeat}
 .brand-type{display:inline-flex;align-items:center;gap:9px;font:600 27px/1 var(--serif);letter-spacing:.1em;white-space:nowrap}
-.brand-type .brand-stem{width:7px;height:33px}
-.foot-brand .brand-type{font-size:22px}.foot-brand .brand-stem{height:27px}
-@media(max-width:639px){.head-main .brand-type{font-size:24px;gap:8px}.head-main .brand-stem{height:29px}}
+.brand-type .brand-stem{width:5px;height:37px;aspect-ratio:auto;-webkit-mask-size:100% 100%;mask-size:100% 100%}
+.foot-brand .brand-type{font-size:22px}.foot-brand .brand-type .brand-stem{width:4px;height:31px}
+@media(max-width:639px){.head-main .brand-type{font-size:24px;gap:8px}.head-main .brand-type .brand-stem{width:4.5px;height:33px}}
 
 /* ---------- 첫 화면 ---------- */
 .home-hero{position:relative;display:grid;grid-template:none;place-items:center;height:92svh;min-height:540px;max-height:1100px;overflow:hidden;background:#6f8a7e;animation:none}
 .home-hero::after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(38,72,60,.5),rgba(52,88,75,.34) 55%,rgba(38,72,60,.48))}
 .home-hero .hero-media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;animation:heroIn 2.8s var(--ease-out) both}
 .hero-center{position:relative;z-index:1;padding:0 24px;text-align:center;color:#fff}
-.hero-mark{display:block;height:clamp(76px,11svh,104px);margin:0 auto 34px}
-.hero-mark .brand-stem{width:auto;height:100%;margin:0 auto}
-.hero-mark path{stroke-width:1.7;stroke-dasharray:40;animation:stemUp .8s var(--ease-out) both}
-.hero-mark path:nth-child(2){animation-delay:.35s}.hero-mark path:nth-child(3){animation-delay:.7s}
-@keyframes stemUp{from{stroke-dashoffset:40;opacity:0}to{stroke-dashoffset:0;opacity:1}}
+.hero-mark{display:block;height:clamp(104px,15svh,142px);margin:0 auto 34px}
+.hero-mark .brand-stem{height:100%;margin:0 auto;animation:stemUp 1.5s var(--ease-in-out) both}
+@keyframes stemUp{from{clip-path:inset(100% -4px 0)}to{clip-path:inset(0 -4px 0)}}
 .hero-en{margin:0;font-family:var(--latin);font-size:clamp(12px,1.9vw,25px);line-height:1.5;letter-spacing:.24em;color:rgba(255,255,255,.92)}
 .home-hero h1{margin:26px 0 0;font-family:var(--serif);font-size:clamp(25px,2.7vw,40px);line-height:1.5;font-weight:600;letter-spacing:-.01em;color:#fff}
 .letters .word{display:inline-block;white-space:nowrap}
@@ -231,7 +229,7 @@ h1,h2,h3,h4{color:var(--deep)}
  }
 }
 @media(prefers-reduced-motion:reduce){
- .home-hero .hero-media,.hero-mark path,.letters .word>span,.hero-scroll i{animation:none}
+ .home-hero .hero-media,.hero-mark .brand-stem,.letters .word>span,.hero-scroll i{animation:none}
  .space-track{animation:none}.space-view{overflow-x:auto}.space-foot button{display:none}
  .field-card img{transition:none}
 }
