@@ -124,10 +124,8 @@ h1,h2,h3,h4{color:var(--deep)}
 .grove{position:relative;height:clamp(280px,46vw,640px);overflow:hidden;background:#8fa89c}
 .grove img{position:absolute;left:0;top:-14%;width:100%;height:128%;object-fit:cover}
 .grove::after{content:'';position:absolute;inset:0;background:rgba(40,92,76,.42)}
-.grove-mark{display:flex;justify-content:center;padding:clamp(48px,5.5vw,80px) 0 0;color:var(--brand)}
-.grove-mark .brand-stem{height:clamp(84px,8vw,116px)}
-.grove-mark+.treat{padding-top:clamp(36px,4vw,56px)}
-.grove p{position:absolute;z-index:1;inset:0;display:grid;place-items:center;margin:0;padding:0 24px;text-align:center;font-family:var(--latin);font-size:clamp(14px,2.3vw,32px);letter-spacing:.26em;color:#fff}
+.grove p{position:absolute;z-index:1;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(20px,2.6vw,38px);margin:0;padding:0 24px;text-align:center;font-family:var(--latin);font-size:clamp(14px,2.3vw,32px);letter-spacing:.26em;color:#fff}
+.grove .brand-stem{height:clamp(64px,8vw,116px)}
 
 /* ---------- 예약 띠 ---------- */
 .invite{position:relative;display:grid;place-items:center;min-height:clamp(380px,42vw,620px);overflow:hidden;background:#3d3a33}
