@@ -125,6 +125,14 @@ const primaryCredentials=[
 'NSCA 상급 스포츠영양학 코치',
 '장성공립노인전문요양병원 한방과장'
 ];
+// 홈의 의료진 소개에 쓰는 약력. 기본 약력 아래에 진료 분야별로 나눠 적습니다.
+const homeCredentials={
+ main:['강남자생한방병원 진료원장 (TA센터)','경희대학교 한의과대학원 박사과정 (본초학)','동국대학교 한의과대학 졸업','네이버 지식iN 상담한의사','일차의료 부문 보건복지부장관 표창'],
+ fields:[
+  ['통증·재활',['RMSK 미국 근골격계 초음파 인증<small lang="en">Registered in Musculoskeletal® sonography, APCA</small>','2026 무주 세계 태권도 그랑프리 한의과 의무위원','대한스포츠한의학회 팀닥터 프로그램 수료 및 기획위원','NASM-CES 교정운동 전문가 자격증','미국 미시간주립대학교 정골의과대학 고급 정골의학 연수 수료']],
+  ['웰니스',['NSCA 상급 스포츠영양학 코치 자격증','한방비만치료 전문가 과정 수료']]
+ ]
+};
 const credentials='<ul class="primary-credentials">'+primaryCredentials.map(item=>`<li>${item}</li>`).join('')+'</ul>';
 const cvList=items=>'<ul class="cv-list">'+items.map(item=>'<li>'+item+'</li>').join('')+'</ul>';
 const cvGroup=(title,description,body,open=false)=>`<details class="cv-group" ${open?'open':''}><summary><span><strong>${title}</strong><small>${description}</small></span>${icon('plus',20)}</summary><div class="cv-group-body">${body}</div></details>`;
@@ -181,11 +189,12 @@ function home(){return `<section class="home-hero" aria-labelledby="hero-title">
 <section class="about" aria-labelledby="about-title"><div class="wrap">${secHead('ABOUT JJUK','쭉한의원 소개','about-title',['풀고, 펴고, 쭉.','이름에 진료의 순서를 담았습니다.'])}
 <div class="about-rows">${aboutRows.slice(0,2).map(aboutRow).join('')}<span class="about-line" aria-hidden="true"></span>${aboutRows.slice(2).map(aboutRow).join('')}</div></div></section>
 <section class="grove" aria-hidden="true"><img src="${media.bamboo}" alt="" loading="lazy"><p lang="en">${slogan.en}</p></section>
+<div class="grove-mark">${brandStem()}</div>
 <section class="treat" aria-labelledby="treat-title"><div class="wrap">${secHead('HOW WE TREAT','쭉한의원은 이렇게 진료합니다','treat-title',['아픈 자리만 보지 않고','아프게 만든 이유부터 찾습니다.'])}
 <ol class="treat-rows">${treatSteps.map(([img,alt,title,body],i)=>`<li class="treat-row"><figure><img src="${media[img]}" alt="${alt}" loading="lazy"></figure><div class="row-text"><h3><span lang="en">STEP 0${i+1}</span>${title}</h3><p>${body}</p></div></li>`).join('')}</ol></div></section>
 <section class="invite" aria-labelledby="invite-title"><img src="${media.lobby}" alt="" loading="lazy"><div class="invite-in"><p class="invite-en" lang="en">LOOSEN. ALIGN. KEEP GOING.</p><h2 id="invite-title">몸이 편해지는 첫걸음</h2><a class="btn-ghost top-book" href="#booking/general">진료 예약 바로가기</a></div></section>
 <section class="doc" aria-labelledby="doc-title"><div class="wrap">${secHead('DOCTOR','의료진 소개','doc-title')}
-<div class="doc-grid"><figure class="doc-figure"><img src="${media.mainSide}" width="1098" height="1372" alt="흰 가운을 입은 이성민 대표원장" loading="lazy"></figure><div class="doc-copy"><p class="doc-name"><span>대표원장</span><strong>이성민</strong></p><p class="doc-sub">보건복지부 인증 한방재활의학과 전문의</p><hr class="hair"><ul class="doc-cred">${primaryCredentials.slice(1).map(c=>`<li>${c}</li>`).join('')}</ul><hr class="hair"><ul class="doc-cred"><li>대한스포츠한의학회 정회원 · 기획위원</li><li>한방재활의학과학회 평생회원</li><li>대한통합레이저의학회 정회원</li></ul><a class="link link-arrow" href="#doctor">약력 전체 보기${icon('arrow',16)}</a></div></div></div></section>
+<div class="doc-grid"><figure class="doc-figure"><img src="${media.mainSide}" width="1098" height="1372" alt="흰 가운을 입은 이성민 대표원장" loading="lazy"></figure><div class="doc-copy"><p class="doc-name"><span>대표원장</span><strong>이성민</strong></p><p class="doc-sub">보건복지부 인증 한방재활의학과 전문의</p><hr class="hair"><ul class="doc-cred">${homeCredentials.main.map(c=>`<li>${c}</li>`).join('')}</ul><dl class="doc-fields">${homeCredentials.fields.map(([field,items])=>`<div><dt>${field}</dt><dd><ul class="doc-cred">${items.map(c=>`<li>${c}</li>`).join('')}</ul></dd></div>`).join('')}</dl><a class="link link-arrow" href="#doctor">약력 전체 보기${icon('arrow',16)}</a></div></div></div></section>
 <section class="space" aria-label="공간과 분위기"><div class="space-view"><div class="space-track">${track(false)}${track(true)}</div></div><div class="wrap space-foot"><p>개원 전 공간을 구상한 이미지입니다. 실제 모습은 개원 후 사진으로 바꿉니다.</p><button type="button" data-space-toggle aria-pressed="false">흐름 멈추기</button></div></section>
 ${columnList()}
 <section class="loc" aria-labelledby="loc-title"><div class="wrap"><h2 id="loc-title">오시는 길</h2><p class="loc-lead">개원 장소가 정해지면 이곳에서 가장 먼저 안내드립니다.</p>
@@ -236,14 +245,14 @@ function doctor(){
  '대한한의약해외의료봉사단(KOMSTA) 정회원'
  ]);
  const papers=[
- ['만성 경항통 환자의 건강 관련 삶의 질 평가','Comparison of preference-based health-related quality of life measures for chronic neck pain: a pooled analysis of data from three RCTs','BMJ Open','https://pubmed.ncbi.nlm.nih.gov/39725423/'],
- ['포공영의 전립선비대증 동물모델 연구','Effects of Taraxaci Herba (Dandelion) on Testosterone Propionate-Induced Benign Prostatic Hyperplasia in Rats','Nutrients','https://pubmed.ncbi.nlm.nih.gov/38674879/'],
- ['암 환자 보완치료에 관한 체계적 문헌고찰 개요','An Overview of Systematic Reviews: Complementary Therapies for Cancer Patients','Integrative Cancer Therapies','https://pubmed.ncbi.nlm.nih.gov/31876212/']
+ ['만성 경항통 환자의 건강 관련 삶의 질 평가','Comparison of preference-based health-related quality of life measures for chronic neck pain: a pooled analysis of data from three RCTs','BMJ Open','https://pubmed.ncbi.nlm.nih.gov/39725423/',media.paperBmj],
+ ['포공영의 전립선비대증 동물모델 연구','Effects of Taraxaci Herba (Dandelion) on Testosterone Propionate-Induced Benign Prostatic Hyperplasia in Rats','Nutrients','https://pubmed.ncbi.nlm.nih.gov/38674879/',media.paperNutrients],
+ ['암 환자 보완치료에 관한 체계적 문헌고찰 개요','An Overview of Systematic Reviews: Complementary Therapies for Cancer Patients','Integrative Cancer Therapies','https://pubmed.ncbi.nlm.nih.gov/31876212/',media.paperIct]
  ];
  return crumb('doctor','의료진 소개')+topBanner('의료진 소개','한방재활의학과 전문의가 처음 진찰부터 회복까지 직접 진료합니다.')+
  section('이성민 원장',`<div class="story doctor-story"><img src="${media.mainSide}" alt="이성민 대표원장"><div><h2>편안하게 이야기하고,<br>충분히 이해할 수 있도록.</h2><p>어디가 아픈지, 어떤 순간이 불편한지, 다시 하고 싶은 일은 무엇인지 묻겠습니다. 진료 과정과 치료 방향을 알기 쉽게 설명하며 함께 살피겠습니다.</p><h3 class="credentials-heading">주요 약력</h3>${credentials}</div></div>`)+
  section('학력·경력·자격',`<div class="cv-groups">${cvGroup('학력','경희대학교 · 동국대학교',education,true)}${cvGroup('진료·교육·대외활동','임상 진료와 의료 교육, 지역사회 활동',experience,true)}${cvGroup('자격 및 연수','근골격계 초음파 · 교정운동 · 스포츠의학 · 추나',certifications,true)}${cvGroup('학회 활동','학회 회원 및 위원 활동',societies)}</div>`)+
- section('수상 및 연구 이력',`<div class="award-grid"><article class="award-feature"><span class="award-year">수상</span><h3>보건복지부장관 표창</h3><p>일차의료건강증진사업</p></article><article class="award-secondary"><span class="award-year">수상</span><h3>KIOM 글로벌 원정대 대상</h3><p>한국한의학연구원 글로벌 원정대<br>팀장 역임 및 대상 수상</p></article></div><div class="research-heading"><h3>주요 연구 및 학술활동</h3><p>SCI(E) 논문 3편 · KCI 논문 5편 게재<br>ISPOR ASIA Tokyo 학회 포스터 제1저자 발표</p></div><div class="paper-list">${papers.map(paper=>`<article class="paper-card"><div><p class="paper-journal">${paper[2]}</p><h4>${paper[0]}</h4><p class="paper-title" lang="en">${paper[1]}</p><a href="${paper[3]}" target="_blank" rel="noopener noreferrer" class="plainlink">논문 정보 보기 ${icon('north',13)}<span class="sr-only">(새 창)</span></a></div></article>`).join('')}</div>`)+band(null);
+ section('수상 및 연구 이력',`<div class="award-grid"><article class="award-feature"><span class="award-year">수상</span><h3>보건복지부장관 표창</h3><p>일차의료건강증진사업</p></article><article class="award-secondary"><span class="award-year">수상</span><h3>KIOM 글로벌 원정대 대상</h3><p>한국한의학연구원 글로벌 원정대<br>팀장 역임 및 대상 수상</p></article></div><div class="research-heading"><h3>주요 연구 및 학술활동</h3><p>SCI(E) 논문 3편 · KCI 논문 5편 게재<br>ISPOR ASIA Tokyo 학회 포스터 제1저자 발표</p></div><div class="paper-list">${papers.map(paper=>`<article class="paper-card"><a class="paper-sheet" href="${paper[3]}" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="${paper[4]}" width="1000" height="820" alt="" loading="lazy"></a><div><p class="paper-journal">${paper[2]}</p><h4>${paper[0]}</h4><p class="paper-title" lang="en">${paper[1]}</p><a href="${paper[3]}" target="_blank" rel="noopener noreferrer" class="plainlink">논문 정보 보기 ${icon('north',13)}<span class="sr-only">(새 창)</span></a></div></article>`).join('')}</div>`)+band(null);
 }
 function infoPage(id){let title=names[id],content='';
  if(id==='first')content=section('첫 방문 전에 궁금한 점',faq([['한 번 방문하면 얼마나 걸리나요?',escapeHTML(clinic.visitDuration)+' 초진에는 문진과 움직임 평가가 포함됩니다.'],['몇 번 방문해야 하나요?','첫 방문에서 생활 목표를 정하고, 증상과 재평가 결과에 따라 방문 간격을 상의합니다.'],['침이나 추나가 아플까 걱정돼요.','먼저 진찰을 받고 방법을 결정할 수 있습니다. 바늘이나 특정 동작이 두렵다면 진료 전에 말씀해 주세요.'],['보험과 비용은 어떻게 확인하나요?','진료 항목에 따라 급여 여부와 본인부담금이 달라집니다. <a class="plainlink" href="#fees">비급여 비용 안내 '+icon('chev',13)+'</a>'],['차를 가져가도 되나요?',escapeHTML(clinic.parking)||'주차 여부·대수·비용은 개원 장소 확정 후 오시는 길에 안내합니다.'],['무엇을 준비할까요?','복용 중인 약 목록과 기존 검사 결과가 있다면 가져오세요. 교통사고 상담은 대인 접수번호가 있으면 함께 준비해 주세요.']].concat(homeFaq)));

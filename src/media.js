@@ -24,5 +24,9 @@ export const media = {
   room: new URL('../assets/images/mood/room.jpg', import.meta.url).href,
   vase: new URL('../assets/images/mood/vase.jpg', import.meta.url).href,
   tea2: new URL('../assets/images/mood/tea2.jpg', import.meta.url).href,
-  herb2: new URL('../assets/images/mood/herb2.jpg', import.meta.url).href
+  herb2: new URL('../assets/images/mood/herb2.jpg', import.meta.url).href,
+  // 원장 논문 원본 PDF의 첫 장(제목·저자·초록 부분만 자름)
+  paperBmj: new URL('../assets/images/papers/bmj-open.jpg', import.meta.url).href,
+  paperNutrients: new URL('../assets/images/papers/nutrients.jpg', import.meta.url).href,
+  paperIct: new URL('../assets/images/papers/integr-cancer-ther.jpg', import.meta.url).href
 };
