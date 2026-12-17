@@ -8,7 +8,7 @@ document.documentElement.dataset.theme=['lime','orange','sky'].includes(clinic.t
 const departments = {
   pain: {name:'통증·재활', en:'Pain & Rehabilitation', icon:'spine', home:'허리와 관절이\n자꾸 아파요', desc:'허리 · 목 · 어깨 · 골반 · 손목 · 발목', intro:'어디를 움직일 때 가장 불편한가요?', action:'통증·재활 상담'},
   accident: {name:'교통사고', en:'Traffic Accident', icon:'car', home:'사고 뒤 몸이\n불편해요', desc:'사고 후 목·허리 통증 · 두통 · 저림', intro:'사고 뒤 달라진 몸 상태를 알려주세요.', action:'교통사고 상담'},
-  herbal: {name:'체질', en:'Herbal Medicine', icon:'herb', home:'기운이 없고\n잠이 달라졌어요', desc:'갱년기 · 기력 저하 · 한약 상담', intro:'요즘 가장 달라진 일상은 무엇인가요?', action:'체질 상담'},
+  herbal: {name:'체질', en:'Herbal Medicine', icon:'herb', home:'기운이 없고\n잠이 달라졌어요', desc:'자율신경 실조증 · 불면증 · 여성 질환 · 갱년기', intro:'요즘 가장 달라진 일상은 무엇인가요?', action:'체질 상담'},
   wellness: {name:'웰니스', en:'Posture & Wellness', icon:'face', home:'체형과 얼굴 인상을\n자연스럽게 가꾸고 싶어요', desc:'리프팅 · 체형 · 안면 인상 미세 개선', intro:'리프팅을 중심으로, 체형과 얼굴 인상의 작은 변화를 상담합니다.', action:'웰니스 상담'}
 };
 // id, card label, page title, scope, illustration, example, patient's words,
@@ -29,9 +29,12 @@ accident:[
 ['tingling','팔·다리','팔 · 다리가 저릿해요','사고 후 팔다리 저림','wrist','운전자 · 42세','사고 뒤 팔이 저린데 어느 손가락부터인지 잘 모르겠어요.','저림이 시작된 시점과 범위를 확인하고 좌우의 감각과 근력을 비교합니다. 새로 생긴 마비나 감각 소실은 응급 평가가 필요합니다.','한쪽 손끝이 저려요|팔에서 손으로 찌릿해요|다리 감각이 전과 달라요|물건을 쥐는 힘이 달라요'],
 ],
 herbal:[
+['autonomic','자율신경','검사는 괜찮다는데, 몸은 계속 불편해요','자율신경 실조증 · 두근거림 · 어지럼 · 소화불량','head','직장인 · 44세','가슴이 두근거리고 어지러워서 검사를 받았는데 이상이 없대요.','두근거림과 어지럼, 소화불량, 손발 냉증이 함께 나타나면 자율신경의 균형을 살펴봅니다. 심장이나 갑상선 질환, 빈혈로도 비슷한 증상이 생길 수 있어 그동안 받은 검사와 복용 약부터 확인합니다.','이유 없이 가슴이 두근거려요|일어설 때 핑 도는 느낌이 들어요|긴장하면 소화가 안 돼요|손발이 차거나 땀이 많이 나요'],
+['insomnia','불면','누워도 잠이 안 오고, 자꾸 깨요','불면증 · 잦은 각성 · 새벽에 깨는 잠','moon','자영업 · 48세','새벽 세 시면 눈이 떠져서 아침까지 뒤척여요.','잠드는 데 걸리는 시간과 깨는 횟수, 낮의 피로를 함께 듣습니다. 통증이나 카페인, 복용 약이 잠을 방해하는지 확인하고, 코골이와 숨 멈춤이 있으면 수면검사를 먼저 안내합니다.','눕고 한참 지나야 잠들어요|새벽에 깨면 다시 못 자요|자고 나도 개운하지 않아요|수면제를 줄이고 싶어요'],
+['women','여성 질환','생리 때마다 일상이 힘들어요','월경통 · 월경불순 · 산후 회복','pelvis','직장인 · 31세','생리 첫날은 진통제를 먹어도 일을 하기가 힘들어요.','통증이 시작된 시기와 월경 주기, 출혈량의 변화를 묻습니다. 자궁내막증이나 자궁근종처럼 원인 질환이 의심되면 산부인과 검사를 먼저 권하고, 그 결과에 맞춰 침과 한약 치료를 상의합니다.','생리통으로 일정을 미뤄요|주기가 들쑥날쑥해요|아랫배가 차고 묵직해요|출산 뒤 몸이 회복되지 않아요'],
+['menopause','갱년기','갱년기','얼굴 열감 · 야간 발한 · 수면 변화','moon','직장인 · 52세','밤에 갑자기 더워서 이불을 걷어차고 나면 다시 잠들기 어려워요.','열감과 수면 변화는 갱년기에 겪을 수 있는 증상입니다. 월경 변화와 복용 약, 생활에 미치는 영향을 듣고 필요한 평가와 관리 방법을 논의합니다.','밤중에 땀 때문에 깨요|갑자기 얼굴이 달아올라요|월경 주기가 달라졌어요|수면 변화로 낮에 피곤해요'],
 ['gongjin','공진단','공진단','기력 저하 · 복용 적합성 상담','herb','직장인 · 49세','피곤해서 공진단을 생각 중인데 지금 먹는 약과 같이 먹어도 될까요?','피로의 경과와 복용 중인 약, 질환을 먼저 확인합니다. 공진단을 고려할 때는 개인의 건강 상태와 구성 약재를 함께 검토합니다.','충분히 쉬어도 피곤해요|다른 약을 여러 가지 먹어요|약재에 알레르기가 있어요|복용 방법과 비용이 궁금해요'],
 ['gyeongok','경옥고','경옥고','식욕과 컨디션 · 복용 상담','herb','보호자 · 54세','식사량이 줄어든 부모님께 드려도 될지 먼저 물어보고 싶어요.','식욕이나 체중이 달라졌다면 변화의 원인부터 살핍니다. 기존 질환과 혈당 관리 여부, 복용 약을 확인한 뒤 처방을 논의합니다.','식사량이 전보다 줄었어요|최근 체중이 변했어요|혈당을 관리하고 있어요|부모님의 복용약이 걱정돼요'],
-['menopause','갱년기','갱년기','얼굴 열감 · 야간 발한 · 수면 변화','moon','직장인 · 52세','밤에 갑자기 더워서 이불을 걷어차고 나면 다시 잠들기 어려워요.','열감과 수면 변화는 갱년기에 겪을 수 있는 증상입니다. 월경 변화와 복용 약, 생활에 미치는 영향을 듣고 필요한 평가와 관리 방법을 논의합니다.','밤중에 땀 때문에 깨요|갑자기 얼굴이 달아올라요|월경 주기가 달라졌어요|수면 변화로 낮에 피곤해요'],
 ['prescription','체질 상담','체질 맞춤 처방','생활 리듬 · 복용 약 · 처방 상담','herb','교대 근무자 · 41세','끼니와 잠이 들쑥날쑥한데 어디서부터 이야기하면 좋을까요?','수면, 소화, 식사와 배변의 변화를 함께 살핍니다. 복용 약과 과거의 이상반응을 검토하고 목표에 따라 처방 여부를 정합니다.','소화가 편한 날이 드물어요|수면 시간이 일정하지 않아요|이미 복용하는 약이 있어요|한약 복용 뒤 불편했던 적이 있어요']
 ],
 wellness:[
@@ -187,10 +190,10 @@ function home(){return `<section class="home-hero" aria-labelledby="hero-title">
 <div class="hero-center"><span class="hero-mark">${brandStem()}</span><p class="hero-en" lang="en">${letters(slogan.en,28,200)}</p><h1 id="hero-title">${letters(slogan.ko,70,900)}</h1></div>
 <div class="hero-foot">${ready?'':'<p>2027년 개원 예정</p>'}<span class="hero-scroll" lang="en" aria-hidden="true">SCROLL<i></i></span></div></section>
 <section class="depts" id="clinic" aria-labelledby="dept-title"><div class="wrap">${secHead('JJUK CLINIC','쭉한의원 진료과목','dept-title',['오래된 통증부터 사고 뒤 불편함까지','지금 가장 힘든 곳을 먼저 살핍니다.'])}
-<ul class="field-grid">${departmentKeys.map((k,i)=>`<li><a class="field-card" href="#${k}"><img src="${deptPhoto[k]}" alt="" loading="lazy"><span class="field-in"><span class="dept-no" aria-hidden="true">0${i+1}</span><strong>${departments[k].name}</strong><span class="dept-en" lang="en">${departments[k].en}</span></span></a></li>`).join('')}</ul></div></section>
+<ul class="field-grid">${departmentKeys.map((k,i)=>`<li><a class="field-card" href="#${k}"><img src="${deptPhoto[k]}" alt="" loading="lazy"><span class="field-in"><span class="dept-no" aria-hidden="true">0${i+1}</span><strong>${departments[k].name}</strong><span class="dept-en" lang="en">${departments[k].en}</span><span class="dept-desc">${departments[k].desc}</span></span></a></li>`).join('')}</ul></div></section>
 <section class="about" aria-labelledby="about-title"><div class="wrap">${secHead('ABOUT JJUK','쭉한의원 소개','about-title',['풀고, 펴고, 쭉.','이름에 진료의 순서를 담았습니다.'])}
 <div class="about-rows">${aboutRows.slice(0,2).map(aboutRow).join('')}<span class="about-line" aria-hidden="true"></span>${aboutRows.slice(2).map(aboutRow).join('')}</div></div></section>
-<section class="grove" aria-hidden="true"><img src="${media.bamboo}" alt="" loading="lazy"><p lang="en"><span>${slogan.en}</span>${brandStem()}</p></section>
+<section class="grove" aria-label="대나무에 담은 뜻"><img src="${media.bamboo}" alt="" loading="lazy"><div class="grove-in"><p lang="en">${slogan.en}</p>${brandStem()}<p class="grove-say"><strong>마디가 바르게 서야 <span>흔들려도 부러지지 않습니다.</span></strong><span>굳은 마디를 풀고, 틀어진 정렬을 세워,</span> <span>다시 편안하게 쭉.</span></p></div></section>
 <section class="treat" aria-labelledby="treat-title"><div class="wrap">${secHead('HOW WE TREAT','쭉한의원은 이렇게 진료합니다','treat-title',['아픈 자리만 보지 않고','아프게 만든 이유부터 찾습니다.'])}
 <ol class="treat-rows">${treatSteps.map(([img,alt,title,body],i)=>`<li class="treat-row"><figure><img src="${media[img]}" alt="${alt}" loading="lazy"></figure><div class="row-text"><h3><span lang="en">STEP 0${i+1}</span>${title}</h3><p>${body}</p></div></li>`).join('')}</ol></div></section>
 <section class="invite" aria-labelledby="invite-title"><img src="${media.lobby}" alt="" loading="lazy"><div class="invite-in"><p class="invite-en" lang="en">LOOSEN. ALIGN. KEEP GOING.</p><h2 id="invite-title">몸이 편해지는 첫걸음</h2><a class="btn-ghost top-book" href="#booking/general">진료 예약 바로가기</a></div></section>
@@ -208,10 +211,10 @@ function faqsFor(key){const first={pain:'검사와 동작 확인부터 시작합
  const freq={pain:'처음에는 한 번 방문해 상태를 확인합니다. 통증의 기간과 움직임을 살핀 뒤 다음 평가 시점을 정하고, 그때 방문 간격을 조정합니다.',accident:'사고의 충격과 증상 변화에 따라 다릅니다. 첫 평가 뒤 다음 방문 시점을 정하고 생활 복귀 경과를 함께 봅니다.',herbal:'처방을 선택하면 복용 기간과 첫 경과 확인일을 함께 정합니다. 불편감이 생기면 그 전에 상담하세요.',wellness:'상담은 한 번부터 가능합니다. 시술 횟수와 간격은 피부 상태, 방법, 회복 여건을 확인한 뒤 안내합니다.'};
  const insurance=key==='accident'?'자동차보험은 보험사의 지급보증과 진료 항목에 따라 달라집니다. 대인 접수번호가 없어도 예약 상담은 가능합니다.':key==='wellness'?'미용 목적 시술은 일반적으로 비급여입니다. 항목과 금액은 시술을 결정하기 전에 확인하세요.':key==='herbal'?'건강보험 적용 여부는 처방 종류와 대상 질환 등 요건에 따라 다릅니다. 처방 전에 본인부담금과 비급여 금액을 확인하세요.':'침·추나는 급여 요건과 환자 상황에 따라 본인부담금이 달라질 수 있습니다. 약침 등 비급여 항목은 시행 전에 비용을 안내합니다.';
  return [['처음인데 아프거나 무섭지 않을까요?',first[key]],['몇 회 정도 받아야 하나요?',freq[key]],['건강보험이 적용되나요?',insurance+' <a class="plainlink" href="#fees">비용 안내 '+icon('chev',12)+'</a>']];}
-function urgentFor(key,id){if(key==='accident')return '사고 뒤 팔다리에 새로 힘이 빠지거나 감각이 둔해지면 응급실로 가세요. 머리를 다친 뒤 두통이 심해지거나 반복해서 토하거나 의식이 흐려져도 즉시 119 또는 응급실을 이용하세요.';if(id==='back')return '회음부 감각이 둔해지거나 소변이 나오지 않는 등 대소변 조절에 갑자기 문제가 생기면 즉시 응급실로 가세요.';if(id==='menopause')return '폐경 후 질 출혈은 갱년기 증상으로 넘기지 말고 산부인과에서 확인하세요.';return '';}
+function urgentFor(key,id){if(key==='accident')return '사고 뒤 팔다리에 새로 힘이 빠지거나 감각이 둔해지면 응급실로 가세요. 머리를 다친 뒤 두통이 심해지거나 반복해서 토하거나 의식이 흐려져도 즉시 119 또는 응급실을 이용하세요.';if(id==='back')return '회음부 감각이 둔해지거나 소변이 나오지 않는 등 대소변 조절에 갑자기 문제가 생기면 즉시 응급실로 가세요.';if(id==='autonomic')return '가슴 통증이나 숨참이 함께 오거나 실신했다면 즉시 119 또는 응급실을 이용하세요.';if(id==='insomnia')return '잠든 사이 숨이 멈춘다는 말을 들었거나 우울한 기분이 2주 넘게 이어지면 수면 또는 정신건강의학과 진료를 함께 받으세요.';if(id==='women')return '갑자기 심한 아랫배 통증이 생기거나 출혈이 평소보다 크게 늘었을 때, 임신 가능성이 있을 때는 산부인과에서 먼저 확인하세요.';if(id==='menopause')return '폐경 후 질 출혈은 갱년기 증상으로 넘기지 말고 산부인과에서 확인하세요.';return '';}
 function detail(key,r){const [id,label,title,scope,drawing,persona,quote,body,signals]=r,d=departments[key],urgent=urgentFor(key,id);return crumb(key,label)+topBanner(title,scope,deptPhoto[key])+
 section('증상 이야기',`<div class="s1"><div><p class="persona">자주 듣는 이야기</p><h3>“${quote}”</h3><p class="body">${body}</p><p class="caption">진료실에서 자주 듣는 표현을 옮긴 예시입니다.</p></div><div class="ill">${art(drawing)}<span class="ill-label">${label}</span></div></div>`)+
-section('이런 신호가 있다면',`<div class="sig">${signals.split('|').map(s=>`<div class="c">${icon('check',17)}<span>${s}</span></div>`).join('')}</div>${urgent?`<aside class="urgent"><strong>${id==='menopause'?'먼저 확인하세요':'예약보다 응급 평가가 먼저인 경우'}</strong>${urgent}</aside>`:''}`)+section('진료는 이렇게 진행해요',steps(careSteps[key]))+section('자주 묻는 질문',faq(faqsFor(key)))+band(key);}
+section('이런 신호가 있다면',`<div class="sig">${signals.split('|').map(s=>`<div class="c">${icon('check',17)}<span>${s}</span></div>`).join('')}</div>${urgent?`<aside class="urgent"><strong>${['insomnia','women','menopause'].includes(id)?'먼저 확인하세요':'예약보다 응급 평가가 먼저인 경우'}</strong>${urgent}</aside>`:''}`)+section('진료는 이렇게 진행해요',steps(careSteps[key]))+section('자주 묻는 질문',faq(faqsFor(key)))+band(key);}
 function doctor(){
  const education=cvList([
  '경희대학교 한의과대학원 본초학교실 박사과정 재학',
