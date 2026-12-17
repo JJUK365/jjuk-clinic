@@ -136,8 +136,8 @@ const primaryCredentials=[
 const homeCredentials={
  main:['강남자생한방병원 진료원장 (TA센터)','경희대학교 한의과대학원 박사과정 (본초학)','동국대학교 한의과대학 졸업','네이버 지식iN 상담한의사','공중보건의사 직무교육 강사','일차의료 부문 보건복지부장관 표창'],
  fields:[
-  ['통증·재활',['RMSK 미국 근골격계 초음파 인증<small lang="en">Registered in Musculoskeletal® sonography, APCA</small>','2026 무주 세계 태권도 그랑프리 한의과 의무위원','대한스포츠한의학회 팀닥터 프로그램 수료 및 기획위원','NASM-CES 교정운동 전문가 자격증','미국 미시간주립대학교 정골의과대학 고급 정골의학 연수 수료']],
-  ['웰니스',['NSCA 상급 스포츠영양학 코치 자격증','한방비만치료 전문가 과정 수료']]
+  ['통증·재활',['RMSK 미국 근골격계 초음파 인증<small lang="en">Registered in Musculoskeletal® sonography, APCA</small>','2026 Muju World Taekwondo Grand Prix 한의과 의무위원','대한스포츠한의학회 팀닥터 프로그램 수료 및 기획위원','NASM-CES 교정운동 전문가 자격증<small lang="en">Corrective Exercise Specialist, National Academy of Sports Medicine</small>','Michigan State University 정골의과대학 고급 정골의학 연수 수료']],
+  ['웰니스',['NSCA 상급 스포츠영양학 코치 자격증<small lang="en">Advanced Sport Nutrition Coach, NSCA Korea</small>','한방비만치료 전문가 과정 수료']]
  ]
 };
 const credentials='<ul class="primary-credentials">'+primaryCredentials.map(item=>`<li>${item}</li>`).join('')+'</ul>';
@@ -227,7 +227,7 @@ function doctor(){
  ]);
  const experience=cvList([
  '강남자생한방병원 TA센터 진료원장',
- '무주 세계 태권도 그랑프리 한의 진료실 의무위원',
+ '2026 Muju World Taekwondo Grand Prix 한의 진료실 의무위원',
  '자생 메디컬 아카데미 원장 · Project Manager',
  '해외 의료 연수단 교육 · ACCME 인증 관리 · 병원 투어 · 의료진 교육 자료 제작',
  '네이버 지식iN 상담한의사',
@@ -236,14 +236,14 @@ function doctor(){
  '전라남도 공중보건한의사 대표'
  ]);
  const certifications=cvList([
- '미국 근골격계초음파 (RMSK) 인증',
- '미국 교정운동전문가 NASM-CES',
- 'NSCA 상급 스포츠영양학 코치',
+ '미국 근골격계초음파 (RMSK) 인증<small lang="en">Registered in Musculoskeletal® sonography, APCA</small>',
+ '미국 교정운동전문가 NASM-CES<small lang="en">Corrective Exercise Specialist, National Academy of Sports Medicine</small>',
+ 'NSCA 상급 스포츠영양학 코치<small lang="en">Advanced Sport Nutrition Coach, NSCA Korea</small>',
  'FIFA Diploma in Football Medicine',
  '대한스포츠한의학회 공인 팀닥터 프로그램 수료',
  '척추신경추나의학회 정규과정 수료',
  '한방비만치료 전문가 과정 수료',
- '미국 미시간주립대학교 정골의과대학(MSUCOM) 고급 정골의학 연수 완료'
+ 'Michigan State University 정골의과대학(MSUCOM) 고급 정골의학 연수 완료'
  ]);
  const societies=cvList([
  '대한스포츠한의학회 정회원 · 기획위원',

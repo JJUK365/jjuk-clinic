@@ -185,6 +185,7 @@ h1,h2,h3,h4{color:var(--deep)}
 .cv-group-body{padding:0 4px 8px}
 .cv-list li{padding-top:1px;padding-bottom:1px;line-height:1.45}
 .cv-list li:before{top:10px}
+.cv-list small{display:block;font-size:13px;line-height:1.4;letter-spacing:0;color:var(--muted)}
 .award-feature,.award-secondary{padding:14px 18px}
 .award-grid h3{margin:4px 0 2px}
 .award-one{display:flex;align-items:center;gap:20px;padding:16px 20px;background:var(--g-alt)}
