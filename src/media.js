@@ -2,6 +2,9 @@
 export const media = {
   main: new URL('../assets/images/main.jpg', import.meta.url).href,
   bamboo: new URL('../assets/images/mood/bamboo.jpg', import.meta.url).href,
+  // 첫 화면: 대나무 사진에 안개가 흐르고 대나무 끝이 살짝 흔들리는 16초 반복 영상(넓은 화면 16:9, 휴대폰 세로)
+  heroFilm: new URL('../assets/videos/jjuk-hero-bamboo.mp4', import.meta.url).href,
+  heroFilmTall: new URL('../assets/videos/jjuk-hero-bamboo-tall.mp4', import.meta.url).href,
   pain: new URL('../assets/images/mood/pain.jpg', import.meta.url).href,
   road: new URL('../assets/images/mood/road.jpg', import.meta.url).href,
   herb: new URL('../assets/images/mood/herb.jpg', import.meta.url).href,
