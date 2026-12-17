@@ -188,8 +188,7 @@ function home(){return `<section class="home-hero" aria-labelledby="hero-title">
 <ul class="field-grid">${departmentKeys.map((k,i)=>`<li><a class="field-card" href="#${k}"><img src="${deptPhoto[k]}" alt="" loading="lazy"><span class="field-in"><span class="dept-no" aria-hidden="true">0${i+1}</span><strong>${departments[k].name}</strong><span class="dept-en" lang="en">${departments[k].en}</span></span></a></li>`).join('')}</ul></div></section>
 <section class="about" aria-labelledby="about-title"><div class="wrap">${secHead('ABOUT JJUK','쭉한의원 소개','about-title',['풀고, 펴고, 쭉.','이름에 진료의 순서를 담았습니다.'])}
 <div class="about-rows">${aboutRows.slice(0,2).map(aboutRow).join('')}<span class="about-line" aria-hidden="true"></span>${aboutRows.slice(2).map(aboutRow).join('')}</div></div></section>
-<section class="grove" aria-hidden="true"><img src="${media.bamboo}" alt="" loading="lazy"><p lang="en">${slogan.en}</p></section>
-<div class="grove-mark">${brandStem()}</div>
+<section class="grove" aria-hidden="true"><img src="${media.bamboo}" alt="" loading="lazy"><p lang="en"><span>${slogan.en}</span>${brandStem()}</p></section>
 <section class="treat" aria-labelledby="treat-title"><div class="wrap">${secHead('HOW WE TREAT','쭉한의원은 이렇게 진료합니다','treat-title',['아픈 자리만 보지 않고','아프게 만든 이유부터 찾습니다.'])}
 <ol class="treat-rows">${treatSteps.map(([img,alt,title,body],i)=>`<li class="treat-row"><figure><img src="${media[img]}" alt="${alt}" loading="lazy"></figure><div class="row-text"><h3><span lang="en">STEP 0${i+1}</span>${title}</h3><p>${body}</p></div></li>`).join('')}</ol></div></section>
 <section class="invite" aria-labelledby="invite-title"><img src="${media.lobby}" alt="" loading="lazy"><div class="invite-in"><p class="invite-en" lang="en">LOOSEN. ALIGN. KEEP GOING.</p><h2 id="invite-title">몸이 편해지는 첫걸음</h2><a class="btn-ghost top-book" href="#booking/general">진료 예약 바로가기</a></div></section>
