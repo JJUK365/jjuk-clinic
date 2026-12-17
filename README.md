@@ -37,17 +37,17 @@ GitHub Free에서는 공개 저장소에 Pages를 사용할 수 있습니다. �
 
 `src/clinic-config.js`에서 전화, 주소, 카카오 채널, 운영시간, 비급여, 영상, 색상을 수정합니다. 개원 전 미확정 정보는 빈 값으로 두었습니다. `theme`은 `lime`, `orange`, `sky` 중 하나입니다. 세 색의 동일 구성 비교는 `/docs/colors.html`에서 볼 수 있습니다. 비교 페이지는 검색을 차단하며 환자용 메뉴에 노출하지 않습니다.
 
-브랜드 색상은 `assets/theme.css`, 전체 레이아웃은 `assets/site.css`, 병원형 화면 구성(머리글 메가 메뉴, 첫 화면, 증상별 안내, 하위 페이지 위치 표시줄, 휴대폰 아래 탭)과 서체·움직임 규칙은 `assets/clinic.css`, 본문과 약력은 `src/app.js`에 있습니다. 확정 조합은 라임 `#C3E85A`, 짙은 초록 `#243D2B`, 아이보리 `#F7F8EF`입니다. 라임은 강조용이고 작은 글씨에는 짙은 초록을 사용합니다.
+브랜드 색상은 `assets/theme.css`, 전체 레이아웃은 `assets/site.css`, 화면 규칙(흰 바탕 · 연한 회색 한 구획 · 마지막 예약 구획만 브랜드 초록, 각진 사진, 2px 버튼, 메가 메뉴, 위치 표시줄, 휴대폰 아래 행동 줄, 서체·움직임)은 `assets/clinic.css`, 본문과 약력은 `src/app.js`에 있습니다. 확정 조합은 라임 `#C3E85A`, 짙은 초록 `#243D2B`, 아이보리 `#F7F8EF`입니다. 라임은 강조용이고 작은 글씨에는 짙은 초록을 사용합니다.
 
 슬로건은 “진심 어린 건강 관리, 쭉.”입니다. 흰 배경·검은 로고 파일은 `assets/brand/jjuk-wordmark-black-on-white.png`에 마련했습니다.
 
 앞서 제작한 둥근 텍스트 로고를 `assets/brand/jjuk-wordmark.png`로 정리했습니다. 투명 이미지의 형태를 CSS 마스크로 사용해 상단·첫 화면·소개 팝업·푸터의 로고를 같은 형태와 정확한 지정색으로 표시합니다. `/docs/brand.html`에서 최종 컬러 적용안을 볼 수 있습니다.
 
-## 첫 화면 영상
+## 첫 화면 사진
 
-첫 화면은 연수·진료 현장 사진으로 만든 자막 없는 영상(소리 없음, 반복)을 배경으로 씁니다. 넓은 화면은 `assets/videos/jjuk-hero.mp4`(16:9, 1280×720), 화면 폭 640px 이하 휴대폰은 `assets/videos/jjuk-hero-tall.mp4`(9:16, 720×1280)이며 표지는 `assets/images/jjuk-hero-poster.jpg`, `jjuk-hero-tall-poster.jpg`입니다. 얼굴을 모자이크한 사진은 첫 화면에서 쓰지 않았습니다.
+첫 화면은 원장의 추나 진료 사진(`assets/images/jjuk-hero-photo.jpg`, 4:5)을 글과 나란히 보여 줍니다. 사진 위에는 글씨나 어두운 덧칠을 올리지 않습니다. '먼저 확인하고, 그다음 치료합니다' 구획은 어깨 진찰 사진(`jjuk-check-photo.jpg`)을 씁니다. 두 사진 모두 원본을 AI 업스케일(Real-ESRGAN)한 뒤 잘라 냈습니다.
 
-실제 한의원 영상이 준비되면 `src/clinic-config.js`의 `video`에 파일 경로(예: `assets/clinic.mp4`)나 HTTPS 주소를 넣으면 첫 화면 영상이 바뀝니다. 일시정지 버튼, 화면 밖 재생 중단, 동작 줄이기 설정을 지원하며, 영상을 불러오지 못하면 표지 사진을 보여 줍니다.
+실제 한의원 영상이 준비되면 `src/clinic-config.js`의 `video`에 파일 경로(예: `assets/clinic.mp4`)나 HTTPS 주소를 넣으면 같은 자리에 소리 없이 반복 재생되며, 일시정지 버튼과 동작 줄이기 설정을 지원합니다.
 
 ## 연수·진료 현장 영상
 
