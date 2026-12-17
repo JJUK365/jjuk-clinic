@@ -1,14 +1,21 @@
+// 원장 사진은 의료진 소개에만 쓰고, 나머지는 사물·공간·손 사진(assets/images/mood)을 씁니다.
 export const media = {
   main: new URL('../assets/images/main.jpg', import.meta.url).href,
-  profile: new URL('../assets/images/profile.jpg', import.meta.url).href,
-  training: new URL('../assets/images/msu-completion.jpg', import.meta.url).href,
-  education: new URL('../assets/images/clinical-education.jpg', import.meta.url).href,
-  story: new URL('../assets/videos/jjuk-clinic-story.mp4', import.meta.url).href,
-  storyPoster: new URL('../assets/images/jjuk-clinic-story-poster.jpg', import.meta.url).href,
-  // 휴대폰 세로 화면용 9:16 영상
-  storyTall: new URL('../assets/videos/jjuk-clinic-story-tall.mp4', import.meta.url).href,
-  storyTallPoster: new URL('../assets/images/jjuk-clinic-story-tall-poster.jpg', import.meta.url).href,
-  // 첫 화면 사진(4:5)과 '먼저 확인하고' 구획 사진. 원본은 AI 업스케일 후 잘라 낸 실제 진료·연수 사진입니다.
-  heroPhoto: new URL('../assets/images/jjuk-hero-photo.jpg', import.meta.url).href,
-  checkPhoto: new URL('../assets/images/jjuk-check-photo.jpg', import.meta.url).href
+  bamboo: new URL('../assets/images/mood/bamboo.jpg', import.meta.url).href,
+  pain: new URL('../assets/images/mood/pain.jpg', import.meta.url).href,
+  road: new URL('../assets/images/mood/road.jpg', import.meta.url).href,
+  herb: new URL('../assets/images/mood/herb.jpg', import.meta.url).href,
+  posture: new URL('../assets/images/mood/posture.jpg', import.meta.url).href,
+  rope: new URL('../assets/images/mood/rope.jpg', import.meta.url).href,
+  linen: new URL('../assets/images/mood/linen.jpg', import.meta.url).href,
+  path: new URL('../assets/images/mood/path.jpg', import.meta.url).href,
+  tea: new URL('../assets/images/mood/tea.jpg', import.meta.url).href,
+  scan: new URL('../assets/images/mood/scan.jpg', import.meta.url).href,
+  hands: new URL('../assets/images/mood/hands.jpg', import.meta.url).href,
+  stretch: new URL('../assets/images/mood/stretch.jpg', import.meta.url).href,
+  lobby: new URL('../assets/images/mood/lobby.jpg', import.meta.url).href,
+  room: new URL('../assets/images/mood/room.jpg', import.meta.url).href,
+  vase: new URL('../assets/images/mood/vase.jpg', import.meta.url).href,
+  tea2: new URL('../assets/images/mood/tea2.jpg', import.meta.url).href,
+  herb2: new URL('../assets/images/mood/herb2.jpg', import.meta.url).href
 };
