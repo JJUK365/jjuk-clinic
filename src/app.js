@@ -125,7 +125,7 @@ const hoursTable=()=>pairs([['월–금',clinic.weekdayDisplay],['토요일',cli
 const hourNote=()=>ready?'날짜별 예약 가능 시간은 예약 화면에서 확인하세요.':'예약 화면을 위한 예시 시간표입니다. 실제 운영시간과 공휴일 운영 여부는 개원 시 안내합니다.';
 const visitTable=()=>pairs([['주소·층',escapeHTML([clinic.address,clinic.floor].filter(Boolean).join(' '))||'개원 장소 확정 후 안내'],['대중교통',escapeHTML(clinic.transit)||'가까운 역·출구와 도보 시간 확인 중'],['주차',escapeHTML(clinic.parking)||'주차 가능 여부·대수·요금 확인 중']]);
 const primaryCredentials=[
-'보건복지부 인증 한방재활의학과 전문의',
+'한방재활의학과 전문의',
 '강남자생한방병원 TA센터 진료원장',
 '경희대학교 한의과대학원 본초학교실 박사과정',
 '경희대학교 한의과대학원 석사',
@@ -136,7 +136,7 @@ const primaryCredentials=[
 ];
 // 홈의 의료진 소개에 쓰는 약력. 기본 약력 아래에 진료 분야별로 나눠 적습니다.
 const homeCredentials={
- main:['강남자생한방병원 진료원장 (TA센터)','경희대학교 한의과대학원 박사과정 (본초학)','경희대학교 한의과대학원 석사 (본초학)','동국대학교 한의과대학 졸업','네이버 지식iN 상담한의사','공중보건의사 직무교육 강사','일차의료 부문 보건복지부장관 표창'],
+ main:['강남자생한방병원 진료원장 (TA센터)','자생한방병원 강남 본원 한방재활의학과 레지던트 수료','자생한방병원 강남 본원 인턴','경희대학교 한의과대학원 박사과정 (본초학)','경희대학교 한의과대학원 석사 (본초학)','동국대학교 한의과대학 졸업','네이버 지식iN 상담한의사','공중보건의사 직무교육 강사','일차의료 부문 보건복지부장관 표창'],
  fields:[
   ['통증·재활',['RMSK 미국 근골격계 초음파 인증<small lang="en">Registered in Musculoskeletal® sonography, APCA</small>','Muju Taekwondowon 2026 World Taekwondo Grand Prix Series 한의과 의무위원','대한스포츠한의학회 팀닥터 프로그램 수료 및 기획위원','NASM-CES 교정운동 전문가 자격증<small lang="en">Corrective Exercise Specialist, National Academy of Sports Medicine</small>','Michigan State University 정골의과대학 고급 정골의학 연수 수료']],
   ['웰니스',['NSCA 상급 스포츠영양학 코치 자격증<small lang="en">Advanced Sport Nutrition Coach, NSCA Korea</small>','한방비만치료 전문가 과정 수료']]
@@ -198,7 +198,7 @@ function home(){return `<section class="home-hero" aria-labelledby="hero-title">
 <section class="depts" id="clinic" aria-labelledby="dept-title"><div class="wrap">${secHead('JJUK CLINIC','쭉한의원 진료과목','dept-title',['오래된 통증부터 일상의 불편함까지','지금 가장 힘든 곳을 먼저 살핍니다.'])}
 <ul class="field-grid">${departmentKeys.map((k,i)=>`<li><a class="field-card" href="#${k}"><img src="${deptPhoto[k]}" alt="" loading="lazy"><span class="field-in"><span class="dept-no" aria-hidden="true">0${i+1}</span><strong>${departments[k].name}</strong><span class="dept-en" lang="en">${departments[k].en}</span><span class="dept-desc">${departments[k].desc}</span></span></a></li>`).join('')}</ul></div></section>
 <section class="doc" aria-labelledby="doc-title"><div class="wrap">${secHead('DOCTOR','의료진 소개','doc-title')}
-<div class="doc-grid"><figure class="doc-figure"><img src="${media.mainSide}" width="1098" height="1372" alt="흰 가운을 입은 이성민 대표원장" loading="lazy"></figure><div class="doc-copy"><p class="doc-name"><span>대표원장</span><strong>이성민</strong></p><p class="doc-sub">보건복지부 인증 한방재활의학과 전문의</p><hr class="hair"><ul class="doc-cred">${homeCredentials.main.map(c=>`<li>${c}</li>`).join('')}</ul><dl class="doc-fields">${homeCredentials.fields.map(([field,items])=>`<div><dt>${field}</dt><dd><ul class="doc-cred">${items.map(c=>`<li>${c}</li>`).join('')}</ul></dd></div>`).join('')}</dl><a class="link link-arrow" href="#doctor">약력 전체 보기${icon('arrow',16)}</a></div></div></div></section>
+<div class="doc-grid"><figure class="doc-figure"><img src="${media.mainSide}" width="1098" height="1372" alt="흰 가운을 입은 이성민 대표원장" loading="lazy"></figure><div class="doc-copy"><p class="doc-name"><span>대표원장</span><strong>이성민</strong></p><p class="doc-sub">한방재활의학과 전문의</p><hr class="hair"><ul class="doc-cred">${homeCredentials.main.map(c=>`<li>${c}</li>`).join('')}</ul><dl class="doc-fields">${homeCredentials.fields.map(([field,items])=>`<div><dt>${field}</dt><dd><ul class="doc-cred">${items.map(c=>`<li>${c}</li>`).join('')}</ul></dd></div>`).join('')}</dl><a class="link link-arrow" href="#doctor">약력 전체 보기${icon('arrow',16)}</a></div></div></div></section>
 <section class="about" aria-labelledby="about-title"><div class="wrap">${secHead('ABOUT JJUK','쭉한의원 소개','about-title',['풀고, 펴고, 쭉.','이름에 진료의 순서를 담았습니다.'])}
 <div class="about-rows">${aboutRows.slice(0,2).map(aboutRow).join('')}<span class="about-line" aria-hidden="true"></span>${aboutRows.slice(2).map(aboutRow).join('')}</div></div></section>
 <section class="grove" aria-label="대나무에 담은 뜻"><img src="${media.bamboo}" alt="" loading="lazy"><div class="grove-in"><p lang="en">${slogan.en}</p>${brandStem()}<div class="grove-words"><p class="grove-lead"><span>대나무(${jukHanja})는 마디를 딛고 <b>쭉</b> 자랍니다.</span> <span>우리 몸도, 우리의 삶도</span> <span>저마다의 마디를 지나갑니다.</span></p><p class="grove-say"><span>다시 편안하게 힘차게,</span> <span>당신의 일상을</span></p><p class="grove-sign"><span>한방재활의학과 전문의</span>${signature}</p></div></div></section>
@@ -229,6 +229,8 @@ function doctor(){
  ]);
  const experience=cvList([
  '강남자생한방병원 TA센터 진료원장',
+ '자생한방병원 강남 본원 한방재활의학과 레지던트 수료',
+ '자생한방병원 강남 본원 인턴',
  'Muju Taekwondowon 2026 World Taekwondo Grand Prix Series 한의 진료실 의무위원',
  '자생 메디컬 아카데미 원장 · Project Manager',
  '해외 의료 연수단 교육 · ACCME 인증 관리 · 병원 투어 · 의료진 교육 자료 제작',
