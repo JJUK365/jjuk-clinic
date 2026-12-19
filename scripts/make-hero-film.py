@@ -9,8 +9,8 @@
   - 1초 30장(60Hz 화면과 박자가 맞음), 기준 화면은 맨 앞 한 장만 두어 중간에 화면이 툭 바뀌지 않는다.
 모든 움직임은 영상 길이(T)의 약수 주기라 마지막 장면이 첫 장면으로 이어진다.
 
-사용:  python3 scripts/make-hero-film.py <원본 사진> <출력 폴더> [mist|light]
-      → <출력 폴더>/jjuk-hero-bamboo.mp4 (1920×1080), jjuk-hero-bamboo-tall.mp4 (608×1080)
+사용:  python3 scripts/make-hero-film.py <원본 사진> <출력 폴더> [mist|light] [tall]
+      → <출력 폴더>/jjuk-hero-bamboo.mp4 (2560×1440), 끝에 tall을 붙이면 jjuk-hero-bamboo-tall.mp4 (1080×1920)
 필요: OpenCV(cv2), NumPy, ffmpeg(libx264)
 """
 import math, os, subprocess, sys
@@ -22,18 +22,22 @@ MODE = sys.argv[3] if len(sys.argv) > 3 else 'mist'
 os.makedirs(OUT, exist_ok=True)
 src = cv2.imread(SRC)
 assert src is not None, SRC
-if src.shape[1] != 1920:
-    src = cv2.resize(src, (1920, round(src.shape[0] * 1920 / src.shape[1])), interpolation=cv2.INTER_AREA)
-assert src.shape[0] >= 1080, '사진 비율이 16:9보다 길쭉해야 합니다'
-y0 = (src.shape[0] - 1080) // 2
-img = src[y0:y0 + 1080].copy()
-H, W = img.shape[:2]
+# 영상 두 벌: 넓은 화면 2560×1440, 휴대폰 세로 1080×1920(같은 장면의 가운데만 계산)
+TALL = len(sys.argv) > 4 and sys.argv[4] == 'tall'
+H, W = (1920, 3414) if TALL else (1440, 2560)
+K = H / 1080                                   # 1080 기준 값에 곱하는 배율
+XS = slice((W - 1080) // 2, (W - 1080) // 2 + 1080) if TALL else slice(0, W)
+CW = XS.stop - XS.start
 FPS, T = 30, 16.0
 N = int(round(FPS * T))
-S = 4
-h, w = H // S, W // S
-# 한 픽셀짜리 날카로운 점은 움직일 때 깜빡이므로 아주 조금 눌러 둔다
-big2 = cv2.resize(cv2.GaussianBlur(img, (0, 0), .5), (W * 2, H * 2), interpolation=cv2.INTER_CUBIC)
+S, h, w = 4, 270, 480
+# 2배로 키운 사진에서 자리를 읽는다(원본이 가로 5000픽셀 이상이면 마디와 잎이 또렷하다)
+th = round(src.shape[0] * W * 2 / src.shape[1])
+assert th >= H * 2 - 2, '사진 비율이 16:9보다 길쭉해야 합니다'
+big2 = cv2.resize(src, (W * 2, max(th, H * 2)), interpolation=cv2.INTER_AREA if src.shape[1] >= W * 2 else cv2.INTER_CUBIC)
+y0 = (big2.shape[0] - H * 2) // 2
+big2 = cv2.GaussianBlur(big2[y0:y0 + H * 2], (0, 0), .8)
+img = cv2.resize(big2, (W, H), interpolation=cv2.INTER_AREA)
 
 def pnoise(hp, wp, beta, fc, seed):
     rng = np.random.default_rng(seed)
@@ -66,7 +70,7 @@ ys = (np.arange(h, dtype=np.float32) + .5) / h
 def smooth(e0, e1, x):
     k = np.clip((x - e0) / (e1 - e0), 0, 1)
     return k * k * (3 - 2 * k)
-up = lambda a: cv2.resize(a.astype(np.float32), (W, H), interpolation=cv2.INTER_CUBIC)
+up = lambda a: np.ascontiguousarray(cv2.resize(a.astype(np.float32), (W, H), interpolation=cv2.INTER_CUBIC)[:, XS])
 
 if MODE == 'mist':
     big = [pnoise(h, WP, 3.0, 1 / 55, s) for s in (11, 12)]
@@ -76,7 +80,7 @@ if MODE == 'mist':
     MASK = (gy[:, None] * gx[None, :]).astype(np.float32)
     L = np.median(img[int(.35 * H):int(.62 * H), int(.44 * W):int(.56 * W)].reshape(-1, 3), axis=0)
     L = np.clip(L * 1.04 + 4, 0, 250).astype(np.float32)
-    LIMG = np.empty((H, W, 3), np.float32); LIMG[:] = L
+    LIMG = np.empty((H, CW, 3), np.float32); LIMG[:] = L
     A = 0.17                                   # 안개가 짙어졌다 옅어지는 폭
     def light(f, t):
         n = 0.8 * flow(big, -14.0, -2.0, T, t) + 0.35 * flow(wisp, -20.0, -3.0, T, t)
@@ -91,7 +95,7 @@ else:
         return cv2.multiply(f, cv2.merge([g, g, g]))
 
 HY = (np.clip((0.93 - ys) / 0.93, 0, 1) ** 1.8).astype(np.float32)
-AMP = 2.4                                      # 맨 위 이동 폭(px)
+AMP = 2.4 * K                                      # 맨 위 이동 폭(px)
 def wave(t):
     X = xs[None, :]
     s = (0.72 * np.sin(2 * np.pi * (t / T - X / 2.6) + 0.3)
@@ -101,16 +105,14 @@ W0 = wave(0)
 # 첫 장면은 사진과 같은 자리에서 시작한다(사진에서 영상으로 겹쳐 바뀔 때 두 겹으로 보이지 않게)
 def sway(t): return AMP * HY[:, None] * (wave(t) - W0)
 GX, GY = np.meshgrid(np.arange(W, dtype=np.float32), np.arange(H, dtype=np.float32))
-GX2, GY2 = GX * 2 + .5, GY * 2 + .5
+GX2, GY2 = np.ascontiguousarray(GX[:, XS]) * 2 + .5, np.ascontiguousarray(GY[:, XS]) * 2 + .5
 rng = np.random.default_rng(5)
-DITHER = cv2.merge([rng.uniform(-.5, .5, (H, W)).astype(np.float32)] * 3)
+DITHER = cv2.merge([rng.uniform(-.5, .5, (H, CW)).astype(np.float32)] * 3)
 
 def frame(t):
     f = cv2.remap(big2, GX2 + 2 * up(sway(t)), GY2, interpolation=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
     return cv2.convertScaleAbs(cv2.max(cv2.add(light(f.astype(np.float32), t), DITHER), 0))
 
-TW = 608
-tx0 = (W - TW) // 2
 def enc(path, size, crf):
     return subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24',
         '-s', f'{size[0]}x{size[1]}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', crf,
@@ -118,12 +120,8 @@ def enc(path, size, crf):
         '-x264-params', 'no-dct-decimate=1:no-fast-pskip=1:deadzone-inter=10:ipratio=1.1:pbratio=1.1:aq-mode=3:psy-rd=0.4,0',
         '-movflags', '+faststart', '-an', path], stdin=subprocess.PIPE)
 crf = os.environ.get('CRF', '22')
-pw = enc(f'{OUT}/jjuk-hero-bamboo.mp4', (W, H), crf)
-pt = enc(f'{OUT}/jjuk-hero-bamboo-tall.mp4', (TW, H), crf)
+p = enc(f'{OUT}/jjuk-hero-bamboo' + ('-tall' if TALL else '') + '.mp4', (CW, H), crf)
 for i in range(N):
-    f = frame(i / FPS)
-    pw.stdin.write(f.tobytes())
-    pt.stdin.write(np.ascontiguousarray(f[:, tx0:tx0 + TW]).tobytes())
-for p in (pw, pt):
-    p.stdin.close(); p.wait()
+    p.stdin.write(frame(i / FPS).tobytes())
+p.stdin.close(); p.wait()
 print('done', N, 'frames')

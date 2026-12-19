@@ -25,6 +25,13 @@ export const media = {
   vase: new URL('../assets/images/mood/vase.jpg', import.meta.url).href,
   tea2: new URL('../assets/images/mood/tea2.jpg', import.meta.url).href,
   herb2: new URL('../assets/images/mood/herb2.jpg', import.meta.url).href,
+  // 화면 가득 쓰는 사진의 큰 판(가로 2880). 작은 판과 함께 내보내고 화면 크기에 맞는 쪽을 브라우저가 고른다
+  bambooLg: new URL('../assets/images/mood/bamboo-lg.jpg', import.meta.url).href,
+  painLg: new URL('../assets/images/mood/pain-lg.jpg', import.meta.url).href,
+  roadLg: new URL('../assets/images/mood/road-lg.jpg', import.meta.url).href,
+  herbLg: new URL('../assets/images/mood/herb-lg.jpg', import.meta.url).href,
+  postureLg: new URL('../assets/images/mood/posture-lg.jpg', import.meta.url).href,
+  lobbyLg: new URL('../assets/images/mood/lobby-lg.jpg', import.meta.url).href,
   // 원장 논문 원본 PDF의 첫 장(제목·저자·초록 부분만 자름)
   paperBmj: new URL('../assets/images/papers/bmj-open.jpg', import.meta.url).href,
   paperNutrients: new URL('../assets/images/papers/nutrients.jpg', import.meta.url).href,
