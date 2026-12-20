@@ -142,7 +142,7 @@ const homeCredentials={
  main:['자생한방병원 강남 본원 진료원장 (TA센터)','자생한방병원 강남 본원 한방재활의학과 레지던트 수료','자생한방병원 강남 본원 인턴 수료','경희대학교 한의과대학원 박사과정 (본초학)','경희대학교 한의과대학원 석사 (본초학)','동국대학교 한의과대학 졸업','네이버 지식iN 상담한의사','공중보건의사 직무교육 강사','일차의료 부문 보건복지부장관 표창'],
  fields:[
   ['통증·재활',['RMSK 미국 근골격계 초음파 인증<small lang="en">Registered in Musculoskeletal® sonography, APCA</small>','Muju Taekwondowon 2026 World Taekwondo Grand Prix Series 한의과 의무위원','대한스포츠한의학회 팀닥터 프로그램 수료 및 기획위원','NASM-CES 교정운동 전문가 자격증<small lang="en">Corrective Exercise Specialist, National Academy of Sports Medicine</small>','Michigan State University 정골의과대학 고급 정골의학 연수 수료']],
-  ['웰니스',['NSCA 상급 스포츠영양학 코치 자격증<small lang="en">Advanced Sport Nutrition Coach, NSCA Korea</small>','한방비만치료 전문가 과정 수료']]
+  ['웰니스',['NSCA 상급 스포츠영양학 코치 자격증<small lang="en">Advanced Sport Nutrition Coach, NSCA Korea</small>','근거중심 일차의료 진료 가이드 교과서 개발 참여','한방비만치료 전문가 과정 수료']]
  ]
 };
 const credentials='<ul class="primary-credentials">'+primaryCredentials.map(item=>`<li>${item}</li>`).join('')+'</ul>';
@@ -249,6 +249,7 @@ function doctor(){
  'FIFA Diploma in Football Medicine',
  '대한스포츠한의학회 공인 팀닥터 프로그램 수료',
  '척추신경추나의학회 정규과정 수료',
+ '근거중심 일차의료 진료 가이드 교과서 개발 참여',
  '한방비만치료 전문가 과정 수료',
  'Michigan State University 정골의과대학(MSUCOM) 고급 정골의학 연수 완료'
  ]);
