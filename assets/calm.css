@@ -19,7 +19,7 @@
 h1,h2,h3,h4{color:var(--deep)}
 
 /* ---------- 머리글 ---------- */
-#site-header{border-bottom:0;background:#fff;box-shadow:0 1px 0 rgba(23,49,40,.1);transition:background-color .35s var(--ease-out)}
+#site-header{border-bottom:0;background:rgba(255,255,255,.94);transition:background-color .35s var(--ease-out)}
 .is-home #site-header{position:fixed;left:0;right:0;top:0}
 .head-main-in{width:calc(100% - 48px)}
 .brand-caption{display:none}
@@ -29,7 +29,7 @@ h1,h2,h3,h4{color:var(--deep)}
 .menu-btn{border:0}
 @media(min-width:1024px){.head-main-in{width:calc(100% - 80px)}.head-main::after,.gnb-sub{top:100%!important}.head-main::after{box-shadow:0 18px 30px -24px rgba(13,42,34,.35);border:0}}
 @media(hover:hover){.head-actions .btn-solid:hover{background:var(--brand);color:#fff}}
-#site-header.is-over:not(:has(.gnb:hover)):not(:has(.gnb:focus-within)){background:transparent;box-shadow:none}
+#site-header.is-over:not(:has(.gnb:hover)):not(:has(.gnb:focus-within)){background:transparent}
 #site-header.is-over:not(:has(.gnb:hover)):not(:has(.gnb:focus-within)) :is(.logo-final,.gnb-top,.menu-btn){color:#fff}
 #site-header.is-over:not(:has(.gnb:hover)):not(:has(.gnb:focus-within)) .head-actions .btn-solid{border-color:transparent;background:rgba(255,255,255,.2);color:#fff}
 .all-menu-in{width:calc(100% - 48px)}
@@ -131,7 +131,7 @@ h1,h2,h3,h4{color:var(--deep)}
 .grove-lead{font-size:clamp(16px,1.45vw,20px);line-height:1.7}
 .grove-lead span{display:block}
 .grove-lead b{font-weight:700}
-.juk-hanja{display:inline-block;width:auto;height:1.04em;margin:-.2em .06em;vertical-align:-.13em;overflow:visible}
+.juk-hanja{display:inline-block;width:auto;height:1.04em;margin:-.2em .06em;vertical-align:-.06em;overflow:visible}
 .grove .grove-sign{margin-top:clamp(20px,2vw,28px);font-size:clamp(14px,1.15vw,16px);line-height:1.6}
 .grove .grove-sign{display:flex;align-items:center;justify-content:center;gap:16px}
 .signature{display:block;flex:none;width:auto;height:clamp(29px,2.52vw,37px);overflow:visible}
