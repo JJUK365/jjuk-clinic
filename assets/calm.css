@@ -320,3 +320,4 @@ h1,h2,h3,h4{color:var(--deep)}
 .cv-chapter.is-in .cv-head>*,.cv-chapter.is-in li{opacity:1;transform:none}
 @media(max-width:900px){.cv-chapter{grid-template-columns:1fr;gap:16px;padding:26px 0}.cv-chapter .cv-list{grid-template-columns:1fr}.cv-chapter .cv-list li{font-size:15px;padding:8px 0 8px 15px}.cv-chapter .cv-list li:before{top:19px}}
 .doc .doc-figure img,.doctor-story>img{-webkit-mask-image:linear-gradient(#000 84%,transparent);mask-image:linear-gradient(#000 84%,transparent)}
+@media(min-width:900px){.doc .doc-grid{gap:clamp(12px,1.6vw,24px)}.doctor-story{gap:20px}}
