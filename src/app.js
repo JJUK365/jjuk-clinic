@@ -266,9 +266,9 @@ function doctor(){
  ['포공영의 전립선비대증 동물모델 연구','Effects of Taraxaci Herba (Dandelion) on Testosterone Propionate-Induced Benign Prostatic Hyperplasia in Rats','Nutrients','https://pubmed.ncbi.nlm.nih.gov/38674879/',media.paperNutrients],
  ['암 환자 보완치료에 관한 체계적 문헌고찰 개요','An Overview of Systematic Reviews: Complementary Therapies for Cancer Patients','Integrative Cancer Therapies','https://pubmed.ncbi.nlm.nih.gov/31876212/',media.paperIct]
  ];
- return crumb('doctor','의료진 소개')+topBanner('의료진 소개','한방재활의학과 전문의가 처음 진찰부터 회복까지 직접 진료합니다.')+
+ return crumb('doctor','의료진 소개')+topBanner('의료진 소개','진심으로 듣고, 정성껏 살피고, 친절하게 설명합니다.')+
  section('이성민 원장',`<div class="story doctor-story"><img src="${media.mainSide}" alt="이성민 대표원장"><div><h2>편안하게 이야기하고,<br>충분히 이해할 수 있도록.</h2><p>어디가 아픈지, 어떤 순간이 불편한지, 다시 하고 싶은 일은 무엇인지 묻겠습니다. 진료 과정과 치료 방향을 알기 쉽게 설명하며 함께 살피겠습니다.</p><h3 class="credentials-heading">주요 약력</h3>${credentials}</div></div>`)+
- section('학력·경력·자격',`<div class="cv-groups">${cvGroup('학력','경희대학교 · 동국대학교',education,true)}${cvGroup('진료·교육·대외활동','임상 진료와 의료 교육, 지역사회 활동',experience,true)}${cvGroup('자격 및 연수','근골격계 초음파 · 교정운동 · 스포츠의학 · 추나',certifications,true)}${cvGroup('학회 활동','학회 회원 및 위원 활동',societies)}</div>`)+
+ section('학력·경력·자격',`<div class="cv-chapters">${[[media.herb,'Education','학력','경희대학교 · 동국대학교',education],[media.hands,'Clinic & Teaching','진료·교육·대외활동','임상 진료와 의료 교육, 지역사회 활동',experience],[media.scan,'Certification','자격 및 연수','근골격계 초음파 · 교정운동 · 스포츠의학 · 추나',certifications],[media.vase,'Society','학회 활동','학회 회원 및 위원 활동',societies]].map(([img,en,title,sub,body],i)=>`<article class="cv-chapter"><figure class="cv-pic"><img src="${img}" alt="" loading="lazy"></figure><div class="cv-text"><p class="cv-no" lang="en">${String(i+1).padStart(2,'0')} · ${en}</p><h3>${title}</h3><p class="cv-sub">${sub}</p>${body}</div></article>`).join('')}</div>`)+
  section('수상 및 연구 이력',`<article class="award-one">${awardMark}<div><span class="award-year">수상</span><h3>보건복지부장관 표창</h3><p>일차의료건강증진사업</p></div></article><div class="research-heading"><h3>SCIE 1저자 다수 및 학술활동</h3><p>SCI(E) 논문 3편 · KCI 논문 5편 게재<br>ISPOR ASIA Tokyo 학회 포스터 제1저자 발표</p></div><div class="paper-list">${papers.map(paper=>`<article class="paper-card"><a class="paper-sheet" href="${paper[3]}" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="${paper[4]}" width="1000" height="820" alt="" loading="lazy"></a><div><p class="paper-journal">${paper[2]}</p><h4>${paper[0]}</h4><p class="paper-title" lang="en">${paper[1]}</p><a href="${paper[3]}" target="_blank" rel="noopener noreferrer" class="plainlink">논문 정보 보기 ${icon('north',13)}<span class="sr-only">(새 창)</span></a></div></article>`).join('')}</div>`)+band(null);
 }
 function infoPage(id){let title=names[id],content='';
@@ -358,7 +358,17 @@ function renderRoute(focus=true){
  const dialog=byId('dialog');if(dialog.open)dialog.close();setMenu(false);const app=byId('app');app.innerHTML=html;document.title=title+' | '+clinic.brand;
  const current=axis||id;document.querySelectorAll('[data-nav]').forEach(a=>{const keys=a.dataset.nav.split(' ');a.classList.toggle('is-current',keys.includes(current));if(keys[0]===current&&!part)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
  linkBooking(axis);bindForm();if(focus){app.focus({preventScroll:true});window.scrollTo(0,0);}
- initHomeMotion();initActionBar();initHeader();
+ initHomeMotion();initActionBar();initHeader();initRise();
+}
+let riseObserver;
+function initRise(){
+ if(riseObserver)riseObserver.disconnect();
+ const items=[...document.querySelectorAll('.cv-chapter')];if(!items.length)return;
+ items.forEach(el=>el.querySelectorAll('li').forEach((li,i)=>li.style.setProperty('--i',i)));
+ if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ items.forEach(el=>el.classList.add('rise-ready'));
+ riseObserver=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-in');riseObserver.unobserve(e.target);}}),{threshold:.18,rootMargin:'0px 0px -8% 0px'});
+ items.forEach(el=>riseObserver.observe(el));
 }
 
 // 첫 화면 배경 영상: 화면에 보일 때만 재생하고, 동작 줄이기 설정이면 정지 화면으로 둡니다.
