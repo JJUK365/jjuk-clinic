@@ -8,3 +8,4 @@ test('Today omits elapsed and exactly current starts',()=>{assert.deepEqual(avai
 test('Past, Sunday and declared closure have no slots',()=>{const now={date:'2026-11-10',minutes:600};for(const date of ['2026-11-09','2026-11-15','2026-11-16'])assert.deepEqual(availableHours(date,clinic,now),[]);});
 test('Saturday uses shorter hours and next book date skips closure',()=>{assert.deepEqual(availableHours('2026-11-14',clinic,{date:'2026-11-10',minutes:600}),[9,10,11,12]);assert.equal(firstBookDate(clinic,{date:'2026-11-14',minutes:721}),'2026-11-17');});
 test('Fully closed schedule returns no booking date',()=>{assert.equal(firstBookDate({...clinic,weekday:[],saturday:[]},{date:'2026-11-10',minutes:600}),'');});
+test('Half-hour starts keep their place in the day',()=>{assert.deepEqual(availableHours('2026-11-10',{...clinic,weekday:[9.5,10,14,14.5]},{date:'2026-11-10',minutes:14*60}),[14.5]);});

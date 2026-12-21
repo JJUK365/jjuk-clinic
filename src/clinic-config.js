@@ -7,7 +7,7 @@ export const clinic={
   blog:'https://blog.naver.com/smleekmd', columns:[], exteriorPhoto:'', clinicPhoto:'', video:'',
   booking:{enabled:false,endpoint:'',replyHours:null,privacyText:'',closedDates:[]},
   // Opening hours and appointment starts below are a planning example in Korea time.
-  weekday:[10,11,12,14,15,16,17,18,19], saturday:[9,10,11,12],
+  weekday:[9.5,10,10.5,11,11.5,12,12.5,14,14.5,15,15.5,16,16.5,17,17.5,18,18.5,19], saturday:[9,9.5,10,10.5,11,11.5,12,12.5],
   weekdayDisplay:'09:30–19:30', saturdayDisplay:'09:00–13:00', lunch:'13:00–14:00',
   visitDuration:'초진·재진 소요시간은 개원 시 안내합니다.',
   fees:[['약침','1회','개원 시 공지'],['한약 처방','1제 또는 제형별','개원 시 공지'],['웰니스 시술','항목별','개원 시 공지'],['제증명 발급','1부','개원 시 공지']]
