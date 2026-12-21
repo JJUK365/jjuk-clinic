@@ -279,10 +279,11 @@ function infoPage(id){let title=names[id],content='';
  if(id==='privacy')content=section(ready?'예약 개인정보 처리 안내':'개원 전 미리보기의 개인정보 처리',ready?`<p style="white-space:pre-line">${escapeHTML(clinic.booking.privacyText)}</p>`:`<div class="info-block"><h2>입력과 저장</h2><p>미리보기의 이름과 연락처는 예시값으로 고정되어 있습니다. 희망일과 시간은 현재 화면에만 표시되며, 예약 정보는 전송하거나 저장하지 않습니다.</p></div><div class="info-block"><h2>외부 서비스</h2><p>서체와 영상은 이 홈페이지에서 직접 제공하며 외부 서체 서비스에 연결하지 않습니다. 방문 통계 도구나 광고 쿠키도 사용하지 않습니다.</p></div><div class="info-block"><h2>실제 접수 시작 전</h2><p>예약 수집 항목과 목적, 보유 기간과 파기 방법, 수탁자와 국외 이전 해당 여부, 이용자 권리 및 담당자 연락처를 확정해 게시합니다.</p></div>`);
  const group=(id==='first'||id==='privacy')?'booking/general':'doctor';
  return crumb(group,title)+topBanner(title,'')+content+band(null);}
+const hhmm=h=>String(Math.floor(h)).padStart(2,'0')+':'+(Number(h)%1?'30':'00');
 function renderSlots(date,keep){
   const available=availableHours(date,clinic);
  if(!available.length)return '<p>선택할 수 있는 시간이 없습니다. 다른 날짜를 선택해 주세요.</p>';
- return [['오전',available.filter(h=>h<13)],['오후',available.filter(h=>h>13)]].filter(([,hours])=>hours.length).map(([label,hours])=>'<div class="slot-group"><span class="slot-label">'+label+'</span><div class="slot-options">'+hours.map(hour=>`<label class="slot"><input type="radio" name="time" value="${hour}" ${String(hour)===String(keep)?'checked':''} required><span>${String(hour).padStart(2,'0')}:00</span></label>`) .join('')+'</div></div>').join('');
+ return [['오전',available.filter(h=>h<13)],['오후',available.filter(h=>h>13)]].filter(([,hours])=>hours.length).map(([label,hours])=>'<div class="slot-group"><span class="slot-label">'+label+'</span><div class="slot-options">'+hours.map(hour=>`<label class="slot"><input type="radio" name="time" value="${hour}" ${String(hour)===String(keep)?'checked':''} required><span>${hhmm(hour)}</span></label>`) .join('')+'</div></div>').join('');
 }
 function booking(key){
  const d=departments[key];const today=koreaNow().date,next=firstBookDate(clinic);
@@ -309,7 +310,7 @@ function bindForm(){
    event.preventDefault();if(submit.disabled||!form.reportValidity())return;
    const hour=form.elements.time?.value;
    if(!hour||!availableHours(date.value,clinic).includes(Number(hour))){refresh();feedback.textContent='선택할 수 있는 시간을 다시 확인해 주세요.';return;}
-   const displayDate=date.value.replace(/-/g,'. '),displayTime=String(hour).padStart(2,'0')+':00', chosen=departments[dept.value]?.name||'진료 분야 미정';
+   const displayDate=date.value.replace(/-/g,'. '),displayTime=hhmm(hour), chosen=departments[dept.value]?.name||'진료 분야 미정';
    const receipt=byId('receipt');
    function finish(title,body){form.hidden=true;receipt.hidden=false;receipt.innerHTML=`<h2>${title}</h2><p><strong>${chosen} · ${displayDate} · ${displayTime}</strong></p><p>${body}</p><div class="actions">${ready?'':'<button type="button" class="btn2" id="revise">일정 다시 선택</button>'}${button('홈으로','home',true,'home')}</div>`;const revise=byId('revise');if(revise)revise.onclick=()=>{receipt.hidden=true;form.hidden=false;refresh();date.focus();};receipt.focus();}
    if(!ready){finish('선택한 예시 일정입니다','예약 절차 미리보기를 마쳤습니다. 실제 예약 요청은 접수되지 않았습니다.');return;}
