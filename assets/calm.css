@@ -301,3 +301,5 @@ h1,h2,h3,h4{color:var(--deep)}
  .field-card img{transition:none}
 }
 .numbered:has(+.close){padding-bottom:clamp(72px,8vw,112px)}
+.doc-quote{margin:0 0 40px;padding:0}.doc-quote p{margin:0;font-size:clamp(19px,1.6vw,23px);line-height:1.75;letter-spacing:-.02em;color:var(--mid);font-weight:500;word-break:keep-all}
+@media(max-width:639px){.doc-quote{margin-bottom:28px}.doc-quote br{display:none}}

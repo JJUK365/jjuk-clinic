@@ -183,10 +183,10 @@ function heroPicture(){
 const topicRow=(key,r)=>`<li><a class="topic-row" href="#${key}/${r[0]}"><span class="tr-part">${r[1]}</span><span class="tr-title">${r[2]}</span>${icon('chev',16)}</a></li>`;
 const deptPhoto={pain:media.pain,accident:media.road,herbal:media.herb,wellness:media.posture};
 const aboutRows=[
-['rope','왜 ‘푸는 것’부터 시작하나요?','굳은 채로 오래 버틴 몸은 쉽게 펴지지 않습니다. <br>가장 불편한 곳부터 개인에 맞는 치료법으로 풀어 갑니다.'],
-['chuna','구겨진 자리를 펴듯, 바르게','최신 기기를 이용한 검사로 원인을 확인합니다. <br>그다음 추나로 틀어진 정렬과 움직임을 바로 폅니다.'],
-['path','치료가 끝난 뒤에도, 쭉','증상 너머의 원인, <br>평소 개선하면 좋을 동작과 생활 습관을 안내합니다.'],
-['tea','쭉, 당신의 주치의','궁금한 점은 진료 전 충분히 물어보셔도 좋습니다.']];
+['rope','진단부터 다릅니다','전문의가 직접 움직임을 보고, <br>근골격계 초음파로 아픈 자리를 확인합니다.'],
+['chuna','풀고, 바르게 폅니다','추나와 교정운동으로 <br>틀어진 정렬과 움직임을 함께 바로잡습니다.'],
+['path','삶에서 쭉','통증이 되풀이되지 않도록 <br>일상에서의 재활을 돕습니다.'],
+['tea','정직하게 말씀드립니다','한의학으로 도울 수 있는 범위를 분명히 설명하고, <br>다른 진료가 먼저면 그쪽을 권합니다.']];
 const aboutRow=([img,title,body])=>`<div class="about-row"><figure><img src="${media[img]}" alt="" loading="lazy"></figure><div class="row-text"><h3>${title}</h3><p>${body}</p></div></div>`;
 const treatSteps=[
 ['scan','장갑 낀 손으로 어깨에 초음파를 대고 살피는 모습','원인부터 꼼꼼하게','언제부터, 어떤 동작에서 불편한지 먼저 ‘듣습니다’. <br>직접 움직이며 원인을 찾습니다.'],
@@ -201,8 +201,8 @@ function home(){return `<section class="home-hero" aria-labelledby="hero-title">
 <section class="depts" id="clinic" aria-labelledby="dept-title"><div class="wrap">${secHead('JJUK CLINIC','쭉한의원 진료과목','dept-title',['오래된 통증부터 일상의 불편함까지','지금 가장 힘든 곳을 먼저 살핍니다.'])}
 <ul class="field-grid">${departmentKeys.map((k,i)=>`<li><a class="field-card" href="#${k}"><img src="${deptPhoto[k]}"${srcs(deptPhoto[k],'(max-width:640px) 100vw,50vw')} alt="" loading="lazy"><span class="field-in"><span class="dept-no" aria-hidden="true">0${i+1}</span><strong>${departments[k].name}</strong><span class="dept-en" lang="en">${departments[k].en}</span><span class="dept-desc">${departments[k].desc}</span></span></a></li>`).join('')}</ul></div></section>
 <section class="doc" aria-labelledby="doc-title"><div class="wrap">${secHead('DOCTOR','의료진 소개','doc-title')}
-<div class="doc-grid"><figure class="doc-figure"><img src="${media.mainSide}" width="1098" height="1372" alt="흰 가운을 입은 이성민 대표원장" loading="lazy"></figure><div class="doc-copy"><p class="doc-name"><span>대표원장</span><strong>이성민</strong></p><p class="doc-sub">한방재활의학과 전문의</p><hr class="hair"><ul class="doc-cred">${homeCredentials.main.map(c=>`<li>${c}</li>`).join('')}</ul><dl class="doc-fields">${homeCredentials.fields.map(([field,items])=>`<div><dt>${field}</dt><dd><ul class="doc-cred">${items.map(c=>`<li>${c}</li>`).join('')}</ul></dd></div>`).join('')}</dl><a class="link link-arrow" href="#doctor">약력 전체 보기${icon('arrow',16)}</a></div></div></div></section>
-<section class="about" aria-labelledby="about-title"><div class="wrap">${secHead('ABOUT JJUK','쭉한의원 소개','about-title',['풀고, 펴고, 쭉.','이름에 진료의 순서를 담았습니다.'])}
+<div class="doc-grid"><figure class="doc-figure"><img src="${media.mainSide}" width="1098" height="1372" alt="흰 가운을 입은 이성민 대표원장" loading="lazy"></figure><div class="doc-copy"><blockquote class="doc-quote"><p>“아픈 곳 너머, 아프게 된 이야기를 먼저 듣습니다.<br>빠른 진료보다 같은 통증으로 다시 오지 않는 진료를 바랍니다.”</p></blockquote><p class="doc-name"><span>대표원장</span><strong>이성민</strong></p><p class="doc-sub">한방재활의학과 전문의</p><hr class="hair"><ul class="doc-cred">${homeCredentials.main.map(c=>`<li>${c}</li>`).join('')}</ul><dl class="doc-fields">${homeCredentials.fields.map(([field,items])=>`<div><dt>${field}</dt><dd><ul class="doc-cred">${items.map(c=>`<li>${c}</li>`).join('')}</ul></dd></div>`).join('')}</dl><a class="link link-arrow" href="#doctor">약력 전체 보기${icon('arrow',16)}</a></div></div></div></section>
+<section class="about" aria-labelledby="about-title"><div class="wrap">${secHead('WHY JJUK','쭉한의원은 이렇게 다릅니다','about-title',['빨리보다,','끝까지.'])}
 <div class="about-rows">${aboutRows.slice(0,2).map(aboutRow).join('')}<span class="about-line" aria-hidden="true"></span>${aboutRows.slice(2).map(aboutRow).join('')}</div></div></section>
 <section class="grove" aria-label="대나무에 담은 뜻"><img src="${media.bamboo}"${srcs(media.bamboo,'max(100vw,1000px)')} alt="" loading="lazy"><div class="grove-in">${brandStem()}<div class="grove-words"><p class="grove-lead"><span>대나무(${jukHanja})는 마디를 딛고 <b>쭉</b> 자랍니다.</span> <span>우리 몸도, 우리의 삶도</span> <span>저마다의 마디를 지나갑니다.</span></p><p class="grove-say"><span>다시 편안하게 힘차게,</span> <span>당신의 일상을</span></p><p class="grove-sign"><span>한방재활의학과 전문의</span>${signature}</p></div></div></section>
 <section class="treat" aria-labelledby="treat-title"><div class="wrap">${secHead('HOW WE TREAT','쭉한의원은 이렇게 진료합니다','treat-title',['아픈 자리만 보지 않고','아프게 만든 이유부터 찾습니다.'])}
