@@ -139,7 +139,7 @@ const primaryCredentials=[
 ];
 // 홈의 의료진 소개에 쓰는 약력. 기본 약력 아래에 진료 분야별로 나눠 적습니다.
 const homeCredentials={
- main:['자생한방병원 강남 본원 진료원장 (TA센터)','경희대학교 한의과대학원 박사과정 (본초학)','경희대학교 한의과대학원 석사 졸업 (본초학)','동국대학교 한의과대학 졸업','일차의료 부문 보건복지부장관 표창','국제학술지(SCIE) 논문 3편 게재 및 KCI 논문 다수','근거중심 일차의료 진료 가이드 교과서 개발 참여 (불면증)','네이버 지식iN 상담한의사','장성공립노인전문요양병원 한방과장'],
+ main:['자생한방병원 강남 본원 진료원장 (TA센터)','자생한방병원 강남 본원 한방재활의학과 전공의 수료','경희대학교 한의과대학원 박사과정 (본초학)','경희대학교 한의과대학원 석사 졸업 (본초학)','동국대학교 한의과대학 졸업','일차의료 부문 보건복지부장관 표창','국제학술지(SCIE) 논문 3편 게재 및 KCI 논문 다수','근거중심 일차의료 진료 가이드 교과서 개발 참여 (불면증)','네이버 지식iN 상담한의사','장성공립노인전문요양병원 한방과장'],
  fields:[
   ['통증·재활',['RMSK 미국 근골격계 초음파 인증<small lang="en">Registered in Musculoskeletal® sonography, APCA</small>','FIFA Diploma in Football Medicine<small>국제축구연맹 축구의학 과정 수료</small>','Muju Taekwondowon 2026 World Taekwondo Grand Prix Series 한의과 의무위원','대한스포츠한의학회 팀닥터 프로그램 수료 및 기획위원','Michigan State University 정골의과대학 고급 정골의학 연수 수료']],
   ['체형·<wbr>운동재활',['NASM-CES 교정운동 전문가 자격증<small lang="en">Corrective Exercise Specialist, National Academy of Sports Medicine</small>','NSCA 상급 스포츠영양학 코치 자격증<small lang="en">Advanced Sport Nutrition Coach, NSCA Korea</small>','한방비만치료 전문가 과정 수료']]
@@ -236,7 +236,7 @@ function doctor(){
  ]);
  const experience=cvList([
  '자생한방병원 강남 본원 TA센터 진료원장',
- '자생한방병원 강남 본원 한방재활의학과 레지던트 수료',
+ '자생한방병원 강남 본원 한방재활의학과 전공의 수료',
  '자생한방병원 강남 본원 인턴 수료',
  'Muju Taekwondowon 2026 World Taekwondo Grand Prix Series 한의 진료실 의무위원',
  '자생 메디컬 아카데미 원장 · Project Manager',
