@@ -9,7 +9,7 @@ const departments = {
   pain: {name:'통증·재활', en:'Pain & Rehabilitation', icon:'spine', home:'허리와 관절이\n자꾸 아파요', desc:'허리 · 목 · 어깨 · 무릎 · 골반 · 손목 · 발목', intro:'어디를 움직일 때 가장 불편한가요?', action:'통증·재활 상담'},
   accident: {name:'교통사고', en:'Traffic Accident', icon:'car', home:'사고 뒤 몸이\n불편해요', desc:'사고 후 목·허리 통증 · 두통 · 저림', intro:'사고 뒤 달라진 몸 상태를 알려주세요.', action:'교통사고 상담'},
   herbal: {name:'체질', en:'Herbal Medicine', icon:'herb', home:'기운이 없고\n잠이 달라졌어요', desc:'자율신경 실조증 · 불면증 · 여성 질환 · 갱년기', intro:'요즘 가장 달라진 일상은 무엇인가요?', action:'체질 상담'},
-  wellness: {name:'웰니스', en:'Posture & Wellness', icon:'face', home:'체형과 얼굴 인상을\n자연스럽게 가꾸고 싶어요', desc:'얼굴 탄력 · 리프팅 · 체형 관리', intro:'리프팅을 중심으로, 체형과 얼굴 인상의 작은 변화를 상담합니다.', action:'웰니스 상담'}
+  rehab: {name:'체형·운동재활', en:'Posture & Exercise Rehab', icon:'figure', home:'자세가 자꾸 무너지고\n운동이 겁나요', desc:'자세 교정 · 운동 복귀 · 재발 관리', intro:'어떤 움직임으로 돌아가고 싶으신가요?', action:'체형·운동재활 상담'}
 };
 // id, card label, page title, scope, illustration, example, patient's words,
 // clinical explanation, four prompts for the consultation.
@@ -38,17 +38,17 @@ herbal:[
 ['gyeongok','경옥고','경옥고','식욕과 컨디션 · 복용 상담','herb','보호자 · 54세','식사량이 줄어든 부모님께 드려도 될지 먼저 물어보고 싶어요.','식욕이나 체중이 달라졌다면 변화의 원인부터 살핍니다. 기존 질환과 혈당 관리 여부, 복용 약을 확인한 뒤 처방을 논의합니다.','식사량이 전보다 줄었어요|최근 체중이 변했어요|혈당을 관리하고 있어요|부모님의 복용약이 걱정돼요'],
 ['prescription','체질 상담','체질 맞춤 처방','생활 리듬 · 복용 약 · 처방 상담','herb','교대 근무자 · 41세','끼니와 잠이 들쑥날쑥한데 어디서부터 이야기하면 좋을까요?','수면, 소화, 식사와 배변의 변화를 함께 살핍니다. 복용 약과 과거의 이상반응을 검토하고 목표에 따라 처방 여부를 정합니다.','소화가 편한 날이 드물어요|수면 시간이 일정하지 않아요|이미 복용하는 약이 있어요|한약 복용 뒤 불편했던 적이 있어요']
 ],
-wellness:[
-['lift','리프팅','내 얼굴에 맞는 리프팅이 궁금해요','얼굴 탄력 · 턱선 · 리프팅 상담','face','상담 예시','탄력이 신경 쓰이지만 얼굴이 많이 달라 보이는 건 부담스러워요.','관심 부위와 이전 시술, 피부 상태를 먼저 확인합니다. 원하는 변화의 정도를 듣고, 리프팅 방법별 예상 범위와 통증, 붓기 등 주의사항을 설명합니다.','턱선 변화가 신경 쓰여요|자연스러운 변화를 원해요|이전 시술 경험이 있어요|회복에 필요한 시간이 궁금해요'],
-['line','체형 관리','내 몸의 균형과 라인을 살펴보고 싶어요','체형 · 자세 · 생활습관 상담','figure','상담 예시','몸의 라인과 자세가 신경 쓰이는데 어디부터 살펴보면 좋을까요?','어떤 부위가 신경 쓰이는지 듣고, 자세와 움직임, 생활습관을 함께 살핍니다. 평가 결과에 따라 관리 방향과 실천할 수 있는 목표를 상의합니다.','어깨 높이가 다르게 느껴져요|평소 자세가 신경 쓰여요|몸의 라인을 살펴보고 싶어요|일상에서 할 수 있는 관리가 궁금해요'],
-['impression','안면 인상 미세 개선','나다운 인상은 그대로, 작은 변화부터','얼굴선 · 안면 인상 · 미세 개선 상담','face','상담 예시','크게 달라지기보다는 제 인상을 살리면서 조금만 정돈하고 싶어요.','유지하고 싶은 특징과 바꾸고 싶은 부분을 먼저 듣습니다. 얼굴선과 피부 상태를 살핀 뒤 리프팅으로 접근할 수 있는 범위와 한계를 설명하고, 무리한 변화보다 본인이 원하는 정도를 함께 정합니다.','지금의 인상을 유지하고 싶어요|얼굴선을 조금 정돈하고 싶어요|과한 변화는 부담스러워요|어디까지 가능한지 먼저 알고 싶어요'],
-['consult','맞춤 상담','무엇이 맞을지 모르셔도 괜찮습니다','리프팅 · 체형 · 안면 인상 상담','figure','상담 예시','시술 이름을 몰라도 원하는 느낌부터 이야기해도 될까요?','신경 쓰이는 부분과 원하는 변화, 일상에서 가능한 관리 범위를 듣습니다. 상담 뒤 시술을 미루거나 생활관리부터 선택할 수 있습니다.','우선 상담부터 받고 싶어요|어떤 선택지가 있는지 궁금해요|중요한 일정이 있어요|비용과 회복 기간을 알고 싶어요']
+rehab:[
+['posture','자세 교정','어깨가 말리고, 자세가 자꾸 무너져요','굽은 등 · 거북목 · 좌우 불균형','figure','직장인 · 39세','거울을 보면 어깨 높이가 다르고, 펴고 앉아도 금세 다시 굽어요.','서 있을 때와 움직일 때를 나눠 살핍니다. 굳은 곳과 힘이 덜 들어가는 곳을 찾아 추나로 움직임을 돕고, 자세를 버티는 근육을 쓰는 운동을 함께 정합니다.','어깨 높이가 다르게 보여요|오래 앉으면 등이 굽어요|바르게 앉으면 오히려 불편해요|신발이 한쪽만 닳아요'],
+['return','운동 복귀','다친 뒤 운동을 다시 시작하고 싶어요','스포츠 손상 · 러닝 · 골프 · 헬스','ankle','러닝 동호인 · 42세','쉬면 괜찮은데 다시 뛰기만 하면 같은 자리가 아파요.','다친 부위의 회복 정도와 좌우 힘, 균형을 비교합니다. 하던 운동의 동작을 살펴 강도와 거리를 단계별로 정하고, 통증이 달라지면 계획을 조정합니다.','쉬면 낫는데 운동하면 아파요|다친 쪽에 힘이 덜 들어가요|언제부터 뛰어도 되는지 궁금해요|대회나 라운딩을 앞두고 있어요'],
+['recurrence','재발 관리','나았다 싶으면 또 아파요','되풀이되는 허리 · 목 · 관절 통증','spine','자영업 · 55세','치료받으면 편해지는데, 바쁜 철만 되면 다시 허리가 뭉쳐요.','언제, 어떤 일을 한 뒤 다시 아픈지 되짚습니다. 반복되는 동작과 근력, 체성분을 확인해 일하는 틈에 할 수 있는 운동과 피해야 할 자세를 정합니다.','한 해에 몇 번씩 같은 곳이 아파요|무거운 것을 들고 나면 도져요|운동을 해도 오래 못 가요|어떤 동작을 피해야 할지 모르겠어요'],
+['consult','운동 상담','어떤 운동부터 할지 모르겠어요','통증이 있을 때 · 운동이 처음일 때','figure','주부 · 61세','운동하라는데 무릎도 허리도 아파서 무엇부터 해야 할지 모르겠어요.','아픈 곳과 앓고 있는 질환, 복용 약을 먼저 확인합니다. 지금 할 수 있는 동작부터 고르고, 집에서 혼자 할 수 있는지 함께 해 보며 정합니다.','운동을 해 본 적이 거의 없어요|걷기만 해도 되는지 궁금해요|영상을 따라 하다가 더 아팠어요|혈압이나 당뇨 약을 먹고 있어요']
 ]};
 const careSteps={
 pain:[['정밀 평가','움직임과 힘, 감각을 비교하고 필요한 검사를 고릅니다.'],['움직임 회복','필요시 섬세한 추나요법으로 적합한 움직임과 틀어짐을 교정합니다.'],['침·약침','침이나 약침으로 통증과 염증을 제어합니다.'],['일상 관리','올바른 동작을 바탕으로 건강한 일상으로 복귀합니다!']],
 accident:[['손상 평가','충격 방향과 사고 뒤 달라진 증상을 확인합니다.'],['움직임 확인','골절과 신경 손상 가능성을 먼저 살핀 뒤 움직임을 평가합니다.'],['치료 상의','검사 결과에 따라 진료 의뢰나 침·추나 등 가능한 방법을 논의합니다.'],['경과 확인','수면과 활동량, 증상 변화를 보며 복귀 계획을 조정합니다.']],
 herbal:[['생활 문진','수면, 식사, 증상의 시작과 변화를 듣습니다.'],['복용약 확인','질환과 복용 약, 알레르기, 임신 가능성을 확인합니다.'],['처방 상의','처방 여부와 약재, 예상 비용, 주의할 점을 설명합니다.'],['경과 확인','복용 뒤 불편감과 목표 증상의 변화를 확인합니다.']],
-wellness:[['관심 부위 확인','궁금한 부위와 원하는 변화, 일정을 듣습니다.'],['적합성 평가','피부 상태와 복용 약, 이전 시술 이력을 확인합니다.'],['방법 선택','생활관리와 시술의 예상 범위, 비용과 위험을 비교합니다.'],['관리 안내','선택한 방법에 맞춰 주의사항과 확인 시점을 안내합니다.']]};
+rehab:[['움직임 평가','서고 걷고 앉는 동작과 좌우 힘을 비교합니다.'],['체성분 확인','근육량과 좌우 균형을 재서 운동의 기준으로 삼습니다.'],['치료와 운동','굳은 곳은 추나와 침으로 풀고, 필요한 동작을 함께 익힙니다.'],['경과 확인','달라진 움직임을 보고 운동의 강도와 종류를 조정합니다.']]};
 
 const iconPaths={
  arrow:'<path d="M4 12h15m-6-6 6 6-6 6"/>',back:'<path d="M20 12H5m6-6-6 6 6 6"/>',
@@ -139,10 +139,10 @@ const primaryCredentials=[
 ];
 // 홈의 의료진 소개에 쓰는 약력. 기본 약력 아래에 진료 분야별로 나눠 적습니다.
 const homeCredentials={
- main:['자생한방병원 강남 본원 진료원장 (TA센터)','자생한방병원 강남 본원 한방재활의학과 레지던트 수료','자생한방병원 강남 본원 인턴 수료','경희대학교 한의과대학원 박사과정 (본초학)','경희대학교 한의과대학원 석사 (본초학)','동국대학교 한의과대학 졸업','네이버 지식iN 상담한의사','공중보건의사 직무교육 강사','일차의료 부문 보건복지부장관 표창'],
+ main:['자생한방병원 강남 본원 진료원장 (TA센터)','경희대학교 한의과대학원 박사과정 (본초학)','경희대학교 한의과대학원 석사 졸업 (본초학)','동국대학교 한의과대학 졸업','일차의료 부문 보건복지부장관 표창','국제학술지(SCIE) 논문 3편 게재 및 KCI 논문 다수','근거중심 일차의료 진료 가이드 교과서 개발 참여 (불면증)','네이버 지식iN 상담한의사','장성공립노인전문요양병원 한방과장'],
  fields:[
-  ['통증·재활',['RMSK 미국 근골격계 초음파 인증<small lang="en">Registered in Musculoskeletal® sonography, APCA</small>','Muju Taekwondowon 2026 World Taekwondo Grand Prix Series 한의과 의무위원','대한스포츠한의학회 팀닥터 프로그램 수료 및 기획위원','NASM-CES 교정운동 전문가 자격증<small lang="en">Corrective Exercise Specialist, National Academy of Sports Medicine</small>','Michigan State University 정골의과대학 고급 정골의학 연수 수료']],
-  ['웰니스',['NSCA 상급 스포츠영양학 코치 자격증<small lang="en">Advanced Sport Nutrition Coach, NSCA Korea</small>','근거중심 일차의료 진료 가이드 교과서 개발 참여 (불면증)','한방비만치료 전문가 과정 수료']]
+  ['통증·재활',['RMSK 미국 근골격계 초음파 인증<small lang="en">Registered in Musculoskeletal® sonography, APCA</small>','FIFA Diploma in Football Medicine<small>국제축구연맹 축구의학 과정 수료</small>','Muju Taekwondowon 2026 World Taekwondo Grand Prix Series 한의과 의무위원','대한스포츠한의학회 팀닥터 프로그램 수료 및 기획위원','Michigan State University 정골의과대학 고급 정골의학 연수 수료']],
+  ['체형·<wbr>운동재활',['NASM-CES 교정운동 전문가 자격증<small lang="en">Corrective Exercise Specialist, National Academy of Sports Medicine</small>','NSCA 상급 스포츠영양학 코치 자격증<small lang="en">Advanced Sport Nutrition Coach, NSCA Korea</small>','한방비만치료 전문가 과정 수료']]
  ]
 };
 const credentials='<ul class="primary-credentials">'+primaryCredentials.map(item=>`<li>${item}</li>`).join('')+'</ul>';
@@ -181,44 +181,48 @@ function heroPicture(){
  return `<div class="hero-media">${photo}<video src="${escapeHTML(film)}" muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture tabindex="-1" aria-hidden="true"></video>${dawn}</div><button class="hero-pause" type="button" data-motion-toggle aria-label="배경 영상 일시정지">${icon('pause',14)}</button>`;
 }
 const topicRow=(key,r)=>`<li><a class="topic-row" href="#${key}/${r[0]}"><span class="tr-part">${r[1]}</span><span class="tr-title">${r[2]}</span>${icon('chev',16)}</a></li>`;
-const deptPhoto={pain:media.pain,accident:media.road,herbal:media.herb,wellness:media.posture};
-const aboutRows=[
-['rope','진단부터 다릅니다','전문의가 직접 움직임을 보고, <br>근골격계 초음파로 아픈 자리를 확인합니다.'],
-['chuna','풀고, 바르게 폅니다','추나와 교정운동으로 <br>틀어진 정렬과 움직임을 함께 바로잡습니다.'],
-['path','삶에서 쭉','통증이 되풀이되지 않도록 <br>일상에서의 재활을 돕습니다.'],
-['tea','정직하게 말씀드립니다','한의학으로 도울 수 있는 범위를 분명히 설명하고, <br>다른 진료가 먼저면 그쪽을 권합니다.']];
-const aboutRow=([img,title,body])=>`<div class="about-row"><figure><img src="${media[img]}" alt="" loading="lazy"></figure><div class="row-text"><h3>${title}</h3><p>${body}</p></div></div>`;
+const deptPhoto={pain:media.pain,accident:media.road,herbal:media.herb,rehab:media.posture};
+// 풀고 · 펴고 · 쭉. 진료 순서이자 쭉한의원의 이름풀이입니다.
 const treatSteps=[
-['scan','장갑 낀 손으로 어깨에 초음파를 대고 살피는 모습','원인부터 꼼꼼하게','언제부터, 어떤 동작에서 불편한지 먼저 ‘듣습니다’. <br>직접 움직이며 원인을 찾습니다.'],
-['hands','엎드린 사람의 등을 두 손으로 누르는 모습','손으로 풀고, 바르게','확인한 내용을 설명드린 뒤 치료를 정합니다. 침이나 추나가 걱정되시면 말씀해 주세요. 원하지 않는 치료는 빼고 진행할 수 있습니다.'],
-['stretch','창가에서 팔을 올려 옆으로 몸을 펴는 사람의 뒷모습','일상까지 이어지도록','치료실에서 좋아진 움직임이 집에서도 이어져야 합니다. 혼자 할 수 있는 동작과 피해야 할 자세를 알려드립니다.']];
-const spacePhotos=[['lobby','대기 공간'],['room','치료실'],['vase','접수대'],['tea2','창가에 놓인 차'],['herb2','한약재']];
-const track=hidden=>`<ul${hidden?' aria-hidden="true"':''}>${spacePhotos.map(([k,alt])=>`<li><img src="${media[k]}" alt="${hidden?'':alt}" loading="lazy"></li>`).join('')}</ul>`;
+['scan','장갑 낀 손으로 어깨에 초음파를 대고 살피는 모습','풀고','아픈 이유부터 풀어 봅니다','언제부터, 어떤 동작에서 불편한지 먼저 듣습니다. 전문의가 직접 움직임을 보고, 근골격계 초음파로 아픈 자리를 확인합니다.'],
+['chuna','이성민 원장이 두 손으로 환자의 등을 눌러 추나 치료를 하는 모습','펴고','굳은 몸을 바르게 폅니다','추나와 교정운동으로 틀어진 정렬과 움직임을 함께 바로잡습니다. 침이나 추나가 걱정되시면 말씀해 주세요.'],
+['stretch','창가에서 팔을 올려 옆으로 몸을 펴는 사람의 뒷모습','쭉','편안한 일상으로 이어 갑니다','치료실에서 좋아진 움직임이 집에서도 이어져야 합니다. 혼자 할 수 있는 동작과 피해야 할 자세를 알려드립니다.']];
+// 첫 화면 바로 아래: 찾아오는 분들이 품고 있을 법한 물음. 실제 환자의 후기가 아니라 질문 예시입니다.
+const worries=[
+'설명이 병원마다 달라서,<br>누구 말을 따라야 할지 모르겠어요.',
+'조금 뻐근한데 시간 지나면 괜찮아지겠지,<br>그게 계속 반복이에요.',
+'운동하라는 말은 들었는데,<br>아픈 몸으로 뭘 해도 되는지 궁금해요.'];
+const careWays=[
+['추나요법','굳은 관절과 근육을 손으로 풀고, 틀어진 움직임을 바로잡습니다.'],
+['침 · 약침','아픈 근육과 힘줄을 찾아 놓습니다. 필요하면 초음파로 위치를 확인합니다.'],
+['한방물리요법','척추 감압기를 비롯한 장비로 굳은 근육과 척추의 부담을 덜어 줍니다. 진찰 뒤 맞는 분께만 권합니다.'],
+['한약','잠과 소화, 드시는 약까지 살핀 뒤 필요한 분께만 처방합니다.'],
+['교정운동','인바디로 근육량과 좌우 균형을 재고, 집에서 이어갈 동작을 추려 알려드립니다.']];
 const locRow=(title,body)=>`<div class="loc-row"><h3>${title}</h3>${body}</div>`;
 function home(){return `<section class="home-hero" aria-labelledby="hero-title">${heroPicture()}
 <div class="hero-center"><span class="hero-mark">${brandStem()}</span><p class="hero-en" lang="en">${letters(slogan.en,28,200)}</p><h1 id="hero-title">${letters(slogan.ko,70,900)}</h1></div>
 <div class="hero-foot">${ready?'':'<p>2027년 개원 예정</p>'}<span class="hero-scroll" lang="en" aria-hidden="true">SCROLL<i></i></span></div></section>
+<section class="worry" aria-labelledby="worry-title"><div class="wrap worry-grid"><div class="worry-head"><h2 id="worry-title">혹시 이런 생각으로<br>찾아보고 계신가요</h2><figure><img src="${media.linen}" alt="" loading="lazy"></figure></div>
+<div class="worry-body"><ul>${worries.map(t=>`<li>${t}</li>`).join('')}</ul><p>왜 아픈지, 무엇을 해도 되는지.<br><strong>그 답부터 차근차근 설명드리겠습니다.</strong></p></div></div></section>
 <section class="depts" id="clinic" aria-labelledby="dept-title"><div class="wrap">${secHead('JJUK CLINIC','쭉한의원 진료과목','dept-title',['오래된 통증부터 일상의 불편함까지','지금 가장 힘든 곳을 먼저 살핍니다.'])}
 <ul class="field-grid">${departmentKeys.map((k,i)=>`<li><a class="field-card" href="#${k}"><img src="${deptPhoto[k]}"${srcs(deptPhoto[k],'(max-width:640px) 100vw,50vw')} alt="" loading="lazy"><span class="field-in"><span class="dept-no" aria-hidden="true">0${i+1}</span><strong>${departments[k].name}</strong><span class="dept-en" lang="en">${departments[k].en}</span><span class="dept-desc">${departments[k].desc}</span></span></a></li>`).join('')}</ul></div></section>
 <section class="doc" aria-labelledby="doc-title"><div class="wrap">${secHead('DOCTOR','의료진 소개','doc-title')}
-<div class="doc-grid"><figure class="doc-figure"><img src="${media.mainSide}" width="1440" height="1800" alt="흰 가운을 입은 이성민 대표원장" loading="lazy"></figure><div class="doc-copy"><blockquote class="doc-quote"><p>“아픈 곳 너머, 아프게 된 이야기를 먼저 듣습니다.”</p></blockquote><p class="doc-name"><span>대표원장</span><strong>이성민</strong></p><p class="doc-sub">한방재활의학과 전문의</p><hr class="hair"><ul class="doc-cred">${homeCredentials.main.map(c=>`<li>${c}</li>`).join('')}</ul><dl class="doc-fields">${homeCredentials.fields.map(([field,items])=>`<div><dt>${field}</dt><dd><ul class="doc-cred">${items.map(c=>`<li>${c}</li>`).join('')}</ul></dd></div>`).join('')}</dl><a class="link link-arrow" href="#doctor">약력 전체 보기${icon('arrow',16)}</a></div></div></div></section>
-<section class="about" aria-labelledby="about-title"><div class="wrap">${secHead('WHY JJUK','쭉한의원은 이렇게 다릅니다','about-title',['원인부터,','끝까지.'])}
-<div class="about-rows">${aboutRows.slice(0,2).map(aboutRow).join('')}<span class="about-line" aria-hidden="true"></span>${aboutRows.slice(2).map(aboutRow).join('')}</div></div></section>
+<div class="doc-grid"><figure class="doc-figure"><img src="${media.mainSide}" width="1440" height="1800" alt="흰 가운을 입은 이성민 대표원장" loading="lazy"></figure><div class="doc-copy"><blockquote class="doc-quote"><p>“아픈 곳 너머, 아프게 된 이야기를 먼저 듣습니다.”</p></blockquote><p class="doc-name"><span>대표원장</span><strong>이성민</strong></p><p class="doc-sub">한방재활의학과 전문의</p><hr class="hair"><ul class="doc-cred">${homeCredentials.main.map(c=>`<li>${c}</li>`).join('')}</ul><dl class="doc-fields">${homeCredentials.fields.map(([field,items])=>`<div><dt>${field}</dt><dd><ul class="doc-cred">${items.map(c=>`<li>${c}</li>`).join('')}</ul></dd></div>`).join('')}</dl><a class="link link-arrow" href="#doctor">원장 이야기와 약력 보기${icon('arrow',16)}</a></div></div></div></section>
 <section class="grove" aria-label="대나무에 담은 뜻"><img src="${media.bamboo}"${srcs(media.bamboo,'max(100vw,1000px)')} alt="" loading="lazy"><div class="grove-in">${brandStem()}<div class="grove-words"><p class="grove-lead"><span>대나무(${jukHanja})는 마디를 딛고 <b>쭉</b> 자랍니다.</span> <span>우리 몸도, 우리의 삶도</span> <span>저마다의 마디를 지나갑니다.</span></p><p class="grove-say"><span>다시 편안하게 힘차게,</span> <span>당신의 일상을</span></p><p class="grove-sign"><span>한방재활의학과 전문의</span>${signature}</p></div></div></section>
-<section class="treat" aria-labelledby="treat-title"><div class="wrap">${secHead('HOW WE TREAT','쭉한의원은 이렇게 진료합니다','treat-title',['아픈 자리만 보지 않고','아프게 만든 이유부터 찾습니다.'])}
-<ol class="treat-rows">${treatSteps.map(([img,alt,title,body],i)=>`<li class="treat-row"><figure><img src="${media[img]}" alt="${alt}" loading="lazy"></figure><div class="row-text"><h3><span lang="en">STEP 0${i+1}</span>${title}</h3><p>${body}</p></div></li>`).join('')}</ol></div></section>
-<section class="space" aria-label="공간과 분위기"><div class="space-view"><div class="space-track">${track(false)}${track(true)}</div></div><div class="wrap space-foot"><p>개원 전 공간을 구상한 이미지입니다. 실제 모습은 개원 후 사진으로 바꿉니다.</p><button type="button" data-space-toggle aria-pressed="false">흐름 멈추기</button></div></section>
-<section class="invite" aria-labelledby="invite-title"><img src="${media.lobby}"${srcs(media.lobby,'max(100vw,700px)')} alt="" loading="lazy"><div class="invite-in"><p class="invite-en" lang="en">LOOSEN. ALIGN. KEEP GOING.</p><h2 id="invite-title">몸이 편해지는 첫걸음</h2><a class="btn-ghost top-book" href="#booking/general">진료 예약 바로가기</a></div></section>
-${columnList()}
+<section class="treat is-split" aria-labelledby="treat-title"><div class="wrap">${secHead('HOW WE TREAT','쭉한의원은 이렇게 진료합니다','treat-title',['원인부터,','끝까지.'])}
+<ol class="treat-rows">${treatSteps.map(([img,alt,key,title,body])=>`<li class="treat-row"><figure><img src="${media[img]}" alt="${alt}" loading="lazy"></figure><div class="row-text"><h3><b>${key}</b>${title}</h3><p>${body}</p></div></li>`).join('')}</ol></div></section>
+<section class="care" aria-labelledby="care-title"><img src="${media.room}" alt="" loading="lazy"><div class="wrap"><h2 id="care-title">필요한 치료만 골라서 합니다</h2><p class="care-lead">진찰에서 확인한 내용에 맞춰 순서와 횟수를 함께 정합니다. <br>원하지 않는 치료는 빼고, 다른 진료가 먼저면 그쪽을 권합니다.</p>
+<ul class="care-list">${careWays.map(([t,b])=>`<li><h3>${t}</h3><p>${b}</p></li>`).join('')}</ul><a class="care-link" href="#fees">비급여 비용 안내${icon('arrow',16)}</a>${ready?'':'<p class="care-note">인바디와 척추 감압기는 개원에 맞춰 들일 예정입니다.</p>'}</div></section>
+${columnList()}<section class="invite" aria-labelledby="invite-title"><img src="${media.lobby}"${srcs(media.lobby,'max(100vw,700px)')} alt="" loading="lazy"><div class="invite-in"><p class="invite-en" lang="en">LOOSEN. ALIGN. KEEP GOING.</p><h2 id="invite-title">몸이 편해지는 첫걸음</h2><a class="btn-ghost top-book" href="#booking/general">진료 예약 바로가기</a></div></section>
 <section class="loc" aria-labelledby="loc-title"><div class="wrap"><h2 id="loc-title">오시는 길</h2><p class="loc-lead">개원 장소가 정해지면 이곳에서 가장 먼저 안내드립니다.</p>
 <div class="loc-grid"><div>${locRow('주소',`<p>${escapeHTML([clinic.address,clinic.floor].filter(Boolean).join(' '))||'개원 장소 확정 후 안내'}</p>`)}${locRow('진료 시간',`<dl><div><dt>평일</dt><dd>${escapeHTML(clinic.weekdayDisplay)}<small>점심 ${escapeHTML(clinic.lunch)}</small></dd></div><div><dt>토요일</dt><dd>${escapeHTML(clinic.saturdayDisplay)}</dd></div><div><dt>일요일</dt><dd>휴진</dd></div></dl><p class="loc-note">${hourNote()}</p>`)}${locRow('문의 안내',`<div class="loc-contact">${contact('phone',escapeHTML(clinic.phone)||'대표전화는 개설 후 안내','',22)}${contact('chat','카카오톡 상담','',22)}${secureUrl(clinic.blog)?`<a href="${escapeHTML(secureUrl(clinic.blog))}">${icon('receipt',22)}<span>네이버 블로그</span></a>`:''}</div>`)}</div>${mapCard()}</div></div></section>`;}
 const accidentReception=[['희망일 선택','보험 접수번호가 없어도 상담을 신청할 수 있습니다.'],['접수 정보 확인','사고일과 보험사 대인 접수번호가 있다면 알려주세요.'],['보장 범위 확인','담당자가 지급보증 여부와 필요한 서류를 확인합니다.'],['예약 확정','담당자 연락으로 시간을 확인한 뒤 방문합니다.']];
 function hub(key){const d=departments[key];return crumb(key,'')+topBanner(d.name,d.intro,deptPhoto[key])+(key==='pain'?`<section class="jjuk-why" aria-label="척추, 관절은 쭉"><div class="wrap"><ul class="jw-lines"><li>척추, 관절은 <b>쭉</b></li></ul></div></section>`:'')+(key==='accident'?section('자동차보험 접수 순서',steps(accidentReception)):'')+
 `<section class="pad hub-topics" aria-label="${d.name} 증상 목록"><ul class="topic-list">${topics[key].map(r=>topicRow(key,r)).join('')}</ul></section>`+band(key);}
 function faq(rows){return '<div class="faq">'+rows.map(([q,a])=>`<details><summary><b>Q.</b><span>${q}</span>${icon('plus',16)}</summary><p>${a}</p></details>`).join('')+'</div>';}
-function faqsFor(key){const first={pain:'검사와 동작 확인부터 시작합니다. 침이나 추나가 두렵다면 먼저 말씀해 주세요. 예상되는 자극과 불편을 듣고 치료를 선택할 수 있습니다.',accident:'사고 뒤 어디가 달라졌는지 듣고 위험 신호부터 확인합니다. 아픈 동작이나 무서운 치료가 있으면 먼저 말씀해 주세요.',herbal:'생활 리듬과 복용 약을 확인하는 상담부터 받을 수 있습니다. 복용이 걱정된다면 약 이름이나 포장 사진을 가져오세요.',wellness:'관심 부위를 살피는 상담부터 시작합니다. 시술을 고려할 때는 통증과 붓기, 회복 기간을 방법별로 안내합니다.'};
- const freq={pain:'처음에는 한 번 방문해 상태를 확인합니다. 통증의 기간과 움직임을 살핀 뒤 다음 평가 시점을 정하고, 그때 방문 간격을 조정합니다.',accident:'사고의 충격과 증상 변화에 따라 다릅니다. 첫 평가 뒤 다음 방문 시점을 정하고 생활 복귀 경과를 함께 봅니다.',herbal:'처방을 선택하면 복용 기간과 첫 경과 확인일을 함께 정합니다. 불편감이 생기면 그 전에 상담하세요.',wellness:'상담은 한 번부터 가능합니다. 시술 횟수와 간격은 피부 상태, 방법, 회복 여건을 확인한 뒤 안내합니다.'};
- const insurance=key==='accident'?'자동차보험은 보험사의 지급보증과 진료 항목에 따라 달라집니다. 대인 접수번호가 없어도 예약 상담은 가능합니다.':key==='wellness'?'미용 목적 시술은 일반적으로 비급여입니다. 항목과 금액은 시술을 결정하기 전에 확인하세요.':key==='herbal'?'건강보험 적용 여부는 처방 종류와 대상 질환 등 요건에 따라 다릅니다. 처방 전에 본인부담금과 비급여 금액을 확인하세요.':'침·추나는 급여 요건과 환자 상황에 따라 본인부담금이 달라질 수 있습니다. 약침 등 비급여 항목은 시행 전에 비용을 안내합니다.';
+function faqsFor(key){const first={pain:'검사와 동작 확인부터 시작합니다. 침이나 추나가 두렵다면 먼저 말씀해 주세요. 예상되는 자극과 불편을 듣고 치료를 선택할 수 있습니다.',accident:'사고 뒤 어디가 달라졌는지 듣고 위험 신호부터 확인합니다. 아픈 동작이나 무서운 치료가 있으면 먼저 말씀해 주세요.',herbal:'생활 리듬과 복용 약을 확인하는 상담부터 받을 수 있습니다. 복용이 걱정된다면 약 이름이나 포장 사진을 가져오세요.',rehab:'무리한 동작은 시키지 않습니다. 지금 할 수 있는 움직임부터 확인하고, 아프면 바로 멈추고 방법을 바꿉니다.'};
+ const freq={pain:'처음에는 한 번 방문해 상태를 확인합니다. 통증의 기간과 움직임을 살핀 뒤 다음 평가 시점을 정하고, 그때 방문 간격을 조정합니다.',accident:'사고의 충격과 증상 변화에 따라 다릅니다. 첫 평가 뒤 다음 방문 시점을 정하고 생활 복귀 경과를 함께 봅니다.',herbal:'처방을 선택하면 복용 기간과 첫 경과 확인일을 함께 정합니다. 불편감이 생기면 그 전에 상담하세요.',rehab:'첫 평가 뒤 목표와 생활 일정에 맞춰 정합니다. 집에서 혼자 할 수 있게 되면 방문 간격을 늘립니다.'};
+ const insurance=key==='accident'?'자동차보험은 보험사의 지급보증과 진료 항목에 따라 달라집니다. 대인 접수번호가 없어도 예약 상담은 가능합니다.':key==='rehab'?'진단과 치료 항목에 따라 건강보험 적용 여부가 다릅니다. 비급여 항목은 시작하기 전에 금액을 안내합니다.':key==='herbal'?'건강보험 적용 여부는 처방 종류와 대상 질환 등 요건에 따라 다릅니다. 처방 전에 본인부담금과 비급여 금액을 확인하세요.':'침·추나는 급여 요건과 환자 상황에 따라 본인부담금이 달라질 수 있습니다. 약침 등 비급여 항목은 시행 전에 비용을 안내합니다.';
  return [['처음인데 아프거나 무섭지 않을까요?',first[key]],['몇 회 정도 받아야 하나요?',freq[key]],['건강보험이 적용되나요?',insurance+' <a class="plainlink" href="#fees">비용 안내 '+icon('chev',12)+'</a>']];}
 function urgentFor(key,id){return '';if(0)return '사고 뒤 팔다리에 새로 힘이 빠지거나 감각이 둔해지면 응급실로 가세요. 머리를 다친 뒤 두통이 심해지거나 반복해서 토하거나 의식이 흐려져도 즉시 119 또는 응급실을 이용하세요.';if(id==='back')return '회음부 감각이 둔해지거나 소변이 나오지 않는 등 대소변 조절에 갑자기 문제가 생기면 즉시 응급실로 가세요.';if(id==='knee')return '무릎이 갑자기 붉게 붓고 열이 나거나, 다친 뒤 체중을 싣지 못하거나 무릎이 걸려 펴지지 않으면 정형외과나 응급실에서 먼저 확인하세요.';if(id==='autonomic')return '가슴 통증이나 숨참이 함께 오거나 실신했다면 즉시 119 또는 응급실을 이용하세요.';if(id==='insomnia')return '잠든 사이 숨이 멈춘다는 말을 들었거나 우울한 기분이 2주 넘게 이어지면 수면 또는 정신건강의학과 진료를 함께 받으세요.';if(id==='women')return '갑자기 심한 아랫배 통증이 생기거나 출혈이 평소보다 크게 늘었을 때, 임신 가능성이 있을 때는 산부인과에서 먼저 확인하세요.';if(id==='menopause')return '폐경 후 질 출혈은 갱년기 증상으로 넘기지 말고 산부인과에서 확인하세요.';return '';}
 function detail(key,r){const [id,label,title,scope,drawing,persona,quote,body,signals]=r,d=departments[key],urgent=urgentFor(key,id);return crumb(key,label)+topBanner(title,scope,deptPhoto[key])+
@@ -267,12 +271,13 @@ function doctor(){
  ['암 환자 보완치료에 관한 체계적 문헌고찰 개요','An Overview of Systematic Reviews: Complementary Therapies for Cancer Patients','Integrative Cancer Therapies','https://pubmed.ncbi.nlm.nih.gov/31876212/',media.paperIct]
  ];
  return crumb('doctor','의료진 소개')+topBanner('의료진 소개','진심으로 듣고, 정성껏 살피고, 친절하게 설명합니다.')+
- section('이성민 원장',`<div class="story doctor-story"><img src="${media.mainSide}" alt="이성민 대표원장"><div><h2>편안하게 이야기하고,<br>충분히 이해할 수 있도록.</h2><p>어디가 아픈지, 어떤 순간이 불편한지, 다시 하고 싶은 일은 무엇인지 묻겠습니다. 진료 과정과 치료 방향을 알기 쉽게 설명하며 함께 살피겠습니다.</p><h3 class="credentials-heading">주요 약력</h3>${credentials}</div></div>`)+
+ section('이성민 원장',`<div class="story doctor-story"><img src="${media.mainSide}" alt="이성민 대표원장"><div><h2>불편하다는 말부터<br>충분히 듣겠습니다</h2><p>언제부터, 어떤 때 불편한지 먼저 여쭙고 몸을 직접 살핍니다. 치료 방향은 알기 쉽게 설명드리고 함께 정하겠습니다.</p><p>아프지 않은 평범한 하루는 소중합니다. 그 하루를 되찾는 데 한의학의 강점을 가장 잘 살릴 수 있는 분야가 한방재활의학과라고 판단해 전공했습니다.</p><h3 class="credentials-heading">주요 약력</h3>${credentials}</div></div>`)+
+`<section class="vow" aria-label="원장의 다짐"><div class="wrap"><p>예로부터 <b>쭉</b> 이어져 온 한의학,<br>그리고 하루가 다르게 변화하는 오늘의 한의사.</p><p>근거를 중심에 두고 현대과학과 발맞추며<br>한의학 본연의 가치를 지켜 가겠습니다.</p><p class="vow-last">무엇보다 찾아주시는 분들의 하루가<br>조금 더 행복해질 수 있도록,<br>스스로에게 떳떳한 의료인이 되겠습니다.</p><div class="vow-sign"><span>한방재활의학과 전문의</span>${signature}</div></div></section>`+
  section('학력·경력·자격',`<div class="cv-chapters">${[[null,'Education','학력','경희대학교 · 동국대학교',education],[null,'Clinic & Teaching','진료·교육·대외활동','임상 진료와 의료 교육, 지역사회 활동',experience],[null,'Certification','자격 및 연수','근골격계 초음파 · 교정운동 · 스포츠의학 · 추나',certifications],[null,'Society','학회 활동','학회 회원 및 위원 활동',societies]].map(([img,en,title,sub,body],i)=>`<article class="cv-chapter"><div class="cv-head"><p class="cv-no" lang="en">${String(i+1).padStart(2,'0')} · ${en}</p><h3>${title}</h3><p class="cv-sub">${sub}</p></div>${body}</article>`).join('')}</div>`)+
  section('수상 및 연구 이력',`<article class="award-one">${awardMark}<div><span class="award-year">수상</span><h3>보건복지부장관 표창</h3><p>일차의료건강증진사업</p></div></article><div class="research-heading"><h3>SCIE 1저자 다수 및 학술활동</h3><p>SCI(E) 논문 3편 · KCI 논문 5편 게재<br>ISPOR ASIA Tokyo 학회 포스터 제1저자 발표</p></div><div class="paper-list">${papers.map(paper=>`<article class="paper-card"><a class="paper-sheet" href="${paper[3]}" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="${paper[4]}" width="1000" height="820" alt="" loading="lazy"></a><div><p class="paper-journal">${paper[2]}</p><h4>${paper[0]}</h4><p class="paper-title" lang="en">${paper[1]}</p><a href="${paper[3]}" target="_blank" rel="noopener noreferrer" class="plainlink">논문 정보 보기 ${icon('north',13)}<span class="sr-only">(새 창)</span></a></div></article>`).join('')}</div>`)+band(null);
 }
 function infoPage(id){let title=names[id],content='';
- if(id==='first')content=section('첫 방문 전에 궁금한 점',faq([['한 번 방문하면 얼마나 걸리나요?',escapeHTML(clinic.visitDuration)+' 초진에는 문진과 움직임 평가가 포함됩니다.'],['몇 번 방문해야 하나요?','첫 방문에서 생활 목표를 정하고, 증상과 재평가 결과에 따라 방문 간격을 상의합니다.'],['침이나 추나가 아플까 걱정돼요.','먼저 진찰을 받고 방법을 결정할 수 있습니다. 바늘이나 특정 동작이 두렵다면 진료 전에 말씀해 주세요.'],['보험과 비용은 어떻게 확인하나요?','진료 항목에 따라 급여 여부와 본인부담금이 달라집니다. <a class="plainlink" href="#fees">비급여 비용 안내 '+icon('chev',13)+'</a>'],['차를 가져가도 되나요?',escapeHTML(clinic.parking)||'주차 여부·대수·비용은 개원 장소 확정 후 오시는 길에 안내합니다.'],['무엇을 준비할까요?','복용 중인 약 목록과 기존 검사 결과가 있다면 가져오세요. 교통사고 상담은 대인 접수번호가 있으면 함께 준비해 주세요.']].concat(homeFaq)));
+ if(id==='first')content=section('첫 방문 전에 궁금한 점',faq([['한 번 방문하면 얼마나 걸리나요?',escapeHTML(clinic.visitDuration)+' 초진에는 문진과 움직임 평가가 포함됩니다.'],['몇 번 방문해야 하나요?','첫 방문에서 생활 목표를 정하고, 증상과 재평가 결과에 따라 방문 간격을 상의합니다.'],['침이나 추나가 아플까 걱정돼요.','먼저 진찰을 받고 방법을 결정할 수 있습니다. 바늘이나 특정 동작이 두렵다면 진료 전에 말씀해 주세요.'],['보험과 비용은 어떻게 확인하나요?','진료 항목에 따라 급여 여부와 본인부담금이 달라집니다. <a class="plainlink" href="#fees">비급여 비용 안내 '+icon('chev',13)+'</a>'],['차를 가져가도 되나요?',escapeHTML(clinic.parking)||'주차 여부·대수·비용은 개원 장소 확정 후 오시는 길에 안내합니다.'],['무엇을 준비할까요?','복용 중인 약 목록과 기존 검사 결과가 있다면 가져오세요. 교통사고 상담은 대인 접수번호가 있으면 함께 준비해 주세요.']].concat(homeFaq)))+section('치료받은 날, 이렇게 지내세요',pairs([['침 · 약침','맞은 자리에 멍이 들거나 뻐근할 수 있습니다. 당일에는 사우나와 음주, 무리한 운동을 피해 주세요.'],['추나','근육통처럼 뻐근할 수 있습니다. 무거운 물건을 드는 일은 하루 이틀 미뤄 주세요.'],['한약','속이 불편하거나 두드러기가 생기면 복용을 멈추고 연락해 주세요.'],['바로 연락 주세요','통증이 갑자기 심해지거나 열이 날 때, 힘이 빠질 때 알려 주세요. 숨이 차거나 가슴이 아프면 119에 먼저 연락하세요.']]));
  if(id==='hours')content=section('요일별 진료시간',hoursTable()+'<p class="note">'+hourNote()+'</p>');
  if(id==='visit')content=section('방문 전 확인할 정보',visitTable()+(clinic.exteriorPhoto?`<img width="320" alt="한의원 건물 외관" src="${escapeHTML(clinic.exteriorPhoto)}">`:'<p class="note">건물 외관 사진과 출입구 안내는 개원 장소가 정해지면 등록합니다.</p>')+(secureUrl(clinic.mapUrl)?`<a class="plainlink" href="${escapeHTML(clinic.mapUrl)}">지도에서 보기 ${icon('north',14)}</a>`:''))+section('진료시간',hoursTable()+'<p class="note">'+hourNote()+'</p>');
  if(id==='fees')content=section('비급여 항목과 금액',`<p>${ready?'항목별 고지 금액입니다.':'개원 전 검토 중인 항목입니다. 세부 항목과 실제 금액은 확정 후 게시합니다.'}</p><table class="fees"><thead><tr><th>구분</th><th>단위</th><th>금액</th></tr></thead><tbody>${clinic.fees.map(row=>'<tr>'+row.map(s=>'<td>'+escapeHTML(s)+'</td>').join('')+'</tr>').join('')}</tbody></table><p class="note">건강보험 급여 항목은 본인부담금 기준이며 환자 상황과 적용 요건에 따라 달라질 수 있습니다.</p>`);
@@ -407,7 +412,6 @@ document.addEventListener('visibilitychange',applyMotion);
 matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',e=>{userPaused=e.matches;applyMotion();});
 document.addEventListener('click',e=>{
  if(e.target.closest('[data-motion-toggle]')){userPaused=!userPaused;document.querySelector('.home-hero')?.classList.toggle('is-held',userPaused);applyMotion();}
- const flow=e.target.closest('[data-space-toggle]');if(flow){const stop=document.querySelector('.space-track').classList.toggle('is-stopped');flow.setAttribute('aria-pressed',String(stop));flow.textContent=stop?'다시 흐르기':'흐름 멈추기';}
 });
 
 // 홈 첫 화면 위에서는 머리글을 투명하게, 내려가면 흰 바탕으로 바꿉니다.
