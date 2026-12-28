@@ -113,7 +113,7 @@ function band(key){const d=departments[key];return `<section class="close" aria-
 const wide=new Map([[media.bamboo,[media.bambooLg,1920]],[media.heroStill,[media.heroStillLg,1920]],[media.pain,[media.painLg,1200]],[media.road,[media.roadLg,1200]],[media.herb,[media.herbLg,1200]],[media.posture,[media.postureLg,1200]],[media.lobby,[media.lobbyLg,1920]]]);
 // 화면 가득 쓰는 사진에 큰 판을 함께 적는다(원본만 있는 사진은 그대로)
 const srcs=(url,sizes='max(100vw,620px)')=>wide.has(url)?` srcset="${url} ${wide.get(url)[1]}w, ${wide.get(url)[0]} 2880w" sizes="${sizes}"`:'';
-// 대나무 사진은 첫 화면과 같은 안개 숲입니다. 좁은 화면에는 양옆의 대나무가 잘리지 않게 짠 세로로 넉넉한 판을 씁니다.
+// 대나무 사진은 첫 화면·대나무 이야기와 같은 숲입니다. 좁은 화면에는 양옆의 대나무가 잘리지 않게 짠 세로로 넉넉한 판을 씁니다.
 function topBanner(title,sub,photo=media.bamboo){const grove=photo===media.bamboo,img=`<img src="${photo}"${srcs(photo)} alt="">`;return `<header class="sub-visual${grove?' is-grove':''}">${grove?`<picture><source media="(max-width: 860px)" srcset="${media.bambooTall}">${img}</picture>`:img}<div class="wrap"><h1>${title}</h1>${sub?'<p class="sv-sub">'+sub+'</p>':''}</div></header>`;}
 // 현재 위치 표시줄: 홈 / 1단계(메뉴 묶음) / 2단계(같은 묶음의 다른 페이지). 각 단계는 펼쳐서 옮겨 갈 수 있습니다.
 function crumb(groupId,current){
