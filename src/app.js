@@ -110,10 +110,11 @@ const button=(label,url,secondary=false,sign='arrow')=>`<a class="${secondary?'b
 function contact(type,label='',cls='',size=20){const text=label||(type==='phone'?'전화':'카카오톡');const symbol=type==='phone'?'phone':'chat';const href=type==='phone'&&clinic.phone?'tel:'+clinic.phone.replace(/[^+\d]/g,''):type==='chat'&&secureUrl(clinic.kakao);const c=cls?` class="${cls}"`:'';return href?`<a${c} href="${escapeHTML(href)}">${icon(symbol,size)}<span>${text}</span></a>`:`<button${c} type="button" data-contact="${type}">${icon(symbol,size)}<span>${text}</span></button>`;}
 const bookingLink=key=>'booking/'+(departments[key]?key:'general');
 function band(key){const d=departments[key];return `<section class="close" aria-labelledby="close-title"><div class="wrap close-grid"><div class="close-main"><h2 id="close-title">${d?d.name+' 진료, 바로 상담하세요':'쭉한의원과 바로 상담하세요'}</h2><p class="close-lead">${ready?'희망 일정을 남기면 담당자가 확인 후 연락드립니다.':'2027년 개원 예정입니다. 지금은 예약 화면을 미리 둘러보실 수 있습니다.'}</p><div class="quick-grid" data-bar-hide><a class="quick-btn is-main top-book" href="#${bookingLink(key)}">${icon('book',26)}<span>진료 예약</span></a>${contact('phone','전화 상담','quick-btn',26)}${contact('chat','카카오톡 상담','quick-btn',26)}<a class="quick-btn" href="#visit">${icon('pin',26)}<span>오시는 길</span></a></div></div><div class="close-info"><h3>진료시간</h3>${hoursTable()}<p class="close-note">${hourNote()}</p></div></div></section>`;}
-const wide=new Map([[media.bamboo,[media.bambooLg,1920]],[media.pain,[media.painLg,1200]],[media.road,[media.roadLg,1200]],[media.herb,[media.herbLg,1200]],[media.posture,[media.postureLg,1200]],[media.lobby,[media.lobbyLg,1920]]]);
+const wide=new Map([[media.bamboo,[media.bambooLg,1920]],[media.heroStill,[media.heroStillLg,1920]],[media.pain,[media.painLg,1200]],[media.road,[media.roadLg,1200]],[media.herb,[media.herbLg,1200]],[media.posture,[media.postureLg,1200]],[media.lobby,[media.lobbyLg,1920]]]);
 // 화면 가득 쓰는 사진에 큰 판을 함께 적는다(원본만 있는 사진은 그대로)
 const srcs=(url,sizes='max(100vw,620px)')=>wide.has(url)?` srcset="${url} ${wide.get(url)[1]}w, ${wide.get(url)[0]} 2880w" sizes="${sizes}"`:'';
-function topBanner(title,sub,photo=media.bamboo){return `<header class="sub-visual"><img src="${photo}"${srcs(photo)} alt=""><div class="wrap"><h1>${title}</h1>${sub?'<p class="sv-sub">'+sub+'</p>':''}</div></header>`;}
+// 대나무 사진은 첫 화면과 같은 안개 숲입니다. 좁은 화면에는 양옆의 대나무가 잘리지 않게 짠 세로로 넉넉한 판을 씁니다.
+function topBanner(title,sub,photo=media.bamboo){const grove=photo===media.bamboo,img=`<img src="${photo}"${srcs(photo)} alt="">`;return `<header class="sub-visual${grove?' is-grove':''}">${grove?`<picture><source media="(max-width: 860px)" srcset="${media.bambooTall}">${img}</picture>`:img}<div class="wrap"><h1>${title}</h1>${sub?'<p class="sv-sub">'+sub+'</p>':''}</div></header>`;}
 // 현재 위치 표시줄: 홈 / 1단계(메뉴 묶음) / 2단계(같은 묶음의 다른 페이지). 각 단계는 펼쳐서 옮겨 갈 수 있습니다.
 function crumb(groupId,current){
  const group=gnbGroups.find(g=>g.id===groupId);
@@ -169,16 +170,38 @@ const slogan={en:'BACK TO EASE, ALL THE WAY.',ko:'다시, 편안하게. 아픔 �
 // 글자가 하나씩 나타나는 문장. 화면 낭독기에는 한 문장으로 읽힙니다.
 const letters=(text,step=45,start=0)=>{let i=0;return `<span class="visually-hidden">${text}</span><span class="letters" aria-hidden="true">${text.split(' ').map(word=>`<span class="word">${[...word].map(ch=>`<span style="animation-delay:${start+step*i++}ms">${ch}</span>`).join('')}</span>`).join(' ')}</span>`;};
 const secHead=(en,title,id,lead=null)=>`<div class="sec-head"><p class="eyebrow" lang="en">${en}</p><h2 id="${id}">${title}</h2>${lead?`<p class="sec-lead">${lead[0]}<br><strong>${lead[1]}</strong></p>`:''}</div>`;
-// 첫 화면 배경. 대나무 사진을 먼저 보여 주고, 안개가 흐르는 반복 영상이 재생되면 그 위로 서서히 바꿉니다.
-// 휴대폰(640px 이하)은 세로로 자른 가벼운 파일을 씁니다. clinic.video(실제 한의원 영상)를 지정하면 그 영상을 씁니다.
-// 데이터 절약 모드에서는 사진만 둡니다. 동작 줄이기 설정이면 영상을 틀지 않고, 일시정지 버튼으로 언제든 멈출 수 있습니다.
-// 사이트에 처음 들어왔을 때 한 번, 어둑한 숲이 5초에 걸쳐 밝아집니다(assets/calm.css의 .hero-dawn).
+// 배경 영상. 휴대폰은 세로판, 일반 모니터는 2k, 고해상도 화면은 큰 판을 씁니다. 옅은 농담이 계단지지 않도록 모두 10비트로 구웠습니다.
+// [가로, 세로, 초당 장수, AV1 단계, HEVC 단계]
+const smallScreen=()=>matchMedia('(max-width: 640px)').matches;
+// 첫 화면은 세워 든 태블릿에도 세로판을 씁니다(가로판은 양옆으로 갈라진 비탈이 잘려 나갑니다).
+const tallFilm=name=>smallScreen()||name==='heroFilm'&&matchMedia('(max-aspect-ratio: 1/1)').matches;
+const filmSizes={
+ heroFilm:{Tall:[1296,2356,30,'12M','L150'],'2k':[1920,1008,30,'08M','L120'],'4k':[3840,2016,30,'12M','L150']},
+ groveFilm:{Tall:[1296,1440,30,'08M','L120'],'2k':[1920,864,30,'08M','L120'],'3k':[3200,1440,30,'12M','L150']}};
+// 화면에 맞는 후보를 권하는 차례로 돌려줍니다. 같은 용량에서 더 선명한 AV1판이 먼저, 큰 화면은 2k판을 예비로 붙입니다.
+function filmList(name){
+ const sizes=filmSizes[name],large=Object.keys(sizes).at(-1);
+ return (tallFilm(name)?['Tall']:innerWidth*devicePixelRatio>2200?[large,'2k']:['2k']).flatMap(size=>{
+  const [width,height,framerate,av1,hevc]=sizes[size];
+  return [['Av1',`av01.0.${av1}.10`],['Hevc',`hvc1.2.4.${hevc}.B0`]].map(([kind,codec])=>({src:media[name+size+kind],large:size===large,video:{contentType:`video/mp4; codecs="${codec}"`,width,height,framerate,bitrate:size===large?6e6:3e6}}));
+ }).filter(film=>film.src);// 한 파일로 내보낸 미리보기에는 영상이 없습니다(scripts/export-preview.mjs).
+}
+// 첫 화면 배경. 푸른 대나무 산 사진을 먼저 보여 주고, 같은 장면에서 시작하는 반복 영상이 재생되면 그대로 이어집니다.
+// clinic.video(실제 한의원 영상)를 지정하면 그 영상을 씁니다. 데이터 절약 모드에서는 사진만 둡니다.
+// 동작 줄이기 설정이면 영상을 틀지 않고, 일시정지 버튼으로 언제든 멈출 수 있습니다.
+// 사이트에 처음 들어왔을 때 한 번, 옅은 안개 너머로 보이던 산과 대나무 숲이 안개가 걷히면서 또렷해집니다(assets/calm.css의 .hero-dawn).
+const hasFilm=name=>name==='heroFilm'&&clinic.video?true:!(navigator.connection&&navigator.connection.saveData)&&filmList(name).length>0;
 function heroPicture(){
- const dawn='<span class="hero-dawn" aria-hidden="true"></span>';
- const photo=`<img src="${media.bamboo}"${srcs(media.bamboo,'(max-width:640px) 640px,100vw')} width="1920" height="1082" alt="" fetchpriority="high">`;
- if(!clinic.video&&navigator.connection&&navigator.connection.saveData)return `<div class="hero-media">${photo}${dawn}</div>`;
- const film=clinic.video||(matchMedia('(max-width: 640px)').matches?media.heroFilmTall:media.heroFilm);
- return `<div class="hero-media">${photo}<video src="${escapeHTML(film)}" muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture tabindex="-1" aria-hidden="true"></video>${dawn}</div><button class="hero-pause" type="button" data-motion-toggle aria-label="배경 영상 일시정지">${icon('pause',14)}</button>`;
+ const dawn=`<span class="hero-dawn" aria-hidden="true"><img src="${media.mist}" alt=""><img src="${media.mist}" alt=""></span>`;
+ const photo=tallFilm('heroFilm')?`<img src="${media.heroStillTall}" width="1296" height="2356" alt="" fetchpriority="high">`:`<img src="${media.heroStill}"${srcs(media.heroStill,'100vw')} width="1920" height="1008" alt="" fetchpriority="high">`;
+ if(!hasFilm('heroFilm'))return `<div class="hero-media">${photo}${dawn}</div>`;
+ return `<div class="hero-media">${photo}<video muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture tabindex="-1" aria-hidden="true" data-film="heroFilm"></video>${dawn}</div><button class="hero-pause" type="button" data-motion-toggle aria-label="배경 영상 일시정지">${icon('pause',14)}</button>`;
+}
+// 대나무 이야기 구획의 배경. 첫 화면과 같은 숲에서 안개가 걷힌 모습입니다. 영상의 첫 장면을 사진으로 먼저 보여 주고, 화면에 가까워지면 영상을 불러와 이어서 재생합니다.
+function grovePicture(){
+ const photo=`<img src="${smallScreen()?media.groveStillTall:media.groveStill}" alt="" loading="lazy">`;
+ if(!hasFilm('groveFilm'))return photo;
+ return `${photo}<video muted loop playsinline webkit-playsinline preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true" data-film="groveFilm"></video><button class="grove-pause" type="button" data-motion-toggle aria-label="배경 영상 일시정지">${icon('pause',14)}</button>`;
 }
 const topicRow=(key,r)=>`<li><a class="topic-row" href="#${key}/${r[0]}"><span class="tr-part">${r[1]}</span><span class="tr-title">${r[2]}</span>${icon('chev',16)}</a></li>`;
 const deptPhoto={pain:media.pain,accident:media.road,herbal:media.herb,rehab:media.posture};
@@ -208,7 +231,7 @@ function home(){return `<section class="home-hero" aria-labelledby="hero-title">
 <ul class="field-grid">${departmentKeys.map((k,i)=>`<li><a class="field-card" href="#${k}"><img src="${deptPhoto[k]}"${srcs(deptPhoto[k],'(max-width:640px) 100vw,50vw')} alt="" loading="lazy"><span class="field-in"><span class="dept-no" aria-hidden="true">0${i+1}</span><strong>${departments[k].name}</strong><span class="dept-en" lang="en">${departments[k].en}</span><span class="dept-desc">${departments[k].desc}</span></span></a></li>`).join('')}</ul></div></section>
 <section class="doc" aria-labelledby="doc-title"><div class="wrap">${secHead('DOCTOR','의료진 소개','doc-title')}
 <div class="doc-grid"><figure class="doc-figure"><img src="${media.mainSide}" width="1440" height="1800" alt="흰 가운을 입은 이성민 대표원장" loading="lazy"></figure><div class="doc-copy"><blockquote class="doc-quote"><p>“아픈 곳 너머, 아프게 된 이야기를 먼저 듣습니다.”</p></blockquote><p class="doc-name"><span>대표원장</span><strong>이성민</strong></p><p class="doc-sub">한방재활의학과 전문의</p><hr class="hair"><ul class="doc-cred">${homeCredentials.main.map(c=>`<li>${c}</li>`).join('')}</ul><dl class="doc-fields">${homeCredentials.fields.map(([field,items])=>`<div><dt>${field}</dt><dd><ul class="doc-cred">${items.map(c=>`<li>${c}</li>`).join('')}</ul></dd></div>`).join('')}</dl><a class="link link-arrow" href="#doctor">원장 이야기와 약력 보기${icon('arrow',16)}</a></div></div></div></section>
-<section class="grove" aria-label="대나무에 담은 뜻"><img src="${media.bamboo}"${srcs(media.bamboo,'max(100vw,1000px)')} alt="" loading="lazy"><div class="grove-in">${brandStem()}<div class="grove-words"><p class="grove-lead"><span>대나무(${jukHanja})는 마디를 딛고 <b>쭉</b> 자랍니다.</span> <span>우리 몸도, 우리의 삶도</span> <span>저마다의 마디를 지나갑니다.</span></p><p class="grove-say"><span>다시 편안하게 힘차게,</span> <span>당신의 일상을</span></p><p class="grove-sign"><span>한방재활의학과 전문의</span>${signature}</p></div></div></section>
+<section class="grove" aria-label="대나무에 담은 뜻">${grovePicture()}<div class="grove-in">${brandStem()}<div class="grove-words"><p class="grove-lead"><span>대나무(${jukHanja})는 마디를 딛고 <b>쭉</b> 자랍니다.</span> <span>우리 몸도, 우리의 삶도</span> <span>저마다의 마디를 지나갑니다.</span></p><p class="grove-say"><span>다시 편안하게 힘차게,</span> <span>당신의 일상을</span></p><p class="grove-sign"><span>한방재활의학과 전문의</span>${signature}</p></div></div></section>
 <section class="treat is-split" aria-labelledby="treat-title"><div class="wrap">${secHead('HOW WE TREAT','쭉한의원은 이렇게 진료합니다','treat-title',['원인부터,','끝까지.'])}
 <ol class="treat-rows">${treatSteps.map(([img,alt,key,title,body])=>`<li class="treat-row"><figure><img src="${media[img]}" alt="${alt}" loading="lazy"></figure><div class="row-text"><h3><b>${key}</b>${title}</h3><p>${body}</p></div></li>`).join('')}</ol></div></section>
 <section class="care" aria-labelledby="care-title"><img src="${media.room}" alt="" loading="lazy"><div class="wrap"><h2 id="care-title">필요한 치료만 골라서 합니다</h2><p class="care-lead">진찰에서 확인한 내용에 맞춰 순서와 횟수를 함께 정합니다. <br>원하지 않는 치료는 빼고, 다른 진료가 먼저면 그쪽을 권합니다.</p>
@@ -384,25 +407,80 @@ function applyMotion(){
  const hero=document.querySelector('.home-hero'); if(!hero)return;
  const paused=userPaused||!heroInView||document.hidden;
  hero.classList.toggle('is-paused',paused);
- const button=hero.querySelector('[data-motion-toggle]');
- if(button){button.innerHTML=icon(userPaused?'play':'pause',14);button.setAttribute('aria-label',userPaused?'배경 영상 재생':'배경 영상 일시정지');}
+ applyGrove();
+ for(const button of document.querySelectorAll('[data-motion-toggle]')){button.innerHTML=icon(userPaused?'play':'pause',14);button.setAttribute('aria-label',userPaused?'배경 영상 재생':'배경 영상 일시정지');}
  const video=hero.querySelector('video');
- if(!video||video.hidden)return;
+ if(!video||video.hidden||!video.src)return;
  if(paused){video.pause();return;}
+ const source=video.src;
  video.play().catch(error=>{
+  if(source!==video.src)return;// 이미 다음 판으로 넘어갔습니다.
   // Pausing or leaving the page can interrupt play(); this is not a failure.
   if(error.name==='AbortError'||!hero.isConnected||video.hidden)return;
-  if(video.error){video.hidden=true;return;}
+  if(video.error)return;// 깨진 영상은 loadFilm이 다음 판으로 넘깁니다.
+  if(error.name==='NotSupportedError'){video.hidden=true;return;}
   userPaused=true;applyMotion();
  });
 }
+// 기기가 하드웨어로 부드럽게 트는 판을 먼저 고릅니다. 큰 판이 버거운 기기는 2k판으로 내려가고, 고른 영상이 깨지면 다음 판, 그것도 안 되면 사진만 둡니다.
+async function loadFilm(video,play){
+ let films=[{src:clinic.video}];
+ if(video.dataset.film!=='heroFilm'||!clinic.video){
+  films=filmList(video.dataset.film).filter(film=>video.canPlayType(film.video.contentType));
+  const check=navigator.mediaCapabilities;
+  // 1초 안에 답이 없으면 기다리지 않고 가벼운 판부터 틉니다.
+  const ask=film=>Promise.race([check.decodingInfo({type:'file',video:film.video}).catch(()=>null),new Promise(done=>setTimeout(done,1000))]);
+  const facts=check?await Promise.all(films.map(ask)):[];
+  const rank=(film,i)=>{const fact=facts[i];return !fact?(film.large?1:0):!fact.supported?4:fact.smooth&&fact.powerEfficient?0:film.large?3:fact.smooth?1:2;};
+  films=films.map((film,i)=>[rank(film,i),film]).sort((a,b)=>a[0]-b[0]).map(pair=>pair[1]);
+ }
+ if(!video.isConnected)return;
+ const next=()=>{const film=films.shift();if(!film){video.hidden=true;return;}video.src=film.src;play();};
+ video.addEventListener('error',next);
+ next();
+}
+let groveObserver=null, groveInView=false, cueObserver=null, groveCued=false;
+function applyGrove(){
+ const video=document.querySelector('.grove video');if(!video||video.hidden||!video.src)return;
+ if(userPaused||!groveInView||document.hidden){video.pause();return;}
+ video.play().catch(()=>{});// 재생이 막히면(저전력 모드 등) 첫 장면 사진이 그대로 보입니다.
+}
+function initGrove(){
+ if(groveObserver)groveObserver.disconnect();
+ groveInView=false;const video=document.querySelector('.grove video');if(!video)return;
+ video.muted=true;video.defaultMuted=true;
+ video.addEventListener('playing',()=>video.classList.add('is-playing'),{once:true});
+ loadFilm(video,applyGrove);
+ if(!('IntersectionObserver' in window)){groveInView=true;applyGrove();return;}
+ groveObserver=new IntersectionObserver(entries=>{groveInView=entries[entries.length-1].isIntersecting;applyGrove();},{rootMargin:'500px 0px'});
+ groveObserver.observe(video.parentElement);
+}
+// 대나무 이야기 글: 구획이 화면에 들어오면 광고 자막처럼 한 줄씩 또렷해집니다. 한 번만 보여 주고, 움직임을 줄인 기기에서는 처음부터 다 보입니다.
+function initGroveWords(){
+ if(cueObserver)cueObserver.disconnect();
+ const words=document.querySelector('.grove-in');
+ if(!words||groveCued||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ words.classList.add('is-waiting');
+ // 서명까지 다 쓰이면 효과를 걷어 내 글자를 원래의 또렷한 상태로 돌려놓습니다.
+ words.addEventListener('animationend',event=>{if(event.target.classList.contains('signature'))words.classList.remove('is-cued');});
+ cueObserver=new IntersectionObserver(entries=>{
+  if(!entries.some(entry=>entry.isIntersecting))return;
+  groveCued=true;cueObserver.disconnect();words.classList.replace('is-waiting','is-cued');
+ },{threshold:.35});
+ cueObserver.observe(words);
+}
 function initHomeMotion(){
+ initGrove();initGroveWords();
  if(motionObserver)motionObserver.disconnect();
  heroInView=true;const hero=document.querySelector('.home-hero');
  if(!hero)return;
- if(!dawnShown){dawnShown=true;hero.classList.add('is-dawn');}
+ if(!dawnShown){
+  dawnShown=true;hero.classList.add('is-dawn');
+  // 안개가 다 걷히면 덮개를 치워 영상만 남깁니다.
+  hero.querySelector('.hero-dawn').addEventListener('animationend',event=>{if(event.animationName==='mistFar')hero.classList.remove('is-dawn');});
+ }
  const video=hero.querySelector('video');
- if(video){video.muted=true;video.defaultMuted=true;video.addEventListener('error',()=>{video.hidden=true;},true);video.addEventListener('playing',()=>video.classList.add('is-playing'),{once:true});}
+ if(video){video.muted=true;video.defaultMuted=true;video.addEventListener('playing',()=>video.classList.add('is-playing'),{once:true});loadFilm(video,applyMotion);}
  if('IntersectionObserver' in window){
   motionObserver=new IntersectionObserver(entries=>{heroInView=entries[0].isIntersecting;applyMotion();},{threshold:.05});motionObserver.observe(hero);
  }

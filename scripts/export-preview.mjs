@@ -1,15 +1,23 @@
-import {readFile,writeFile} from 'node:fs/promises';
-import {resolve,extname} from 'node:path';
+import {readFile,writeFile,copyFile,mkdir} from 'node:fs/promises';
+import {resolve,extname,dirname,join} from 'node:path';
 import {clinic} from '../src/clinic-config.js';
 import {media} from '../src/media.js';
 
 // Export the same source as a single file that opens without a local server.
+// Background films are too large to inline, so the single file shows their first frames as photos.
+// With --linked, photos and films are copied to a media/ folder next to the file instead.
 const root=new URL('../',import.meta.url);
-const output=resolve(process.argv[2]||'preview.html');
+const args=process.argv.slice(2),linked=args.includes('--linked');
+const output=resolve(args.find(arg=>!arg.startsWith('--'))||'preview.html');
 const mime={'.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.svg':'image/svg+xml','.webp':'image/webp','.mp4':'video/mp4','.webm':'video/webm','.woff2':'font/woff2'};
 const embedded=async url=>`data:${mime[extname(url.pathname)]||'application/octet-stream'};base64,${(await readFile(url)).toString('base64')}`;
 const inlineMedia={};
-for(const [key,value] of Object.entries(media))inlineMedia[key]=await embedded(new URL(value));
+if(linked)await mkdir(join(dirname(output),'media'),{recursive:true});
+for(const [key,value] of Object.entries(media)){
+ const url=new URL(value);
+ if(linked){const name=key+extname(url.pathname);await copyFile(url,join(dirname(output),'media',name));inlineMedia[key]='./media/'+name;}
+ else inlineMedia[key]=/Film/.test(key)?'':await embedded(url);
+}
 const config=structuredClone(clinic);
 for(const key of ['video','exteriorPhoto','clinicPhoto']){
  if(config[key]&&!/^(https?:|data:)/.test(config[key]))config[key]=await embedded(new URL(config[key],root));

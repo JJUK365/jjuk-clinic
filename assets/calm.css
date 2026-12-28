@@ -43,16 +43,16 @@ h1,h2,h3,h4{color:var(--deep)}
 
 /* ---------- 첫 화면 ---------- */
 .home-hero{position:relative;display:grid;grid-template:none;place-items:center;height:92svh;min-height:540px;max-height:1100px;overflow:hidden;background:#1d3229;animation:none}
-/* 메뉴와 글자 뒤를 받쳐 주는 그늘 */
-.home-hero::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(44% 30% at 50% 53%,rgba(20,66,46,.42),transparent),linear-gradient(rgba(18,60,42,.6),rgba(26,74,52,.12) 18%,rgba(26,74,52,.08) 62%,rgba(18,60,42,.4))}
-@media(max-width:639px){.home-hero::after{background:linear-gradient(rgba(18,60,42,.5),rgba(26,74,52,.1) 20%,rgba(20,66,46,.3) 46%,rgba(20,66,46,.3) 64%,rgba(18,60,42,.42))}}
-.hero-center,.hero-foot,#site-header.is-over :is(.gnb-top,.brand-type>span:last-child,.btn-solid){text-shadow:0 0 18px rgba(10,44,30,.5),0 1px 3px rgba(10,44,30,.28)}
-.home-hero .hero-media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;animation:heroIn 2.8s var(--ease-out) both}
+/* 메뉴와 글자 뒤만 살짝 가라앉힌다. 안개와 빛은 영상에 들어 있으므로 여기서는 뿌연 막을 더하지 않는다. 띠처럼 끊겨 보이지 않게 잘게 나눠 잇는다 */
+.home-hero::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(38% 34% at 50% 60%,rgba(8,30,21,.20),rgba(8,30,21,.13) 50%,rgba(8,30,21,.03) 82%,transparent),linear-gradient(rgba(10,34,26,.525),rgba(10,34,26,.445) 5%,rgba(10,34,26,.25) 10%,rgba(10,34,26,.085) 16%,rgba(10,34,26,.02) 23%,transparent 32%,transparent 82%,rgba(8,28,20,.16))}
+@media(max-width:640px),(max-aspect-ratio:1/1){.home-hero::after{background:linear-gradient(rgba(10,34,26,.52),rgba(10,34,26,.44) 5%,rgba(10,34,26,.28) 10%,rgba(10,34,26,.105) 16%,rgba(10,34,26,.02) 23%,rgba(10,34,26,.02) 34%,rgba(8,30,21,.08) 44%,rgba(8,30,21,.155) 54%,rgba(8,30,21,.165) 64%,rgba(8,30,21,.105) 74%,rgba(8,30,21,.13) 86%,rgba(8,30,21,.26))}}
+.hero-center,.hero-foot,#site-header.is-over :is(.gnb-top,.brand-type>span:last-child,.btn-solid){text-shadow:0 1px 2px rgba(0,0,0,.42),0 0 20px rgba(3,18,11,.5)}
+.home-hero .hero-media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;animation:heroIn 1.8s var(--ease-out) both}
 .hero-center{position:relative;z-index:1;padding:0 24px;text-align:center;color:#fff}
 .hero-mark{display:block;height:clamp(104px,15svh,142px);margin:0 auto 34px}
 .hero-mark .brand-stem{height:100%;margin:0 auto;animation:stemUp 1.5s var(--ease-in-out) both}
 @keyframes stemUp{from{clip-path:inset(100% -4px 0)}to{clip-path:inset(0 -4px 0)}}
-.hero-en{margin:0;font-family:var(--latin);font-size:clamp(12px,1.9vw,25px);line-height:1.5;letter-spacing:.24em;color:rgba(255,255,255,.92)}
+.hero-en{margin:0;font-family:var(--latin);font-size:clamp(12px,1.9vw,25px);line-height:1.5;letter-spacing:.24em;color:#fff;text-shadow:0 1px 2px rgba(3,24,15,.5),0 0 10px rgba(3,24,15,.42),0 0 26px rgba(3,24,15,.42)}
 .home-hero h1{margin:26px 0 0;font-family:var(--serif);font-size:clamp(25px,2.7vw,40px);line-height:1.5;font-weight:600;letter-spacing:-.01em;color:#fff}
 .letters .word{display:inline-block;white-space:nowrap}
 .letters .word>span{display:inline-block;animation:letterIn .9s ease both}
@@ -63,13 +63,23 @@ h1,h2,h3,h4{color:var(--deep)}
 .hero-pause{z-index:2}
 /* 첫 화면 배경: 사진 위로 반복 영상이 재생되기 시작하면 천천히 겹쳐 바뀐다 */
 .home-hero .hero-media>img,.home-hero .hero-media>video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
-.home-hero .hero-media>video{opacity:0;transition:opacity 1.8s var(--ease-out)}
+.home-hero .hero-media>video{opacity:0;transition:opacity .5s linear}
 .home-hero .hero-media>video.is-playing{opacity:1}
-/* 새벽에서 아침으로: 숲을 덮은 어둠이 5초에 걸쳐 걷힌다(처음 들어왔을 때 한 번). 영상은 줄곧 밝은 상태라 반복돼도 다시 어두워지지 않는다 */
-.hero-dawn{position:absolute;inset:0;opacity:0;pointer-events:none;background:radial-gradient(75% 80% at 50% 12%,rgba(5,20,15,.5),rgba(5,20,15,.74))}
-.home-hero.is-dawn .hero-dawn{animation:dawn 5s cubic-bezier(.38,.05,.65,1) both}
-.home-hero.is-dawn.is-held .hero-dawn{animation-play-state:paused}
-@keyframes dawn{from{opacity:1}to{opacity:0}}
+/* 여는 장면(처음 들어왔을 때 한 번): 옅은 안개 너머로 산과 대나무 숲이 보이는 데서 시작해, 안개가 바람에 밀려 걷히면서 또렷해진다.
+   처음 안개의 짙기는 아래 세 keyframes의 0%에 적은 opacity다(셋이 겹쳐 화면의 4분의 1쯤을 가린다).
+   ::before 는 첫 장면을 크게 흐려 안개 빛깔과 섞은 아주 작은 그림이다(scripts/ridge-film/veil.py) */
+.hero-dawn{--mist-wide:url('data:image/webp;base64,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');--mist-tall:url('data:image/webp;base64,UklGRkoEAABXRUJQVlA4TD4EAAAvI0AQAAGGbdtGgp246T37L5xvhYj+TwDdHWamE3nw///JKKKSIpDcEwByJ0kDB8kkqNGO/KrtQEHbNowhjD/ePwQK2raRQ4aw/04smOJhdNb/CRAzchNKvwV/CBAHyBm5IAjgBKvCwnv20E2tzZIkda//pq1L2/vIrFkXDqz2/w2hBXTo8ygTfjlCaC1hw4CBMqA8GDDTto3LH+/ehSDbpvO3vMhjAn6/edErbbTxskZ7mdG240te/E+89Ir8M396rMiKqizpdiAJgz0MImvWLPEF6d9XWLNuhYx5yMNrDCIjZ7zJQDIM7XUco9IxRc6+zHRzMNyMFRmHvvr8s7/lzx1bS2Ew2mGFEjLFvHq++Z+DeBUlZ4bTNNOM6L3366o/lFroARkib8TLrsL5D3QzI3CpyEOsFsgS+ANcevWMiCwZvffIuZAtcgdv70+91EfO5dIzqVg9+zUvY2aTLfGf02EwmqX6xXWpoQx/1k/3/z4+Pri7a0Mjq8+sfqFG/3N59aZ+fGZmDMPYXhfLNTPWJfbXdyPeDW9VUtvGY7Qh9Hn16er29Xjtj/nzrsaP93jn2dKEjPeYpqn/incD7ecb+eHbuO8QbN5jzjTneKhhN77N5UNqQ4hNfVSsz8hZ/DZt5rDr/v9Xw/3+HE6XqhIVnqo/W+2v3nt2IWIfKmmkmcL+hahnpEgzO5ScGyJr1DNq4Dl3T50MpFhzHGaygw3tWzK6yjFS151Gqns9hT3mz4+Qw/BN6qY4MWWsvnLlNTMzDSmHEOJQCKvnyuorY6UzkpirEViRruy5rMhLSvo2evDhOMnIFZlLmrqMnukYEVsoKbKyy4xKKUdmhPKFlSK5UsqwpEyZxbwlK6SMrJQidTJTlP+/QEVKGZVSrFyZmcF0c0pmShmLWl3vYloh6gwzuaScWdFdua6VQi/aSSwuVqRL5brWNXu/mITz4lLdiqxegiyUYyuD4lJhxYrlsooqlKZojr1MK1asmRWzUFXV0GwaOVVU1OWyYmU4ts0dDTuKqWbOFSvWnHTNeduqqpyGKSrW5HLayoM2wmkplF7Tdak4aDS7VU1Ud+xVXEVW0N41z0aRTqvgqopCMZrdeNDsQRlUXXTrUk4bD5qtOb0LZtUs5NSM3Wi1tbJP7AxCxlXh2GibRmlnrapWVdUsArvhs/DpdmQQXOXY0Kh6qGITqsrpW4fm5i58bucZJEo4to2mtF1uTivggrDRUND2OLk5TpqbD9o22jYOiT3Mg6pPPFTb7nt4nCQJWYRSNra2PcZ2d7tXro9y2niw03Fk24mEmlTQ2GxbSoPXnUIt3Wmhjd00VfxkQ67IWHWtUDQ027uMFCmYWbHmmqsCJs3T7U9Px5TwXNp0bDbqsEvbGYU0NBMNml0bK9jIqZP8mhQawy8KZUL10gt7NafN4MHnoU5y0nGnnWgGD6qVOrKiHAA=');position:absolute;inset:0;overflow:hidden;visibility:hidden;pointer-events:none}
+.hero-dawn::before{content:'';position:absolute;inset:-24px;background:var(--mist-wide) 50% 50%/cover no-repeat}
+@media(max-width:640px),(max-aspect-ratio:1/1){.hero-dawn::before{background-image:var(--mist-tall)}}
+.hero-dawn img{position:absolute;top:0;left:0;width:max(170%,130svh);max-width:none;height:100%;opacity:0}
+.home-hero.is-dawn .hero-dawn{visibility:visible}
+.home-hero.is-dawn .hero-dawn::before{animation:mistLift 5.6s linear both}
+.home-hero.is-dawn .hero-dawn img:first-of-type{animation:mistFar 7.6s linear both}
+.home-hero.is-dawn .hero-dawn img:last-of-type{animation:mistNear 6.6s linear both}
+.home-hero.is-dawn.is-held .hero-dawn::before,.home-hero.is-dawn.is-held .hero-dawn img{animation-play-state:paused}
+@keyframes mistLift{0%,18%{opacity:.163;animation-timing-function:cubic-bezier(.42,0,.5,1)}100%{opacity:0}}
+@keyframes mistFar{0%{transform:translate3d(-32%,0,0) scale(-1,1.25);opacity:.184}22%{opacity:.184;animation-timing-function:cubic-bezier(.42,0,.6,1)}100%{transform:translate3d(-14%,0,0) scale(-1,1.25);opacity:0}}
+@keyframes mistNear{0%{transform:translate3d(-33%,0,0);opacity:.197}18%{opacity:.197;animation-timing-function:cubic-bezier(.42,0,.6,1)}100%{transform:translate3d(-1%,0,0);opacity:0}}
 .home-hero .hero-pause{right:20px;bottom:30px;width:36px;height:36px;border:1px solid rgba(255,255,255,.7);background:rgba(8,40,25,.34);color:#fff;transition:background-color .2s var(--ease-out)}
 @media(hover:hover){.home-hero .hero-pause:hover{background:rgba(255,255,255,.16)}}
 @media(min-width:1024px){.home-hero .hero-pause{right:max(var(--gutter),calc((100% - 1200px) / 2));bottom:36px}}
@@ -121,22 +131,40 @@ h1,h2,h3,h4{color:var(--deep)}
 }
 
 /* ---------- 대나무 띠 ---------- */
-.grove{position:relative;height:clamp(420px,40vw,580px);overflow:hidden;background:#8fa89c}
-.grove img{position:absolute;left:0;top:-14%;width:100%;height:128%;object-fit:cover}
-.grove::after{content:'';position:absolute;inset:0;background:rgba(40,92,76,.42)}
+.grove{position:relative;height:clamp(480px,44vw,760px);overflow:hidden;background:#142a1e}
+.grove>img,.grove>video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 42%}
+.grove>video{opacity:0;transition:opacity .2s linear}
+.grove>video.is-playing{opacity:1}
+.grove::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(34% 62% at 50% 54%,rgba(7,24,16,.26),rgba(7,24,16,.20) 38%,rgba(7,24,16,.07) 74%,transparent)}
+@media(max-width:639px){.grove::after{background:radial-gradient(80% 60% at 50% 54%,rgba(7,24,16,.24),rgba(7,24,16,.18) 45%,rgba(7,24,16,.06) 82%,transparent)}}
+.grove-pause{position:absolute;z-index:2;right:20px;bottom:20px;display:grid;place-items:center;width:36px;height:36px;padding:0;border:1px solid rgba(255,255,255,.6);border-radius:999px;background:rgba(8,40,25,.28);color:#fff;cursor:pointer}
+.grove-pause::before{content:'';position:absolute;inset:-5px}
+.grove :focus-visible{outline-color:#fff}
 .grove-in{position:absolute;z-index:1;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(20px,2.6vw,38px);margin:0;padding:0 24px;text-align:center;font-family:var(--latin);font-size:clamp(14px,2.3vw,32px);letter-spacing:.26em;color:#fff}
 .grove .brand-stem{height:clamp(64px,8vw,116px)}
 .grove p{margin:0}
-.grove-words{font-family:var(--font);letter-spacing:-.02em;text-shadow:0 1px 14px rgba(8,40,28,.55)}
-.grove-lead{font-size:clamp(16px,1.45vw,20px);line-height:1.7}
+.grove-words{font-family:var(--font);letter-spacing:-.02em;text-shadow:0 1px 2px rgba(0,0,0,.4),0 0 20px rgba(4,20,13,.5)}
+.grove-lead{font-size:clamp(16px,1.45vw,20px);line-height:1.7;font-weight:500}
 .grove-lead span{display:block}
 .grove-lead b{font-weight:700}
 .juk-hanja{display:inline-block;width:auto;height:1.04em;margin:-.2em .06em;vertical-align:-.06em;overflow:visible}
-.grove .grove-sign{margin-top:clamp(20px,2vw,28px);font-size:clamp(14px,1.15vw,16px);line-height:1.6}
+.grove .grove-sign{margin-top:clamp(20px,2vw,28px);font-size:clamp(14px,1.15vw,16px);line-height:1.6;font-weight:500}
 .grove .grove-sign{display:flex;align-items:center;justify-content:center;gap:16px}
 .signature{display:block;flex:none;width:auto;height:clamp(29px,2.52vw,37px);overflow:visible}
-.grove .grove-say{margin-top:clamp(14px,1.5vw,22px);font-size:clamp(21px,2.3vw,32px);line-height:1.5;font-weight:700;letter-spacing:-.03em;text-shadow:0 1px 14px rgba(8,40,28,.5)}
+.grove .grove-say{margin-top:clamp(14px,1.5vw,22px);font-size:clamp(21px,2.3vw,32px);line-height:1.5;font-weight:700;letter-spacing:-.03em}
 .grove-say span{display:block}
+/* 글은 광고 자막처럼 한 줄씩 또렷해진다(app.js initGroveWords) */
+.grove-in.is-waiting>*{opacity:0}
+.is-cued .brand-stem,.is-cued .grove-lead span,.is-cued .grove-say span,.is-cued .grove-sign>span{animation:grove-cue 1s var(--ease-out) both}
+.is-cued .grove-lead span:nth-child(1){animation-delay:.3s}
+.is-cued .grove-lead span:nth-child(2){animation-delay:.55s}
+.is-cued .grove-lead span:nth-child(3){animation-delay:.8s}
+.is-cued .grove-say span:nth-child(1){animation-delay:1.25s}
+.is-cued .grove-say span:nth-child(2){animation-delay:1.5s}
+.is-cued .grove-sign>span{animation-delay:2s}
+.is-cued .signature{animation:grove-write 1.2s cubic-bezier(.45,.05,.35,1) 2.3s both}
+@keyframes grove-cue{from{opacity:0;filter:blur(7px);transform:translateY(8px)}to{opacity:1;filter:none;transform:none}}
+@keyframes grove-write{from{clip-path:inset(-20% 100% -20% -4%)}to{clip-path:inset(-20% -4% -20% -4%)}}
 .dept-desc{margin-top:14px;color:#fff;font-size:15px;line-height:1.55;letter-spacing:-.02em;word-break:keep-all}
 
 /* ---------- 예약 띠 ---------- */
@@ -251,8 +279,12 @@ h1,h2,h3,h4{color:var(--deep)}
 
 /* ---------- 하위 페이지 ---------- */
 .sub-visual{position:relative;display:grid;align-items:center;min-height:clamp(230px,25vw,360px);padding:48px 0;overflow:hidden;background:var(--brand);text-align:center}
-.sub-visual>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.sub-visual>img,.sub-visual picture>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
 .sub-visual::after{content:'';position:absolute;inset:0;background:rgba(18,52,43,.62)}
+/* 대나무 사진은 첫 화면과 같은 안개 숲이라 막을 걷고 글자 뒤만 살짝 가라앉힌다 */
+.sub-visual.is-grove::after{background:radial-gradient(46% 90% at 50% 54%,rgba(9,32,23,.2),rgba(9,32,23,.1) 60%,rgba(9,32,23,.03))}
+.sub-visual.is-grove .sv-sub{color:#fff}
+.sub-visual.is-grove .wrap{text-shadow:0 1px 2px rgba(6,30,20,.4),0 0 22px rgba(6,30,20,.36)}
 .sub-visual .wrap{position:relative;z-index:1}
 .sub-visual h1{color:#fff;font-weight:700;font-size:clamp(28px,3vw,42px)}
 .sv-sub{margin:14px auto 0;color:rgba(255,255,255,.88)}
@@ -286,16 +318,15 @@ h1,h2,h3,h4{color:var(--deep)}
   .about-row,.treat-row{animation:slideL linear both;animation-timeline:view();animation-range:entry 5% cover 38%}
   .about-row:nth-child(2),.about-row:nth-child(5),.treat-row:nth-child(even){animation-name:slideR}
   .about-line{animation:grow linear both;animation-timeline:view();animation-range:entry 20% cover 50%}
-  .grove img{animation:drift linear both;animation-timeline:view()}
   @keyframes riseIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
   @keyframes slideL{from{opacity:0;transform:translateX(-44px)}to{opacity:1;transform:none}}
   @keyframes slideR{from{opacity:0;transform:translateX(44px)}to{opacity:1;transform:none}}
   @keyframes grow{from{transform:scaleY(0)}to{transform:none}}
-  @keyframes drift{from{transform:translateY(-6%)}to{transform:translateY(6%)}}
  }
 }
 @media(prefers-reduced-motion:reduce){
- .home-hero .hero-media,.home-hero.is-dawn .hero-dawn,.hero-mark .brand-stem,.letters .word>span,.hero-scroll i{animation:none}
+ .home-hero .hero-media,.hero-mark .brand-stem,.letters .word>span,.hero-scroll i{animation:none}
+ .home-hero.is-dawn .hero-dawn{display:none}
  .home-hero .hero-media>video{transition:none}
  .space-track{animation:none}.space-view{overflow-x:auto}.space-foot button{display:none}
  .field-card img{transition:none}
@@ -392,3 +423,4 @@ h1,h2,h3,h4{color:var(--deep)}
 .vow b{color:var(--mid)}
 .vow .vow-last{font-size:clamp(20px,2vw,28px);line-height:1.65;font-weight:700;color:var(--deep)}
 .vow-sign{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:40px;font-size:15px;color:var(--deep)}
+@media(min-width:1024px){.grove-pause{right:max(104px,calc((100% - 1200px) / 2));bottom:28px}}
