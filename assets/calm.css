@@ -1,7 +1,7 @@
 /* 쭉한의원 차분한 화면 (site.css, theme.css, clinic.css 위에 덮어씀)
    - 색: 짙은 초록 한 계열. 제목 #16332a, 강조 #2f7560, 넓은 면 #143a30, 종이색 #f5f4f0. 라임은 쓰지 않습니다.
    - 사진: 사물·공간·손 위주. 모서리는 직각, 글자와 사진을 좌우로 엇갈려 놓고 여백을 넓게 둡니다.
-   - 글꼴: 본문 Pretendard, 첫 화면 문장만 Noto Serif KR, 영문 머리말은 Jost.
+   - 글꼴: 본문 Pretendard, 첫 화면 문장과 대나무 이야기의 맺는 문장만 Noto Serif KR, 영문 머리말은 Jost.
    - 움직임: 첫 화면 글자, 스크롤에 맞춰 떠오르는 사진. 동작 줄이기 설정이면 모두 멈춥니다. */
 @font-face{font-family:'Jjuk Serif';font-weight:600;font-display:swap;src:url('./fonts/display/noto-serif-kr-600.woff2') format('woff2');unicode-range:U+AC00-D7A3}
 @font-face{font-family:'Jjuk Serif';font-weight:600;font-display:swap;src:url('./fonts/display/noto-serif-latin-600.woff2') format('woff2');unicode-range:U+20-7E}
@@ -130,39 +130,55 @@ h1,h2,h3,h4{color:var(--deep)}
  .about-line{height:260px;margin:20px auto}
 }
 
-/* ---------- 대나무 띠 ---------- */
-.grove{position:relative;height:clamp(480px,44vw,760px);overflow:hidden;background:#142a1e}
-.grove>img,.grove>video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 42%}
-.grove>video{opacity:0;transition:opacity .2s linear}
-.grove>video.is-playing{opacity:1}
-.grove::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(34% 62% at 50% 54%,rgba(7,24,16,.26),rgba(7,24,16,.20) 38%,rgba(7,24,16,.07) 74%,transparent)}
-@media(max-width:639px){.grove::after{background:radial-gradient(80% 60% at 50% 54%,rgba(7,24,16,.24),rgba(7,24,16,.18) 45%,rgba(7,24,16,.06) 82%,transparent)}}
-.grove-pause{position:absolute;z-index:2;right:20px;bottom:20px;display:grid;place-items:center;width:36px;height:36px;padding:0;border:1px solid rgba(255,255,255,.6);border-radius:999px;background:rgba(8,40,25,.28);color:#fff;cursor:pointer}
-.grove-pause::before{content:'';position:absolute;inset:-5px}
-.grove :focus-visible{outline-color:#fff}
-.grove-in{position:absolute;z-index:1;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(20px,2.6vw,38px);margin:0;padding:0 24px;text-align:center;font-family:var(--latin);font-size:clamp(14px,2.3vw,32px);letter-spacing:.26em;color:#fff}
-.grove .brand-stem{height:clamp(64px,8vw,116px)}
-.grove p{margin:0}
-.grove-words{font-family:var(--font);letter-spacing:-.02em;text-shadow:0 1px 2px rgba(0,0,0,.4),0 0 20px rgba(4,20,13,.5)}
-.grove-lead{font-size:clamp(16px,1.45vw,20px);line-height:1.7;font-weight:500}
+/* ---------- 대나무 이야기: 한지 위에 붓으로 친 심볼 ---------- */
+/* 심볼이 한가운데 곧게 서고, 첫 두 문장은 왼쪽 위, 맺는 문장과 서명은 오른쪽 아래에 놓는다 */
+.grove{padding:clamp(60px,4.9vw,76px) 24px;overflow:hidden;background:var(--paper) url('./images/mood/hanji.webp') 50% 0/512px 512px;color:var(--deep)}
+.grove-in{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);column-gap:clamp(32px,4vw,60px);max-width:1200px;margin:0 auto}
+.grove-stem{display:block;width:auto;height:clamp(350px,28.2vw,424px)}
+.grove p{margin:0;word-break:keep-all}
+.grove-lead{align-self:start;margin-top:clamp(26px,2.6vw,38px);text-align:right;font-size:clamp(16px,1.25vw,18px);line-height:1.9;letter-spacing:-.02em;color:var(--ink-2)}
+.grove-lead p+p{margin-top:14px}
 .grove-lead span{display:block}
-.grove-lead b{font-weight:700}
+.grove-lead b{font-weight:700;color:var(--mid)}
 .juk-hanja{display:inline-block;width:auto;height:1.04em;margin:-.2em .06em;vertical-align:-.06em;overflow:visible}
-.grove .grove-sign{margin-top:clamp(20px,2vw,28px);font-size:clamp(14px,1.15vw,16px);line-height:1.6;font-weight:500}
-.grove .grove-sign{display:flex;align-items:center;justify-content:center;gap:16px}
+.grove-end{align-self:end;margin-bottom:clamp(24px,2.4vw,34px)}
+.grove .grove-say{font-family:var(--serif);font-size:clamp(23px,1.95vw,28px);line-height:1.5;font-weight:600;letter-spacing:-.02em}
+.grove-say span{display:inline-block}
+.grove .grove-sign{display:flex;align-items:center;gap:14px;margin-top:16px;font-size:14px;line-height:1.6;color:var(--ink-2)}
 .signature{display:block;flex:none;width:auto;height:clamp(29px,2.52vw,37px);overflow:visible}
-.grove .grove-say{margin-top:clamp(14px,1.5vw,22px);font-size:clamp(21px,2.3vw,32px);line-height:1.5;font-weight:700;letter-spacing:-.03em}
-.grove-say span{display:block}
-/* 글은 광고 자막처럼 한 줄씩 또렷해진다(app.js initGroveWords) */
-.grove-in.is-waiting>*{opacity:0}
-.is-cued .brand-stem,.is-cued .grove-lead span,.is-cued .grove-say span,.is-cued .grove-sign>span{animation:grove-cue 1s var(--ease-out) both}
-.is-cued .grove-lead span:nth-child(1){animation-delay:.3s}
-.is-cued .grove-lead span:nth-child(2){animation-delay:.55s}
-.is-cued .grove-lead span:nth-child(3){animation-delay:.8s}
-.is-cued .grove-say span:nth-child(1){animation-delay:1.25s}
-.is-cued .grove-say span:nth-child(2){animation-delay:1.5s}
-.is-cued .grove-sign>span{animation-delay:2s}
-.is-cued .signature{animation:grove-write 1.2s cubic-bezier(.45,.05,.35,1) 2.3s both}
+.grove .signature{height:28px;color:var(--deep)}
+/* 휴대폰: 글, 심볼, 맺는 글 차례로 가운데에 */
+@media(max-width:640px){
+ .grove{padding:58px 24px 54px}
+ .grove-in{display:block;text-align:center}
+ .grove-lead{margin:0;text-align:center}
+ .grove-lead p+p{margin-top:10px}
+ .grove-stem{height:216px;margin:28px auto 26px}
+ .grove-end{margin:0}
+ .grove .grove-say{font-size:23px}
+ .grove-say span{display:block}
+ .grove .grove-sign{justify-content:center;margin-top:14px}
+}
+/* 화면에 들어오면 심볼이 아래에서부터 마디를 딛고 자라고, 글은 한 줄씩 또렷해진다(app.js initGroveWords).
+   가림막은 그림의 2.1배 높이로, 위로 올라가다 두 마디 사이에서 한 번씩 쉰다 */
+.grove-stem{--rise:linear-gradient(to top,#000 49.4%,transparent 50.6%) 0 100%/100% 210% no-repeat}
+.is-waiting .grove-stem,.is-cued .grove-stem{-webkit-mask:var(--rise);mask:var(--rise)}
+.is-waiting :is(.grove-stem,.grove-lead span,.grove-say span,.grove-sign>*){opacity:0}
+.is-cued .grove-stem{animation:grove-grow 2.4s both}
+.is-cued :is(.grove-lead span,.grove-say span,.grove-sign>span){animation:grove-cue 1s var(--ease-out) both}
+.is-cued .grove-lead p:nth-child(1) span{animation-delay:.25s}
+.is-cued .grove-lead p:nth-child(2) span:nth-child(1){animation-delay:.6s}
+.is-cued .grove-lead p:nth-child(2) span:nth-child(2){animation-delay:.85s}
+.is-cued .grove-say span:nth-child(1){animation-delay:1.6s}
+.is-cued .grove-say span:nth-child(2){animation-delay:1.85s}
+.is-cued .grove-sign>span{animation-delay:2.3s}
+.is-cued .signature{animation:grove-write 1.2s cubic-bezier(.45,.05,.35,1) 2.5s both}
+@keyframes grove-grow{
+ 0%{-webkit-mask-position:0 0;mask-position:0 0;animation-timing-function:cubic-bezier(.35,0,.25,1)}
+ 20%,28%{-webkit-mask-position:0 22.5%;mask-position:0 22.5%;animation-timing-function:cubic-bezier(.35,0,.25,1)}
+ 54%,62%{-webkit-mask-position:0 50.9%;mask-position:0 50.9%;animation-timing-function:cubic-bezier(.3,0,.15,1)}
+ 100%{-webkit-mask-position:0 100%;mask-position:0 100%}
+}
 @keyframes grove-cue{from{opacity:0;filter:blur(7px);transform:translateY(8px)}to{opacity:1;filter:none;transform:none}}
 @keyframes grove-write{from{clip-path:inset(-20% 100% -20% -4%)}to{clip-path:inset(-20% -4% -20% -4%)}}
 .dept-desc{margin-top:14px;color:#fff;font-size:15px;line-height:1.55;letter-spacing:-.02em;word-break:keep-all}
@@ -423,4 +439,3 @@ h1,h2,h3,h4{color:var(--deep)}
 .vow b{color:var(--mid)}
 .vow .vow-last{font-size:clamp(20px,2vw,28px);line-height:1.65;font-weight:700;color:var(--deep)}
 .vow-sign{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:40px;font-size:15px;color:var(--deep)}
-@media(min-width:1024px){.grove-pause{right:max(104px,calc((100% - 1200px) / 2));bottom:28px}}

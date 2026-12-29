@@ -176,8 +176,7 @@ const smallScreen=()=>matchMedia('(max-width: 640px)').matches;
 // 첫 화면은 세워 든 태블릿에도 세로판을 씁니다(가로판은 양옆으로 갈라진 비탈이 잘려 나갑니다).
 const tallFilm=name=>smallScreen()||name==='heroFilm'&&matchMedia('(max-aspect-ratio: 1/1)').matches;
 const filmSizes={
- heroFilm:{Tall:[1296,2356,30,'12M','L150'],'2k':[1920,1008,30,'08M','L120'],'4k':[3840,2016,30,'12M','L150']},
- groveFilm:{Tall:[1296,1440,30,'08M','L120'],'2k':[1920,864,30,'08M','L120'],'3k':[3200,1440,30,'12M','L150']}};
+ heroFilm:{Tall:[1296,2356,30,'12M','L150'],'2k':[1920,1008,30,'08M','L120'],'4k':[3840,2016,30,'12M','L150']}};
 // 화면에 맞는 후보를 권하는 차례로 돌려줍니다. 같은 용량에서 더 선명한 AV1판이 먼저, 큰 화면은 2k판을 예비로 붙입니다.
 function filmList(name){
  const sizes=filmSizes[name],large=Object.keys(sizes).at(-1);
@@ -196,12 +195,6 @@ function heroPicture(){
  const photo=tallFilm('heroFilm')?`<img src="${media.heroStillTall}" width="1296" height="2356" alt="" fetchpriority="high">`:`<img src="${media.heroStill}"${srcs(media.heroStill,'100vw')} width="1920" height="1008" alt="" fetchpriority="high">`;
  if(!hasFilm('heroFilm'))return `<div class="hero-media">${photo}${dawn}</div>`;
  return `<div class="hero-media">${photo}<video muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture tabindex="-1" aria-hidden="true" data-film="heroFilm"></video>${dawn}</div><button class="hero-pause" type="button" data-motion-toggle aria-label="배경 영상 일시정지">${icon('pause',14)}</button>`;
-}
-// 대나무 이야기 구획의 배경. 첫 화면과 같은 숲에서 안개가 걷힌 모습입니다. 영상의 첫 장면을 사진으로 먼저 보여 주고, 화면에 가까워지면 영상을 불러와 이어서 재생합니다.
-function grovePicture(){
- const photo=`<img src="${smallScreen()?media.groveStillTall:media.groveStill}" alt="" loading="lazy">`;
- if(!hasFilm('groveFilm'))return photo;
- return `${photo}<video muted loop playsinline webkit-playsinline preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true" data-film="groveFilm"></video><button class="grove-pause" type="button" data-motion-toggle aria-label="배경 영상 일시정지">${icon('pause',14)}</button>`;
 }
 const topicRow=(key,r)=>`<li><a class="topic-row" href="#${key}/${r[0]}"><span class="tr-part">${r[1]}</span><span class="tr-title">${r[2]}</span>${icon('chev',16)}</a></li>`;
 const deptPhoto={pain:media.pain,accident:media.road,herbal:media.herb,rehab:media.posture};
@@ -231,7 +224,7 @@ function home(){return `<section class="home-hero" aria-labelledby="hero-title">
 <ul class="field-grid">${departmentKeys.map((k,i)=>`<li><a class="field-card" href="#${k}"><img src="${deptPhoto[k]}"${srcs(deptPhoto[k],'(max-width:640px) 100vw,50vw')} alt="" loading="lazy"><span class="field-in"><span class="dept-no" aria-hidden="true">0${i+1}</span><strong>${departments[k].name}</strong><span class="dept-en" lang="en">${departments[k].en}</span><span class="dept-desc">${departments[k].desc}</span></span></a></li>`).join('')}</ul></div></section>
 <section class="doc" aria-labelledby="doc-title"><div class="wrap">${secHead('DOCTOR','의료진 소개','doc-title')}
 <div class="doc-grid"><figure class="doc-figure"><img src="${media.mainSide}" width="1440" height="1800" alt="흰 가운을 입은 이성민 대표원장" loading="lazy"></figure><div class="doc-copy"><blockquote class="doc-quote"><p>“아픈 곳 너머, 아프게 된 이야기를 먼저 듣습니다.”</p></blockquote><p class="doc-name"><span>대표원장</span><strong>이성민</strong></p><p class="doc-sub">한방재활의학과 전문의</p><hr class="hair"><ul class="doc-cred">${homeCredentials.main.map(c=>`<li>${c}</li>`).join('')}</ul><dl class="doc-fields">${homeCredentials.fields.map(([field,items])=>`<div><dt>${field}</dt><dd><ul class="doc-cred">${items.map(c=>`<li>${c}</li>`).join('')}</ul></dd></div>`).join('')}</dl><a class="link link-arrow" href="#doctor">원장 이야기와 약력 보기${icon('arrow',16)}</a></div></div></div></section>
-<section class="grove" aria-label="대나무에 담은 뜻">${grovePicture()}<div class="grove-in">${brandStem()}<div class="grove-words"><p class="grove-lead"><span>대나무(${jukHanja})는 마디를 딛고 <b>쭉</b> 자랍니다.</span> <span>우리 몸도, 우리의 삶도</span> <span>저마다의 마디를 지나갑니다.</span></p><p class="grove-say"><span>다시 편안하게 힘차게,</span> <span>당신의 일상을</span></p><p class="grove-sign"><span>한방재활의학과 전문의</span>${signature}</p></div></div></section>
+<section class="grove" aria-label="대나무에 담은 뜻"><div class="grove-in"><div class="grove-lead"><p><span>마디를 딛고 <b>쭉</b> 자라는 대나무(${jukHanja})</span></p><p><span>우리 몸도, 우리의 삶도</span> <span>저마다의 마디를 지나갑니다.</span></p></div><img class="grove-stem" src="${media.inkStem}" width="148" height="1236" alt=""><div class="grove-end"><p class="grove-say"><span>다시 편안하게 힘차게,</span> <span>당신의 일상을</span></p><p class="grove-sign"><span>한방재활의학과 전문의</span>${signature}</p></div></div></section>
 <section class="treat is-split" aria-labelledby="treat-title"><div class="wrap">${secHead('HOW WE TREAT','쭉한의원은 이렇게 진료합니다','treat-title',['원인부터,','끝까지.'])}
 <ol class="treat-rows">${treatSteps.map(([img,alt,key,title,body])=>`<li class="treat-row"><figure><img src="${media[img]}" alt="${alt}" loading="lazy"></figure><div class="row-text"><h3><b>${key}</b>${title}</h3><p>${body}</p></div></li>`).join('')}</ol></div></section>
 <section class="care" aria-labelledby="care-title"><img src="${media.room}" alt="" loading="lazy"><div class="wrap"><h2 id="care-title">필요한 치료만 골라서 합니다</h2><p class="care-lead">진찰에서 확인한 내용에 맞춰 순서와 횟수를 함께 정합니다. <br>원하지 않는 치료는 빼고, 다른 진료가 먼저면 그쪽을 권합니다.</p>
@@ -295,7 +288,7 @@ function doctor(){
  ];
  return crumb('doctor','의료진 소개')+topBanner('의료진 소개','진심으로 듣고, 정성껏 살피고, 친절하게 설명합니다.')+
  section('이성민 원장',`<div class="story doctor-story"><img src="${media.mainSide}" alt="이성민 대표원장"><div><h2>불편하다는 말부터<br>충분히 듣겠습니다</h2><p>언제부터, 어떤 때 불편한지 먼저 여쭙고 몸을 직접 살핍니다. 치료 방향은 알기 쉽게 설명드리고 함께 정하겠습니다.</p><p>아프지 않은 평범한 하루는 소중합니다. 그 하루를 되찾는 데 한의학의 강점을 가장 잘 살릴 수 있는 분야가 한방재활의학과라고 판단해 전공했습니다.</p><h3 class="credentials-heading">주요 약력</h3>${credentials}</div></div>`)+
-`<section class="vow" aria-label="원장의 다짐"><div class="wrap"><p>예로부터 <b>쭉</b> 이어져 온 한의학,<br>그리고 하루가 다르게 변화하는 오늘의 한의사.</p><p>근거를 중심에 두고 현대과학과 발맞추며<br>한의학 본연의 가치를 지켜 가겠습니다.</p><p class="vow-last">무엇보다 찾아주시는 분들의 하루가<br>조금 더 행복해질 수 있도록,<br>스스로에게 떳떳한 의료인이 되겠습니다.</p><div class="vow-sign"><span>한방재활의학과 전문의</span>${signature}</div></div></section>`+
+`<section class="vow" aria-label="원장의 다짐"><div class="wrap"><p>예로부터 <b>쭉</b> 이어져 온 한의학,<br>그리고 하루가 다르게 변화하는 오늘의 한의사.</p><p>근거를 중심에 두고 현대과학과 발맞추며<br>한의학 본연의 가치를 지켜 가겠습니다.</p><p class="vow-last">무엇보다 찾아주시는 분들의 하루가<br>조금 더 행복해질 수 있도록<br>최선을 다하겠습니다.</p><div class="vow-sign"><span>한방재활의학과 전문의</span>${signature}</div></div></section>`+
  section('학력·경력·자격',`<div class="cv-chapters">${[[null,'Education','학력','경희대학교 · 동국대학교',education],[null,'Clinic & Teaching','진료·교육·대외활동','임상 진료와 의료 교육, 지역사회 활동',experience],[null,'Certification','자격 및 연수','근골격계 초음파 · 교정운동 · 스포츠의학 · 추나',certifications],[null,'Society','학회 활동','학회 회원 및 위원 활동',societies]].map(([img,en,title,sub,body],i)=>`<article class="cv-chapter"><div class="cv-head"><p class="cv-no" lang="en">${String(i+1).padStart(2,'0')} · ${en}</p><h3>${title}</h3><p class="cv-sub">${sub}</p></div>${body}</article>`).join('')}</div>`)+
  section('수상 및 연구 이력',`<article class="award-one">${awardMark}<div><span class="award-year">수상</span><h3>보건복지부장관 표창</h3><p>일차의료건강증진사업</p></div></article><div class="research-heading"><h3>SCIE 1저자 다수 및 학술활동</h3><p>SCI(E) 논문 3편 · KCI 논문 5편 게재<br>ISPOR ASIA Tokyo 학회 포스터 제1저자 발표</p></div><div class="paper-list">${papers.map(paper=>`<article class="paper-card"><a class="paper-sheet" href="${paper[3]}" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="${paper[4]}" width="1000" height="820" alt="" loading="lazy"></a><div><p class="paper-journal">${paper[2]}</p><h4>${paper[0]}</h4><p class="paper-title" lang="en">${paper[1]}</p><a href="${paper[3]}" target="_blank" rel="noopener noreferrer" class="plainlink">논문 정보 보기 ${icon('north',13)}<span class="sr-only">(새 창)</span></a></div></article>`).join('')}</div>`)+band(null);
 }
@@ -407,7 +400,6 @@ function applyMotion(){
  const hero=document.querySelector('.home-hero'); if(!hero)return;
  const paused=userPaused||!heroInView||document.hidden;
  hero.classList.toggle('is-paused',paused);
- applyGrove();
  for(const button of document.querySelectorAll('[data-motion-toggle]')){button.innerHTML=icon(userPaused?'play':'pause',14);button.setAttribute('aria-label',userPaused?'배경 영상 재생':'배경 영상 일시정지');}
  const video=hero.querySelector('video');
  if(!video||video.hidden||!video.src)return;
@@ -439,23 +431,8 @@ async function loadFilm(video,play){
  video.addEventListener('error',next);
  next();
 }
-let groveObserver=null, groveInView=false, cueObserver=null, groveCued=false;
-function applyGrove(){
- const video=document.querySelector('.grove video');if(!video||video.hidden||!video.src)return;
- if(userPaused||!groveInView||document.hidden){video.pause();return;}
- video.play().catch(()=>{});// 재생이 막히면(저전력 모드 등) 첫 장면 사진이 그대로 보입니다.
-}
-function initGrove(){
- if(groveObserver)groveObserver.disconnect();
- groveInView=false;const video=document.querySelector('.grove video');if(!video)return;
- video.muted=true;video.defaultMuted=true;
- video.addEventListener('playing',()=>video.classList.add('is-playing'),{once:true});
- loadFilm(video,applyGrove);
- if(!('IntersectionObserver' in window)){groveInView=true;applyGrove();return;}
- groveObserver=new IntersectionObserver(entries=>{groveInView=entries[entries.length-1].isIntersecting;applyGrove();},{rootMargin:'500px 0px'});
- groveObserver.observe(video.parentElement);
-}
-// 대나무 이야기 글: 구획이 화면에 들어오면 광고 자막처럼 한 줄씩 또렷해집니다. 한 번만 보여 주고, 움직임을 줄인 기기에서는 처음부터 다 보입니다.
+let cueObserver=null, groveCued=false;
+// 대나무 이야기: 구획이 화면에 들어오면 심볼이 아래에서부터 마디를 딛고 자라고, 글이 한 줄씩 또렷해집니다. 한 번만 보여 주고, 움직임을 줄인 기기에서는 처음부터 다 보입니다.
 function initGroveWords(){
  if(cueObserver)cueObserver.disconnect();
  const words=document.querySelector('.grove-in');
@@ -470,7 +447,7 @@ function initGroveWords(){
  cueObserver.observe(words);
 }
 function initHomeMotion(){
- initGrove();initGroveWords();
+ initGroveWords();
  if(motionObserver)motionObserver.disconnect();
  heroInView=true;const hero=document.querySelector('.home-hero');
  if(!hero)return;

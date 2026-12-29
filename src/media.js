@@ -12,22 +12,16 @@ export const media = {
   heroStillTall: new URL('../assets/images/mood/hero-tall.webp', import.meta.url).href,
   // 첫 화면이 열릴 때 스쳐 지나가는 안개(투명한 그림, scripts/ridge-film/veil.py)
   mist: new URL('../assets/images/mood/mist.webp', import.meta.url).href,
-  // 영상 두 편: 첫 화면(scripts/ridge-film의 film.py), 대나무 이야기(같은 폴더의 story_film.py). 바람에 흔들리는 16초 반복 영상입니다.
-  // 4k·3k: 고해상도 화면, 2k: 일반 모니터, Tall: 휴대폰. 각각 HEVC판과 AV1판이 있고 기기가 부드럽게 트는 쪽을 고릅니다(app.js filmList, loadFilm).
+  // 첫 화면 영상(scripts/ridge-film의 film.py). 바람에 흔들리는 16초 반복 영상입니다.
+  // 4k: 고해상도 화면, 2k: 일반 모니터, Tall: 휴대폰. 각각 HEVC판과 AV1판이 있고 기기가 부드럽게 트는 쪽을 고릅니다(app.js filmList, loadFilm).
   heroFilm4kHevc: new URL('../assets/videos/jjuk-hero-4k-hevc.mp4', import.meta.url).href,
   heroFilm4kAv1: new URL('../assets/videos/jjuk-hero-4k-av1.mp4', import.meta.url).href,
   heroFilm2kHevc: new URL('../assets/videos/jjuk-hero-2k-hevc.mp4', import.meta.url).href,
   heroFilm2kAv1: new URL('../assets/videos/jjuk-hero-2k-av1.mp4', import.meta.url).href,
   heroFilmTallHevc: new URL('../assets/videos/jjuk-hero-tall-hevc.mp4', import.meta.url).href,
   heroFilmTallAv1: new URL('../assets/videos/jjuk-hero-tall-av1.mp4', import.meta.url).href,
-  groveFilm3kHevc: new URL('../assets/videos/jjuk-grove-3k-hevc.mp4', import.meta.url).href,
-  groveFilm3kAv1: new URL('../assets/videos/jjuk-grove-3k-av1.mp4', import.meta.url).href,
-  groveFilm2kHevc: new URL('../assets/videos/jjuk-grove-2k-hevc.mp4', import.meta.url).href,
-  groveFilm2kAv1: new URL('../assets/videos/jjuk-grove-2k-av1.mp4', import.meta.url).href,
-  groveFilmTallHevc: new URL('../assets/videos/jjuk-grove-tall-hevc.mp4', import.meta.url).href,
-  groveFilmTallAv1: new URL('../assets/videos/jjuk-grove-tall-av1.mp4', import.meta.url).href,
-  groveStill: new URL('../assets/images/mood/grove.webp', import.meta.url).href,
-  groveStillTall: new URL('../assets/images/mood/grove-tall.webp', import.meta.url).href,
+  // 대나무 이야기의 심볼: 확정 로고의 세 마디를 붓으로 친 그림(투명 바탕, scripts/symbol-ink)
+  inkStem: new URL('../assets/images/mood/stem-ink.webp', import.meta.url).href,
   pain: new URL('../assets/images/mood/pain.jpg', import.meta.url).href,
   road: new URL('../assets/images/mood/road.jpg', import.meta.url).href,
   herb: new URL('../assets/images/mood/herb.jpg', import.meta.url).href,
