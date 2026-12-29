@@ -180,7 +180,7 @@ h1,h2,h3,h4{color:var(--deep)}
  100%{-webkit-mask-position:0 100%;mask-position:0 100%}
 }
 @keyframes grove-cue{from{opacity:0;filter:blur(7px);transform:translateY(8px)}to{opacity:1;filter:none;transform:none}}
-@keyframes grove-write{from{clip-path:inset(-20% 100% -20% -4%)}to{clip-path:inset(-20% -4% -20% -4%)}}
+@keyframes grove-write{from{clip-path:inset(-20% 106% -20% -4%)}to{clip-path:inset(-20% -4% -20% -4%)}}
 .dept-desc{margin-top:14px;color:#fff;font-size:15px;line-height:1.55;letter-spacing:-.02em;word-break:keep-all}
 
 /* ---------- 예약 띠 ---------- */
